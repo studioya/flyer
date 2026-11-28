@@ -33,7 +33,7 @@ section.pg h1, section.pg h2 { break-after: avoid; }
 section.pg table { font-size: 10.5px !important; }
 section.pg th { white-space: normal !important; vertical-align: bottom; }
 section.pg td, section.pg th { padding-left: 4px !important; }
-.mob-hide { display: none !important; }
+.mob-hide, svg.pencil { display: none !important; }
 section.pg > div > * { flex: none !important; }
 section.pg div[style*="text-align: right"], section.pg span[style*="text-align: right"] { text-align: left !important; }
 section.pg [style*="align-items: flex-end"] { align-items: flex-start !important; }
