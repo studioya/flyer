@@ -110,7 +110,8 @@ assert 'crossorigin="anonymous"' in head_html
 assert 'noindex' in head_html and 'Arm the laser' in head_html
 
 CSS = f"""
-html,body{{margin:0;background:#F1E9DC}}
+html,body{{margin:0;background:#FFFFFF}}
+#stage{{background:#F1E9DC}}
 html{{-webkit-text-size-adjust:100%;text-size-adjust:100%}}
 button,#warn{{-webkit-tap-highlight-color:transparent}}
 #stage{{position:relative;max-width:480px;margin:0 auto}}
