@@ -22,7 +22,7 @@ html,body{margin:0;background:#F1E9DC}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,#warn{-webkit-tap-highlight-color:transparent}
 #stage{position:relative;max-width:480px;margin:0 auto}
-#bedBg{position:absolute;inset:0;background:#1E1D1B url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2212.124%22%20height%3D%2221.000%22%3E%3Cpath%20d%3D%22M6.06%203.50L0.00%207.00L-6.06%203.50L-6.06%20-3.50L-0.00%20-7.00L6.06%20-3.50ZM18.19%203.50L12.12%207.00L6.06%203.50L6.06%20-3.50L12.12%20-7.00L18.19%20-3.50ZM12.12%2014.00L6.06%2017.50L0.00%2014.00L-0.00%207.00L6.06%203.50L12.12%207.00ZM6.06%2024.50L0.00%2028.00L-6.06%2024.50L-6.06%2017.50L-0.00%2014.00L6.06%2017.50ZM18.19%2024.50L12.12%2028.00L6.06%2024.50L6.06%2017.50L12.12%2014.00L18.19%2017.50Z%22%20fill%3D%22none%22%20stroke%3D%22%233A3733%22%20stroke-width%3D%221.1%22/%3E%3C/svg%3E");background-size:12.124px 21.000px;z-index:0}
+#bedBg{position:absolute;inset:0;background:#4B4A49 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2212.124%22%20height%3D%2221.000%22%3E%3Cpath%20d%3D%22M6.06%203.50L0.00%207.00L-6.06%203.50L-6.06%20-3.50L-0.00%20-7.00L6.06%20-3.50ZM18.19%203.50L12.12%207.00L6.06%203.50L6.06%20-3.50L12.12%20-7.00L18.19%20-3.50ZM12.12%2014.00L6.06%2017.50L0.00%2014.00L-0.00%207.00L6.06%203.50L12.12%207.00ZM6.06%2024.50L0.00%2028.00L-6.06%2024.50L-6.06%2017.50L-0.00%2014.00L6.06%2017.50ZM18.19%2024.50L12.12%2028.00L6.06%2024.50L6.06%2017.50L12.12%2014.00L18.19%2017.50Z%22%20fill%3D%22none%22%20stroke%3D%22%23615F5C%22%20stroke-width%3D%221.1%22/%3E%3C/svg%3E");background-size:12.124px 21.000px;z-index:0}
 #app{position:relative;z-index:1;max-width:none}
 #app > div{padding-bottom:132px !important}
 #ov,#rig{position:absolute;left:0;top:0;display:block;overflow:visible}
@@ -80,7 +80,7 @@ html.locked #ov{pointer-events:auto;touch-action:none;cursor:crosshair}
 <body>
 <div id="stage">
 <div id="bedBg" aria-hidden="true"></div>
-<div id="app">
+<div id="app"><div id="lighten" aria-hidden="true" style="position:absolute;inset:0;background:rgba(255,255,255,.1);pointer-events:none;z-index:5;display:none"></div>
 <div style="width: 100%; min-width: 320px; box-sizing: border-box; background: #F1E9DC; color: #262422; font-family: 'EB Garamond', Garamond, 'Times New Roman', serif; font-variant-numeric: oldstyle-nums; padding: 24px 20px 40px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; align-items: center; gap: 11px"><svg width="40" height="40" viewBox="0 0 42.00 42.00" role="img" aria-label="Yarden Amir test-plate mark" style="display: block; color: #262422"><defs><pattern id="tq0" patternUnits="userSpaceOnUse" width="0.780" height="0.780" patternTransform="rotate(45)"><rect width="0.780" height="0.420" fill="currentColor"></rect></pattern><pattern id="tq1" patternUnits="userSpaceOnUse" width="1.110" height="1.110" patternTransform="rotate(45)"><rect width="1.110" height="0.420" fill="currentColor"></rect></pattern><pattern id="tq2" patternUnits="userSpaceOnUse" width="1.560" height="1.560" patternTransform="rotate(45)"><rect width="1.560" height="0.420" fill="currentColor"></rect></pattern></defs><circle cx="6.00" cy="6.00" r="6.00" fill="url(#tq0)" opacity="0.55"></circle><circle cx="6.00" cy="6.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="21.00" cy="6.00" r="6.00" fill="url(#tq1)" opacity="0.55"></circle><circle cx="21.00" cy="6.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="36.00" cy="6.00" r="6.00" fill="url(#tq2)" opacity="0.55"></circle><circle cx="36.00" cy="6.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="6.00" cy="21.00" r="6.00" fill="url(#tq0)" opacity="0.8"></circle><circle cx="6.00" cy="21.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="21.00" cy="21.00" r="6.00" fill="url(#tq1)" opacity="0.8"></circle><circle cx="21.00" cy="21.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="36.00" cy="21.00" r="6.00" fill="url(#tq2)" opacity="0.8"></circle><circle cx="36.00" cy="21.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="6.00" cy="36.00" r="6.00" fill="url(#tq0)" opacity="1"></circle><circle cx="6.00" cy="36.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="21.00" cy="36.00" r="6.00" fill="url(#tq1)" opacity="1"></circle><circle cx="21.00" cy="36.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="36.00" cy="36.00" r="6.00" fill="url(#tq2)" opacity="1"></circle><circle cx="36.00" cy="36.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle></svg></div>
 <div style="display: flex; flex-direction: column; gap: 14px">
@@ -625,7 +625,7 @@ class Game {
         // two pieces that share a cut (a joint): pull them apart, each its own way
         const cen = c.idx.map((i) => { const q = fresh[i].pts, n = q.length - 1; return [q.slice(0, n).reduce((t, p) => t + p[0], 0) / n, q.slice(0, n).reduce((t, p) => t + p[1], 0) / n]; });
         let ux = cen[1][0] - cen[0][0], uy = cen[1][1] - cen[0][1]; const m = Math.hypot(ux, uy) || 1; ux /= m; uy /= m;
-        const sep = 24 + Math.random() * 6;
+        const sep = 18 + Math.random() * 4;
         c.idx.forEach((i, j) => { const sg = j ? 1 : -1; fresh[i].lift = { dx: sg * ux * sep + side * 4, dy: sg * uy * sep - 6, rot: sg * (3 + Math.random() * 2.5), ox: cen[j][0], oy: cen[j][1] }; });
         return;
       }
@@ -651,6 +651,7 @@ class Game {
     inner.style.cssText = 'position:absolute;inset:0;clip-path:path(\'' + polyD(part.pts) + '\')';
     const clone = app.cloneNode(true);
     clone.removeAttribute('id'); clone.style.clipPath = 'none'; clone.setAttribute('aria-hidden', 'true');
+    const veil = clone.querySelector('#lighten'); if (veil) veil.remove();
     clone.querySelectorAll('[id]').forEach((el) => { if (!el.closest('svg')) el.removeAttribute('id'); });
     inner.appendChild(clone);
     const edge = document.createElementNS(SVGNS, 'svg');
@@ -697,7 +698,7 @@ class Game {
         await this.loadLib();
         try { await document.fonts.ready; } catch (e) {}
         const sc = Math.max(1, Math.min(2, Math.sqrt(14e6 / (this.W * this.H))));
-        const cv = await window.modernScreenshot.domToCanvas(app, { scale: sc, backgroundColor: '#F1E9DC', style: { clipPath: 'none' }, width: this.W, height: this.H });
+        const cv = await window.modernScreenshot.domToCanvas(app, { scale: sc, backgroundColor: '#F1E9DC', style: { clipPath: 'none' }, width: this.W, height: this.H, filter: (n) => n.id !== 'lighten' });
         return { cv, sc };
       })();
       this.cap.catch(() => { this.cap = null; });
@@ -730,7 +731,7 @@ class Game {
         const toRight = (this.W - maxX) >= minX;
         // up to ~60% of its width to the side, never past the edge of the flyer (big pieces overlap their hole more)
         const room = toRight ? this.W - 6 - maxX : minX - 6;
-        const dx = (toRight ? 1 : -1) * Math.min(w * 0.62, Math.max(room, w * 0.22));
+        const dx = (toRight ? 1 : -1) * Math.min(w * 0.38, 36, Math.max(room, w * 0.18));
         if (c.idx.length === 2 && parts[c.idx[0]].lift && parts[c.idx[1]].lift) { c.idx.forEach((i) => { place[i] = Object.assign({}, parts[i].lift); }); return; }
         c.idx.forEach((i) => { place[i] = { dx, dy: -8, rot: toRight ? 4 : -4, ox: c.cx, oy: c.cy }; });
       });
@@ -754,6 +755,7 @@ class Game {
       ctx.beginPath(); ctx.rect(WX, CY0, WW, WB - CY0 + 60); ctx.clip();
       ctx.save(); toPage();
       if (cap) ctx.drawImage(cap.cv, 0, 0, cap.cv.width, cap.cv.height, 0, 0, this.W, this.H);
+      ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(0, y0, this.W, visH + 40);  // the flyer reads 10% lighter than the pieces
       const strokesPath = new Path2D(cuts.map((s) => 'M' + s.pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')).join(''));
       const hex = (x, y, w, h, R) => {
         ctx.beginPath();
@@ -768,8 +770,8 @@ class Game {
       };
       if (parts.length) {
         ctx.save(); ctx.clip(new Path2D(parts.map((p) => polyD(p.pts)).join('')), 'evenodd');
-        ctx.fillStyle = '#1E1D1B'; ctx.fillRect(0, y0, this.W, visH + 40);
-        ctx.strokeStyle = '#3A3733'; ctx.lineWidth = 1.1; hex(0, y0, this.W, visH + 40, 7);
+        ctx.fillStyle = '#4B4A49'; ctx.fillRect(0, y0, this.W, visH + 40);
+        ctx.strokeStyle = '#615F5C'; ctx.lineWidth = 1.1; hex(0, y0, this.W, visH + 40, 7);
         ctx.restore();
       }
       const kerf = () => {
@@ -895,6 +897,7 @@ function measure() {
   applyHoles(); draw();
 }
 function applyHoles() {
+  const veil = document.getElementById('lighten'); if (veil) veil.style.display = g.parts.length ? 'block' : 'none';
   if (!g.parts.length) { app.style.clipPath = ''; return; }
   app.style.clipPath = "path(evenodd, 'M0 0H" + g.W + 'V' + g.H + 'H0Z' + g.parts.map((p) => polyD(p.pts)).join('') + "')";
 }

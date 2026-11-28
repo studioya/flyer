@@ -96,7 +96,7 @@ w = math.sqrt(3) * r
 def hexp(cx, cy):
     return 'M' + 'L'.join(f'{cx + r * math.cos(math.pi / 6 + k * math.pi / 3):.2f} {cy + r * math.sin(math.pi / 6 + k * math.pi / 3):.2f}' for k in range(6)) + 'Z'
 tile = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.3f}" height="{3*r:.3f}">'
-        f'<path d="{"".join(hexp(x, y) for x, y in [(0,0),(w,0),(w/2,1.5*r),(0,3*r),(w,3*r)])}" fill="none" stroke="#3A3733" stroke-width="1.1"/></svg>')
+        f'<path d="{"".join(hexp(x, y) for x, y in [(0,0),(w,0),(w/2,1.5*r),(0,3*r),(w,3*r)])}" fill="none" stroke="#615F5C" stroke-width="1.1"/></svg>')
 tile_uri = 'data:image/svg+xml,' + urllib.parse.quote(tile)
 
 MONO = "'IBM Plex Mono', ui-monospace, Menlo, monospace"
@@ -114,7 +114,7 @@ html,body{{margin:0;background:#F1E9DC}}
 html{{-webkit-text-size-adjust:100%;text-size-adjust:100%}}
 button,#warn{{-webkit-tap-highlight-color:transparent}}
 #stage{{position:relative;max-width:480px;margin:0 auto}}
-#bedBg{{position:absolute;inset:0;background:#1E1D1B url("{tile_uri}");background-size:{w:.3f}px {3*r:.3f}px;z-index:0}}
+#bedBg{{position:absolute;inset:0;background:#4B4A49 url("{tile_uri}");background-size:{w:.3f}px {3*r:.3f}px;z-index:0}}
 #app{{position:relative;z-index:1;max-width:none}}
 #app > div{{padding-bottom:132px !important}}
 #ov,#rig{{position:absolute;left:0;top:0;display:block;overflow:visible}}
@@ -425,7 +425,7 @@ __PLATE__
         // two pieces that share a cut (a joint): pull them apart, each its own way
         const cen = c.idx.map((i) => { const q = fresh[i].pts, n = q.length - 1; return [q.slice(0, n).reduce((t, p) => t + p[0], 0) / n, q.slice(0, n).reduce((t, p) => t + p[1], 0) / n]; });
         let ux = cen[1][0] - cen[0][0], uy = cen[1][1] - cen[0][1]; const m = Math.hypot(ux, uy) || 1; ux /= m; uy /= m;
-        const sep = 24 + Math.random() * 6;
+        const sep = 18 + Math.random() * 4;
         c.idx.forEach((i, j) => { const sg = j ? 1 : -1; fresh[i].lift = { dx: sg * ux * sep + side * 4, dy: sg * uy * sep - 6, rot: sg * (3 + Math.random() * 2.5), ox: cen[j][0], oy: cen[j][1] }; });
         return;
       }
@@ -451,6 +451,7 @@ __PLATE__
     inner.style.cssText = 'position:absolute;inset:0;clip-path:path(\'' + polyD(part.pts) + '\')';
     const clone = app.cloneNode(true);
     clone.removeAttribute('id'); clone.style.clipPath = 'none'; clone.setAttribute('aria-hidden', 'true');
+    const veil = clone.querySelector('#lighten'); if (veil) veil.remove();
     clone.querySelectorAll('[id]').forEach((el) => { if (!el.closest('svg')) el.removeAttribute('id'); });
     inner.appendChild(clone);
     const edge = document.createElementNS(SVGNS, 'svg');
@@ -497,7 +498,7 @@ __PLATE__
         await this.loadLib();
         try { await document.fonts.ready; } catch (e) {}
         const sc = Math.max(1, Math.min(2, Math.sqrt(14e6 / (this.W * this.H))));
-        const cv = await window.modernScreenshot.domToCanvas(app, { scale: sc, backgroundColor: '#F1E9DC', style: { clipPath: 'none' }, width: this.W, height: this.H });
+        const cv = await window.modernScreenshot.domToCanvas(app, { scale: sc, backgroundColor: '#F1E9DC', style: { clipPath: 'none' }, width: this.W, height: this.H, filter: (n) => n.id !== 'lighten' });
         return { cv, sc };
       })();
       this.cap.catch(() => { this.cap = null; });
@@ -530,7 +531,7 @@ __PLATE__
         const toRight = (this.W - maxX) >= minX;
         // up to ~60% of its width to the side, never past the edge of the flyer (big pieces overlap their hole more)
         const room = toRight ? this.W - 6 - maxX : minX - 6;
-        const dx = (toRight ? 1 : -1) * Math.min(w * 0.62, Math.max(room, w * 0.22));
+        const dx = (toRight ? 1 : -1) * Math.min(w * 0.38, 36, Math.max(room, w * 0.18));
         if (c.idx.length === 2 && parts[c.idx[0]].lift && parts[c.idx[1]].lift) { c.idx.forEach((i) => { place[i] = Object.assign({}, parts[i].lift); }); return; }
         c.idx.forEach((i) => { place[i] = { dx, dy: -8, rot: toRight ? 4 : -4, ox: c.cx, oy: c.cy }; });
       });
@@ -554,6 +555,7 @@ __PLATE__
       ctx.beginPath(); ctx.rect(WX, CY0, WW, WB - CY0 + 60); ctx.clip();
       ctx.save(); toPage();
       if (cap) ctx.drawImage(cap.cv, 0, 0, cap.cv.width, cap.cv.height, 0, 0, this.W, this.H);
+      ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(0, y0, this.W, visH + 40);  // the flyer reads 10% lighter than the pieces
       const strokesPath = new Path2D(cuts.map((s) => 'M' + s.pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')).join(''));
       const hex = (x, y, w, h, R) => {
         ctx.beginPath();
@@ -568,8 +570,8 @@ __PLATE__
       };
       if (parts.length) {
         ctx.save(); ctx.clip(new Path2D(parts.map((p) => polyD(p.pts)).join('')), 'evenodd');
-        ctx.fillStyle = '#1E1D1B'; ctx.fillRect(0, y0, this.W, visH + 40);
-        ctx.strokeStyle = '#3A3733'; ctx.lineWidth = 1.1; hex(0, y0, this.W, visH + 40, 7);
+        ctx.fillStyle = '#4B4A49'; ctx.fillRect(0, y0, this.W, visH + 40);
+        ctx.strokeStyle = '#615F5C'; ctx.lineWidth = 1.1; hex(0, y0, this.W, visH + 40, 7);
         ctx.restore();
       }
       const kerf = () => {
@@ -695,6 +697,7 @@ function measure() {
   applyHoles(); draw();
 }
 function applyHoles() {
+  const veil = document.getElementById('lighten'); if (veil) veil.style.display = g.parts.length ? 'block' : 'none';
   if (!g.parts.length) { app.style.clipPath = ''; return; }
   app.style.clipPath = "path(evenodd, 'M0 0H" + g.W + 'V' + g.H + 'H0Z' + g.parts.map((p) => polyD(p.pts)).join('') + "')";
 }
@@ -844,7 +847,7 @@ MOBILE_PDF = '<script>\n/* Phones get the phone-format PDFs; desktops and tablet
 JS = JS.replace('__LOGO__', _json.dumps(LOGO_INNER)).replace('__GEO__', geo).replace('__PLATE__', plate_js)
 
 page = (head_html
-        + '<div id="stage">\n<div id="bedBg" aria-hidden="true"></div>\n<div id="app">' + content + '\n</div>\n</div>\n'
+        + '<div id="stage">\n<div id="bedBg" aria-hidden="true"></div>\n<div id="app"><div id="lighten" aria-hidden="true" style="position:absolute;inset:0;background:rgba(255,255,255,.1);pointer-events:none;z-index:5;display:none"></div>' + content + '\n</div>\n</div>\n'
         + '<svg id="ov" aria-hidden="true"></svg>\n<div id="pieces" aria-hidden="true"></div>\n<svg id="rig" aria-hidden="true"></svg>\n</div>\n'
         + DOCK + '<script>' + JS + '</script>\n' + MOBILE_PDF + '\n</body>\n</html>\n')
 # ov/pieces/rig must live inside #stage: fix the order above
