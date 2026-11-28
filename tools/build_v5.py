@@ -421,6 +421,14 @@ __PLATE__
     this.clusters(fresh).forEach((c) => {
       const side = c.cx < this.W / 2 ? 1 : -1;
       const dx = side * (16 + Math.random() * 8), dy = -(7 + Math.random() * 5), rot = side * (2 + Math.random() * 2.5);
+      if (c.idx.length === 2) {
+        // two pieces that share a cut (a joint): pull them apart, each its own way
+        const cen = c.idx.map((i) => { const q = fresh[i].pts, n = q.length - 1; return [q.slice(0, n).reduce((t, p) => t + p[0], 0) / n, q.slice(0, n).reduce((t, p) => t + p[1], 0) / n]; });
+        let ux = cen[1][0] - cen[0][0], uy = cen[1][1] - cen[0][1]; const m = Math.hypot(ux, uy) || 1; ux /= m; uy /= m;
+        const sep = 24 + Math.random() * 6;
+        c.idx.forEach((i, j) => { const sg = j ? 1 : -1; fresh[i].lift = { dx: sg * ux * sep + side * 4, dy: sg * uy * sep - 6, rot: sg * (3 + Math.random() * 2.5), ox: cen[j][0], oy: cen[j][1] }; });
+        return;
+      }
       c.idx.forEach((i) => { fresh[i].lift = { dx, dy, rot, ox: c.cx, oy: c.cy }; });
     });
     const els = fresh.map((p) => this.makePiece(p));  // in place right away, so the hole is never empty
@@ -523,6 +531,7 @@ __PLATE__
         // up to ~60% of its width to the side, never past the edge of the flyer (big pieces overlap their hole more)
         const room = toRight ? this.W - 6 - maxX : minX - 6;
         const dx = (toRight ? 1 : -1) * Math.min(w * 0.62, Math.max(room, w * 0.22));
+        if (c.idx.length === 2 && parts[c.idx[0]].lift && parts[c.idx[1]].lift) { c.idx.forEach((i) => { place[i] = Object.assign({}, parts[i].lift); }); return; }
         c.idx.forEach((i) => { place[i] = { dx, dy: -8, rot: toRight ? 4 : -4, ox: c.cx, oy: c.cy }; });
       });
       const all = [].concat(...(jobPts.length ? jobPts : cuts.map((s) => s.pts)));
@@ -626,14 +635,14 @@ __PLATE__
       ctx.fillText('I LASER-CUT HIS WEBSITE', 110, 278);
       if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
       ctx.fillStyle = '#262422'; ctx.font = '500 70px ' + serif;
-      ['Yarden Amir is on a job hunt.', 'I cut this with a laser', 'on his resume.'].forEach((l, i) => ctx.fillText(l, 110, 370 + i * 76));
-      ctx.fillStyle = '#262422'; ctx.fillRect(110, 1500, 860, 2);
-      ctx.font = '500 46px ' + serif; ctx.fillText('Your turn →', 110, 1562);
-      ctx.fillStyle = '#7A5A30'; ctx.font = '400 30px ' + mono; ctx.textAlign = 'right';
-      ctx.fillText('job.yardenamir.com', 970, 1558); ctx.textAlign = 'left';
-      ctx.drawImage(plateImg, 110, 1600, 91, 91);
-      ctx.fillStyle = '#262422'; ctx.font = '500 44px ' + serif; ctx.fillText('Yarden Amir', 223, 1640);
-      ctx.fillStyle = '#5F5A52'; ctx.font = '400 19px ' + mono; ctx.fillText('Designer · Making & Fabrication Instructor · Craft Researcher', 223, 1678);
+      ['Yarden Amir is on a job hunt.', 'He wants you to cut up', 'his resume.'].forEach((l, i) => ctx.fillText(l, 110, 370 + i * 76));
+      // the call to action: a terracotta bar, white type
+      ctx.fillStyle = '#B4593A'; ctx.fillRect(110, 1500, 860, 124);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '500 66px ' + serif; ctx.fillText('Your turn \u2192', 146, 1583);
+      ctx.font = '500 26px ' + mono; ctx.textAlign = 'right'; ctx.fillText('job.yardenamir.com', 934, 1577); ctx.textAlign = 'left';
+      ctx.drawImage(plateImg, 110, 1664, 91, 91);
+      ctx.fillStyle = '#262422'; ctx.font = '500 44px ' + serif; ctx.fillText('Yarden Amir', 223, 1704);
+      ctx.fillStyle = '#5F5A52'; ctx.font = '400 19px ' + mono; ctx.fillText('Designer \u00b7 Making & Fabrication Instructor \u00b7 Craft Researcher', 223, 1742);
       const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
       this.storyFile = new File([blob], 'yarden-amir-laser-cut.png', { type: 'image/png' });
       if (this.storyURL) URL.revokeObjectURL(this.storyURL);
@@ -651,7 +660,7 @@ __PLATE__
   onShare() {
     this.copyLink();
     const f = this.storyFile;
-    const text = 'Yarden Amir is on a job hunt. I cut this with a laser on his resume. ' + this.SITE;
+    const text = 'Yarden Amir is on a job hunt. He wants you to cut up his resume. ' + this.SITE;
     if (f && this.isTouch() && navigator.canShare && navigator.canShare({ files: [f] })) {
       navigator.share({ files: [f], text }).then(() => { this.shareMsg = 'Shared · the link is copied: add it with a Link sticker'; draw(); }).catch(() => {});
       this.shareMsg = 'Link copied: job.yardenamir.com · add it with a Link sticker';

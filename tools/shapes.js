@@ -154,8 +154,8 @@
         const n1 = nrm(prof[i - 1], p), n2 = nrm(p, prof[i + 1]), k = g / (1 + n1[0] * n2[0] + n1[1] * n2[1]);
         return [p[0] + (n1[0] + n2[0]) * k, p[1] + (n1[1] + n2[1]) * k];
       });
-      const pins = off.concat([[1, -1.75], [-1, -1.75]]);
-      return [close(tails), close(pins)];
+      // one board outline and one joint line across it: the line is shared by both pieces
+      return [close([[-1, -1.75], [1, -1.75], [1, 1], [-1, 1]]), { pts: prof, closed: false }];
     },
     // The Seven Species tiles: a pomegranate, round body and crowned top
     pomegranate() {

@@ -621,6 +621,14 @@ class Game {
     this.clusters(fresh).forEach((c) => {
       const side = c.cx < this.W / 2 ? 1 : -1;
       const dx = side * (16 + Math.random() * 8), dy = -(7 + Math.random() * 5), rot = side * (2 + Math.random() * 2.5);
+      if (c.idx.length === 2) {
+        // two pieces that share a cut (a joint): pull them apart, each its own way
+        const cen = c.idx.map((i) => { const q = fresh[i].pts, n = q.length - 1; return [q.slice(0, n).reduce((t, p) => t + p[0], 0) / n, q.slice(0, n).reduce((t, p) => t + p[1], 0) / n]; });
+        let ux = cen[1][0] - cen[0][0], uy = cen[1][1] - cen[0][1]; const m = Math.hypot(ux, uy) || 1; ux /= m; uy /= m;
+        const sep = 24 + Math.random() * 6;
+        c.idx.forEach((i, j) => { const sg = j ? 1 : -1; fresh[i].lift = { dx: sg * ux * sep + side * 4, dy: sg * uy * sep - 6, rot: sg * (3 + Math.random() * 2.5), ox: cen[j][0], oy: cen[j][1] }; });
+        return;
+      }
       c.idx.forEach((i) => { fresh[i].lift = { dx, dy, rot, ox: c.cx, oy: c.cy }; });
     });
     const els = fresh.map((p) => this.makePiece(p));  // in place right away, so the hole is never empty
@@ -723,6 +731,7 @@ class Game {
         // up to ~60% of its width to the side, never past the edge of the flyer (big pieces overlap their hole more)
         const room = toRight ? this.W - 6 - maxX : minX - 6;
         const dx = (toRight ? 1 : -1) * Math.min(w * 0.62, Math.max(room, w * 0.22));
+        if (c.idx.length === 2 && parts[c.idx[0]].lift && parts[c.idx[1]].lift) { c.idx.forEach((i) => { place[i] = Object.assign({}, parts[i].lift); }); return; }
         c.idx.forEach((i) => { place[i] = { dx, dy: -8, rot: toRight ? 4 : -4, ox: c.cx, oy: c.cy }; });
       });
       const all = [].concat(...(jobPts.length ? jobPts : cuts.map((s) => s.pts)));
