@@ -144,7 +144,18 @@
     },
     // Joinery: a board end cut with two dovetails
     dovetail() {
-      return [close([[-1, 1], [1, 1], [1, 0.15], [0.75, 0.15], [0.92, -0.95], [0.08, -0.95], [0.25, 0.15], [-0.25, 0.15], [-0.08, -0.95], [-0.92, -0.95], [-0.75, 0.15], [-1, 0.15]])];
+      // the tail board and its mating pin board, separated by a kerf: two pieces that fit together
+      const prof = [[-1, 0.15], [-0.68, 0.15], [-0.86, -0.95], [-0.2, -0.95], [-0.36, 0.15], [0.36, 0.15], [0.2, -0.95], [0.86, -0.95], [0.68, 0.15], [1, 0.15]];
+      const tails = [[-1, 1], [1, 1]].concat(prof.slice().reverse());
+      // offset the joint line upward by the kerf (mitred), for the pin board's edge
+      const g = 0.07, nrm = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy); return [dy / m, -dx / m]; };
+      const off = prof.map((p, i) => {
+        if (i === 0 || i === prof.length - 1) { const n = i === 0 ? nrm(prof[0], prof[1]) : nrm(prof[i - 1], prof[i]); return [p[0], p[1] + n[1] * g]; }
+        const n1 = nrm(prof[i - 1], p), n2 = nrm(p, prof[i + 1]), k = g / (1 + n1[0] * n2[0] + n1[1] * n2[1]);
+        return [p[0] + (n1[0] + n2[0]) * k, p[1] + (n1[1] + n2[1]) * k];
+      });
+      const pins = off.concat([[1, -1.75], [-1, -1.75]]);
+      return [close(tails), close(pins)];
     },
     // The Seven Species tiles: a pomegranate, round body and crowned top
     pomegranate() {
