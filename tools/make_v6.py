@@ -15,12 +15,12 @@ rep('<meta property="og:url" content="https://job.yardenamir.com/v5/">', '<meta 
 rep('aria-label="Laser cutters are not a game. Tap the sheet to play. Draw on the flyer, close a shape and press Cut; that piece of the flyer lifts out."',
     'aria-label="Laser cutters are not a game. Tap the sheet to play. Pick a shape, place it on the flyer and press Cut; that piece of the flyer lifts out."')
 rep('<div class="w3">Draw on the flyer with your finger. Close a shape, press Cut, and that piece of the flyer lifts out.</div>',
-    '<div class="w3">Pick a shape, tap the flyer to place it, drag it where you like. Press Cut, and that piece of the flyer lifts out.</div>')
+    '<div class="w3">Draw on the flyer, or pick a shape from the tray and tap to place it. Press Cut, and that piece of the flyer lifts out.</div>')
 
 # ---- tray of shapes in the dock
 import json as _j
 TRAY_ICONS = _j.load(open(D + '../motif/icons.json'))
-TRAY_NAMES = {'rosette': 'Mashrabiya rosette', 'carvedStar': 'Carved Gothic star', 'tracery': 'Lancet tracery', 'quatrefoil': 'Quatrefoil', 'medallion': 'Mashrabiya medallion', 'egg': 'Egg', 'mark': 'Test-plate mark'}
+TRAY_NAMES = {'free': 'Freestyle: draw your own cut', 'rosette': 'Mashrabiya rosette', 'carvedStar': 'Carved Gothic star', 'tracery': 'Lancet tracery', 'quatrefoil': 'Quatrefoil', 'trefoil': 'Trefoil', 'ogee': 'Ogee arch', 'medallion': 'Mashrabiya medallion', 'egg': 'Egg', 'pomegranate': 'Pomegranate', 'dovetail': 'Dovetail', 'honeycomb': 'Honeycomb', 'mark': 'Test-plate mark'}
 TRAY_ICONS = {k: TRAY_ICONS[k] for k in TRAY_NAMES}
 tray = '<div id="tray" role="radiogroup" aria-label="Shapes">' + ''.join(
     f'<button class="shp" data-shape="{k}" role="radio" aria-label="{TRAY_NAMES[k]}" title="{TRAY_NAMES[k]}"><svg viewBox="0 0 24 24" width="24" height="24">{v}</svg></button>'
@@ -28,14 +28,15 @@ tray = '<div id="tray" role="radiogroup" aria-label="Shapes">' + ''.join(
 rep('<div id="armedRow" class="row row3">', tray + '<div id="armedRow" class="row row3">')
 rep(".row{{display:grid;gap:8px}}",
     ".row{{display:grid;gap:8px}}\n"
-    "#tray{{display:none;grid-template-columns:repeat(7,1fr);gap:6px}}\n"
-    ".shp{{height:40px;border:1px solid rgba(241,233,220,.35);background:transparent;color:#F1E9DC;display:grid;place-items:center;cursor:pointer;padding:0;border-radius:0;-webkit-tap-highlight-color:transparent}}\n"
+    "#tray{{display:none;grid-template-columns:repeat(7,1fr);grid-auto-rows:38px;gap:6px}}\n"
+    ".shp{{height:38px;border:1px solid rgba(241,233,220,.35);background:transparent;color:#F1E9DC;display:grid;place-items:center;cursor:pointer;padding:0;border-radius:0;-webkit-tap-highlight-color:transparent}}\n"
     ".shp svg{{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}}\n"
     ".shp[aria-checked=\"true\"]{{background:#C79A5B;border-color:#C79A5B;color:#262422}}")
 
 # ---- input: place, move and resize shapes instead of free drawing
 i = s.index('  onDown(e) {', s.index('JS = r"""')); j = s.index('  onClear() {', i)
-s = s[:i] + r'''  // ---------- shapes ----------
+FREE = s[i:j].replace('  onDown(e) {', '  freeDown(e) {').replace('  onMove(e) {', '  freeMove(e) {').replace('  onUp() {', '  freeUp() {')
+s = s[:i] + FREE + r'''  // ---------- shapes ----------
   unitShape(type) {
     // a traced shape, centred on its bounding box, longer side 2 units
     this.units = this.units || {};
@@ -96,6 +97,7 @@ s = s[:i] + r'''  // ---------- shapes ----------
   }
   onDown(e) {
     if (this.mode !== 'draw') return;
+    if ((this.sel || 'free') === 'free') { this.active = null; return this.freeDown(e); }
     e.preventDefault();
     try { ov.setPointerCapture(e.pointerId); } catch (err) {}
     this.groups = this.groups || {}; this.gseq = this.gseq || 0;
@@ -110,12 +112,13 @@ s = s[:i] + r'''  // ---------- shapes ----------
       if (p[0] > b[0] - 8 && p[0] < b[2] + 8 && p[1] > b[1] - 8 && p[1] < b[3] + 8) { this.active = gid; this.drag = { gid, kind: 'move', ox: p[0] - gr.cx, oy: p[1] - gr.cy }; draw(); return; }
     }
     const gid = ++this.gseq;
-    this.groups[gid] = { type: this.sel || 'rosette', cx: p[0], cy: p[1], s: ({ tracery: 56, mark: 50, medallion: 60, egg: 46 })[this.sel || 'rosette'] || 52, rot: 0 };
+    this.groups[gid] = { type: this.sel || 'rosette', cx: p[0], cy: p[1], s: ({ tracery: 56, mark: 50, medallion: 60, egg: 46, honeycomb: 58, dovetail: 54 })[this.sel || 'rosette'] || 52, rot: 0 };
     this.active = gid; this.setGroup(gid);
     this.drag = { gid, kind: 'move', ox: 0, oy: 0 };
     draw();
   }
   onMove(e) {
+    if (this.state.cur) return this.freeMove(e);
     const d = this.drag;
     if (!d) return;
     const p = this.pt(e), gr = this.groups[d.gid];
@@ -124,7 +127,7 @@ s = s[:i] + r'''  // ---------- shapes ----------
     else { const f = Math.hypot(p[0] - gr.cx, p[1] - gr.cy) / Math.max(10, d.d0); const lim = gr.type === 'merged' ? [0.3, 3] : [18, 150]; gr.s = gr.type === 'merged' ? Math.max(lim[0], Math.min(lim[1], d.s0 * f)) : Math.max(lim[0], Math.min(lim[1], d.s0 * f)); }
     this.setGroup(d.gid); draw();
   }
-  onUp() { const d = this.drag; this.drag = null; if (d) { this.mergeOverlaps(d.gid); draw(); } }
+  onUp() { if (this.state.cur) return this.freeUp(); const d = this.drag; this.drag = null; if (d) { this.mergeOverlaps(d.gid); draw(); } }
 ''' + s[j:]
 rep("    this.setState({ cur: null, strokes: this.state.strokes.filter((s) => s.cut) });",
     "    this.active = null;\n    this.setState({ cur: null, strokes: this.state.strokes.filter((s) => s.cut) });")
@@ -136,13 +139,13 @@ rep("    uncut.forEach((s) => s.nodes.forEach((n) => { o += '<rect x=\"' + (n[0]
     "      + '<g transform=\"translate(' + ab[2].toFixed(1) + ',' + ab[3].toFixed(1) + ')\"><circle r=\"11\" fill=\"#C79A5B\" stroke=\"#262422\" stroke-width=\"1.2\"/><path d=\"M-4 -4 L4 4 M4 -1 V4 H-1 M-4 1 V-4 H1\" fill=\"none\" stroke=\"#262422\" stroke-width=\"1.4\"/></g>'\n"
     "      + (() => { const h = g.rotHandle(ab); return '<line x1=\"' + h[0].toFixed(1) + '\" y1=\"' + (ab[1] - 6).toFixed(1) + '\" x2=\"' + h[0].toFixed(1) + '\" y2=\"' + (h[1] + 11).toFixed(1) + '\" stroke=\"#262422\" stroke-width=\".8\" opacity=\".6\"/><g transform=\"translate(' + h[0].toFixed(1) + ',' + h[1].toFixed(1) + ')\"><circle r=\"11\" fill=\"#C79A5B\" stroke=\"#262422\" stroke-width=\"1.2\"/><path d=\"M4.6 -2.2 A5 5 0 1 0 4.4 2.8 M4.6 -2.2 L4.8 -6 M4.6 -2.2 L1 -2.6\" fill=\"none\" stroke=\"#262422\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></g>'; })();")
 rep("      if (n) hint = n + (n === 1 ? ' path' : ' paths') + ' ready · add more, or press Cut';",
-    "      if (n) hint = 'drag · top knob turns · corner sizes · overlaps merge';")
+    "      if (n) hint = (g.sel || 'free') === 'free' ? 'draw more, or press Cut' : 'drag · top knob turns · corner sizes · overlaps merge';")
 rep("      else hint = 'draw on the flyer · close a shape · press Cut';",
-    "      else hint = 'pick a shape · tap the flyer to place it';")
+    "      else hint = (g.sel || 'free') === 'free' ? 'draw on the flyer · close a shape · press Cut' : 'pick a shape · tap the flyer to place it';")
 rep("    $('armedRow').style.display = (mode === 'draw' || cutting || mode === 'parking') ? 'grid' : 'none';",
     "    $('armedRow').style.display = (mode === 'draw' || cutting || mode === 'parking') ? 'grid' : 'none';\n"
     "    $('tray').style.display = mode === 'draw' ? 'grid' : 'none';\n"
-    "    document.querySelectorAll('.shp').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.shape === (g.sel || 'rosette'))));")
+    "    document.querySelectorAll('.shp').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.shape === (g.sel || 'free'))));")
 rep("$('cutB').addEventListener('click', () => g.onCut());",
     "$('cutB').addEventListener('click', () => g.onCut());\n"
     "document.querySelectorAll('.shp').forEach((b) => b.addEventListener('click', () => {\n"

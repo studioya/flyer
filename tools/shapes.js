@@ -142,6 +142,45 @@
       const o = []; for (let k = 0; k < 72; k++) { const t = k / 72 * 2 * Math.PI; o.push([0.74 * Math.cos(t) * (1 + 0.13 * Math.sin(t)), Math.sin(t)]); }
       return [close(o)];
     },
+    // Joinery: a board end cut with two dovetails
+    dovetail() {
+      return [close([[-1, 1], [1, 1], [1, 0.15], [0.75, 0.15], [0.92, -0.95], [0.08, -0.95], [0.25, 0.15], [-0.25, 0.15], [-0.08, -0.95], [-0.92, -0.95], [-0.75, 0.15], [-1, 0.15]])];
+    },
+    // The Seven Species tiles: a pomegranate, round body and crowned top
+    pomegranate() {
+      const C = [0, 0.18], R = 0.8, o = [];
+      const a0 = -70 * Math.PI / 180, a1 = (-110 + 360) * Math.PI / 180;
+      for (let k = 0; k <= 60; k++) { const t = a0 + (a1 - a0) * k / 60; o.push([C[0] + R * Math.cos(t), C[1] + R * Math.sin(t)]); }
+      const nl = [C[0] + R * Math.cos(a1), C[1] + R * Math.sin(a1)], nr = [C[0] + R * Math.cos(a0), C[1] + R * Math.sin(a0)];
+      // neck, then a crown of five points
+      o.push([nl[0] + 0.02, -0.82], [-0.34, -1.02], [-0.2, -0.86], [-0.1, -1.08], [0, -0.88], [0.1, -1.08], [0.2, -0.86], [0.34, -1.02], [nr[0] - 0.02, -0.82]);
+      return [close(o)];
+    },
+    // Islamic and late-Gothic windows: the ogee arch, its top an S-curve rising to a point
+    ogee() {
+      const cub = (a, b, c, d, n) => { const o = []; for (let k = 0; k <= n; k++) { const t = k / n, u = 1 - t; o.push([u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]); } return o; };
+      const w = 0.62, sp = -0.05, ap = [0, -1.1];
+      const L = cub([-w, sp], [-w, -0.62], [0, -0.55], ap, 30), R = cub(ap, [0, -0.55], [w, -0.62], [w, sp], 30);
+      return [close([[-w, 1], ...L, ...R.slice(1), [w, 1]])];
+    },
+    // Gothic tracery: the trefoil, three lobes
+    trefoil() {
+      const n = 3, d = 0.46, r = 0.54, o = [];
+      for (let k = 0; k < 120; k++) {
+        const th = -Math.PI / 2 + k / 120 * 2 * Math.PI; let best = 0;
+        for (let j = 0; j < n; j++) { const a = -Math.PI / 2 + j * 2 * Math.PI / n, cx = d * Math.cos(a), cy = d * Math.sin(a);
+          const b = cx * Math.cos(th) + cy * Math.sin(th), c = cx * cx + cy * cy - r * r, disc = b * b - c; if (disc >= 0) best = Math.max(best, b + Math.sqrt(disc)); }
+        o.push([best * Math.cos(th), best * Math.sin(th)]);
+      }
+      return [close(o)];
+    },
+    // The laser bed under the flyer: seven honeycomb cells, each its own piece
+    honeycomb() {
+      const R = 0.34, gap = 0.05, p = [], hex = (cx, cy) => { const o = []; for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; o.push([cx + (R - gap) * Math.cos(a), cy + (R - gap) * Math.sin(a)]); } return close(o); };
+      const w = Math.sqrt(3) * R; p.push(hex(0, 0));
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; p.push(hex(w * Math.cos(a), w * Math.sin(a))); }
+      return p;
+    },
     // the test-plate mark: nine circles
     mark() {
       const p = []; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) p.push(close(arcPts(i * 0.68, j * 0.68, 0.27, 0, TAU, 32).slice(0, -1)));
