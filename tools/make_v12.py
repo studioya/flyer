@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v12 = v11 plus: one shape at a time (no merging; a tray tap swaps the shape in place),
+"""v12 = v11 plus: one shape at a time (no merging; a tray tap swaps the shape in place), "Give it a go" on the video,
 "... PRESS TO PLAY" on the warning, the video starts filming the moment Cut is pressed,
 Share is live as soon as the cut animation ends (a progress bar shows only if it's tapped
 while the video is still being made), and the panel's first jitter comes a few seconds after it lands.
@@ -167,6 +167,10 @@ rep('#flash{position:fixed;inset:0;z-index:30;background:#FFFFFF;opacity:0;point
     '''#flash{position:fixed;inset:0;z-index:30;background:#FFFFFF;opacity:0;pointer-events:none}
 /* Share, tapped while the video is still being made: the button fills as it films */
 #shareB.filming{background:linear-gradient(90deg,#F1E9DC var(--p,0%),rgba(241,233,220,.62) var(--p,0%));color:#262422;border-color:#F1E9DC}''')
+
+# ---------- the video's call to action ----------
+rep("ctx.fillText('Your turn \u2192', 146, 1583)", "ctx.fillText('Give it a go \u2192', 146, 1583)")
+rep('// "Your turn" runs out like tape', '// "Give it a go" runs out like tape')
 
 os.makedirs(os.path.join(ROOT, 'v12'), exist_ok=True)
 open(os.path.join(ROOT, 'v12', 'index.html'), 'w').write(h)

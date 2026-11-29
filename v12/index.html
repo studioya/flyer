@@ -1453,14 +1453,14 @@ class Game {
           ctx.restore();
         }
         ctx.drawImage(foot, 0, 0);
-        // "Your turn" runs out like tape, then the words land
+        // "Give it a go" runs out like tape, then the words land
         const a = ease(clamp((t - TA) / 0.45));
         if (a > 0) {
           ctx.fillStyle = '#262422'; ctx.fillRect(110, 1500, 860 * a, 124);
           const b = clamp((t - TA - 0.3) / 0.3);
           if (b > 0) {
             ctx.save(); ctx.globalAlpha = b;
-            ctx.fillStyle = '#FFFFFF'; ctx.font = '500 66px ' + serif; ctx.fillText('Your turn →', 146, 1583);
+            ctx.fillStyle = '#FFFFFF'; ctx.font = '500 66px ' + serif; ctx.fillText('Give it a go →', 146, 1583);
             ctx.font = '500 26px ' + mono; ctx.textAlign = 'right'; ctx.fillText('job.yardenamir.com', 934, 1577); ctx.textAlign = 'left';
             ctx.restore();
           }
