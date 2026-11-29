@@ -33,3 +33,11 @@ Reads `v9/index.html` and writes `v10/`. Run `python3 tools/skin.py && python3 t
 - Once the panel lands, a red laser line sweeps its ruler once.
 - Pressing Share flashes the screen white, like a camera.
 - The shared file is an MP4 (1080×1920, H.264, about 9s) of the laser cutting the piece and the pieces lifting out, encoded in the browser with WebCodecs and mp4-muxer@5.1.3. Browsers that can't encode H.264 get the PNG instead.
+
+## v11 (tools/make_v11.py)
+
+Reads `v10/index.html` and writes `v11/`. Run `python3 tools/skin.py && python3 tools/make_v10.py && python3 tools/make_v11.py`.
+
+- No laser sweep; once the panel lands it jitters for half a second every 4.6s.
+- The warning card ends at "LASER CUTTERS ARE NOT A GAME." and goes straight to PRESS PLAY.
+- The video uses the flyer's own machine: rails slide in, the gantry drops from the top and bounces while the logo head homes with its LED blinking, the laser cuts with its glow and smoke, and the gantry runs off the bottom before the pieces lift. About 10s.
