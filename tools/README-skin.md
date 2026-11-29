@@ -1,12 +1,12 @@
 # skin.py
 
-Applies Yarden's surface layer to the v6 flyer and writes two test pages: `v8b/` (birch ground) and `v8w/` (white ground). Both run at job.yardenamir.com/v8b/ and /v8w/, marked noindex.
+Applies Yarden's surface layer to the v6 flyer and writes two test pages: `v8w/` (white ground) and `v9/` (v8w plus a drawn START panel). They run at job.yardenamir.com/v8w/ and /v9/, marked noindex. An earlier birch version, `v8b/`, is kept as it was but no longer rebuilt.
 
 ## Using it
 
     python3 tools/skin.py
 
-It reads `v6/index.html` and overwrites `v8b/index.html` and `v8w/index.html`. Rebuild v6 first if v6 changed.
+It reads `v6/index.html` and overwrites `v8w/index.html` and `v9/index.html`. Rebuild v6 first if v6 changed.
 
 ## What it changes
 
@@ -19,3 +19,8 @@ It reads `v6/index.html` and overwrites `v8b/index.html` and `v8w/index.html`. R
 - The story image's "Your turn" bar turns ink.
 
 Layout, components, and copy stay exactly as in v6. The script asserts how many of each element it swapped, so a v6 change that breaks a match stops the build.
+
+## v9 only
+
+- The idle START panel is drawn rather than modelled: a white plate with an ink outline, ruler ticks along the top, registration corners, a READY readout with a blinking laser-red status dot, and an outlined START button that fills with a 45° hatch on hover.
+- The dock slides up 1.2s after the page loads (a fade instead, with reduced motion).

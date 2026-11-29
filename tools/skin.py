@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply Yarden's skin to the v6 flyer: v6/index.html in, v8b/ (birch) and v8w/ (white) out.
+"""Apply Yarden's skin to the v6 flyer: v6/index.html in, v8w/ (white ground) and v9/ (plus a drawn START panel) out.
 
 Only surface styles change. Every component, its order, and its copy stay as v6 has them.
 """
@@ -17,6 +17,40 @@ GRAIN = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 RULE = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='4' preserveAspectRatio='none'%3E"
         "%3Cpath d='M0 2.1 C60 1.4 110 2.7 170 2 S290 1.3 330 2.3 S380 2.6 400 1.9' fill='none' stroke='%23262422' "
         "stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E\")")
+
+# v9: the idle START panel as a technical line drawing, sliding up after load
+ARM = """
+#dock{animation:dockin .7s cubic-bezier(.2,.9,.25,1.12) 1.2s both}
+@keyframes dockin{from{transform:translateY(140%)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){#dock{animation:dockfade .4s ease 1.2s both}@keyframes dockfade{from{opacity:0}to{opacity:1}}}
+#panel:has(> #arm[style*="flex"]){background:#FFFFFF;color:#262422;border:1px solid #262422;box-shadow:0 8px 22px rgba(38,36,34,.16);padding:8px}
+#panel:has(> #arm[style*="flex"]) #status{color:#5F5A52}
+#dock .arm{background:#FFFFFF;border:0;box-shadow:none;min-height:78px;padding:16px 12px 10px 12px;gap:14px;color:#262422}
+/* ruler ticks along the top edge, longer every 5th: the bed's scale */
+#dock .arm::before{inset:0 0 auto 0;height:9px;background:
+  repeating-linear-gradient(90deg,#262422 0 1px,transparent 1px 40px) 0 0/100% 9px no-repeat,
+  repeating-linear-gradient(90deg,#262422 0 1px,transparent 1px 8px) 0 0/100% 5px no-repeat;opacity:.55}
+/* registration corners */
+#dock .arm::after{content:"";position:absolute;inset:14px 4px 4px 4px;pointer-events:none;background:
+  linear-gradient(#262422,#262422) 0 0/8px 1px no-repeat,linear-gradient(#262422,#262422) 0 0/1px 8px no-repeat,
+  linear-gradient(#262422,#262422) 100% 100%/8px 1px no-repeat,linear-gradient(#262422,#262422) 100% 100%/1px 8px no-repeat}
+#dock .arm .t{background:none;border:0;box-shadow:none;padding:0 0 0 18px;margin:0;color:#262422;overflow:visible;gap:5px}
+#dock .arm .t::after{content:none}
+#dock .arm .t::before{content:"";position:absolute;left:2px;top:50%;margin-top:-13px;width:8px;height:8px;border-radius:50%;background:#E5322B;box-shadow:0 0 0 3px rgba(229,50,43,.18);animation:blink 1.4s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.25}}
+#dock .arm .t b{font-weight:700;font-size:14px;letter-spacing:.04em;color:#262422}
+#dock .arm .t small{font-size:11.5px;letter-spacing:.02em;text-transform:none;color:#5F5A52}
+#dock .arm .cap{width:52px;height:52px;background:#FFFFFF;border:1.5px solid #262422;box-shadow:none;box-sizing:border-box}
+#dock .arm .cap::after{left:8px;top:8px;width:33px;height:33px;box-sizing:border-box;border:1px solid #262422;background:#FFFFFF;box-shadow:none;animation:none;transition:background .15s,transform .08s}
+#dock .arm:hover .cap::after,#dock .arm:focus-visible .cap::after{background:repeating-linear-gradient(45deg,#262422 0 1.6px,#FFFFFF 1.6px 4px)}
+#dock .arm:active .cap::after{transform:scale(.92);box-shadow:none;background:#262422}
+#dock .arm .klbl{font-size:10px;font-weight:700;letter-spacing:.08em;color:#262422}
+#dock .arm.compact{min-height:62px}
+#dock .arm.compact .cap{width:44px;height:44px;background:#FFFFFF}
+#dock .arm.compact .cap::after{left:6px;top:6px;width:29px;height:29px}
+#dock .arm:focus-visible{outline:2px solid #262422;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){#dock .arm .t::before{animation:none}}
+"""
 
 SKIN = """
 /* paper grain: v6's own pass, kept as is (a data-URL override here broke the story capture) */
@@ -44,7 +78,7 @@ a:focus-visible,button:focus-visible{outline:2px solid %(ink)s;outline-offset:2p
 """
 
 
-def skin(html, ground, folder):
+def skin(html, ground, folder, arm=False):
     head, rest = html.split('<div id="app"', 1)
     app, tail = rest.split('<script', 1)
     app = '<div id="app"' + app
@@ -81,7 +115,8 @@ def skin(html, ground, folder):
 
     head = head.replace('IBM+Plex+Mono:wght@400;500', 'IBM+Plex+Mono:wght@400;500;700')
     head = head.replace('job.yardenamir.com/v6/', 'job.yardenamir.com/%s/' % folder)
-    head = head.replace('</head>', '<style id="skin">%s</style>\n</head>' % (SKIN % dict(ink=INK, ground=ground, grain=GRAIN, rule=RULE)), 1)
+    css = SKIN % dict(ink=INK, ground=ground, grain=GRAIN, rule=RULE) + (ARM if arm else '')
+    head = head.replace('</head>', '<style id="skin">%s</style>\n</head>' % css, 1)
     assert 'noindex' in head
     # script: the story image and the START cap lose terracotta; colour comes from the machine
     s = '<script' + tail
@@ -97,8 +132,9 @@ def skin(html, ground, folder):
 
 if __name__ == '__main__':
     html = open(SRC).read()
-    for folder, ground in (('v8b', '#F1E9DC'), ('v8w', '#FFFFFF')):
-        out, n = skin(html, ground, folder)
+    # v8b (birch) was dropped; v8w stays as built, v9 adds the drawn START panel
+    for folder, ground, arm in (('v8w', '#FFFFFF', False), ('v9', '#FFFFFF', True)):
+        out, n = skin(html, ground, folder, arm)
         os.makedirs(os.path.join(ROOT, folder), exist_ok=True)
         open(os.path.join(ROOT, folder, 'index.html'), 'w').write(out)
         print(folder, n)
