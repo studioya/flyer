@@ -41,3 +41,13 @@ Reads `v10/index.html` and writes `v11/`. Run `python3 tools/skin.py && python3 
 - No laser sweep; once the panel lands it jitters for half a second every 4.6s.
 - The warning card ends at "LASER CUTTERS ARE NOT A GAME." and goes straight to PRESS PLAY.
 - The video uses the flyer's own machine: rails slide in, the gantry drops from the top and bounces while the logo head homes with its LED blinking, the laser cuts with its glow and smoke, and the gantry runs off the bottom before the pieces lift. About 10s.
+
+## v12 (tools/make_v12.py)
+
+Reads `v11/index.html` and writes `v12/`. Run `python3 tools/skin.py && python3 tools/make_v10.py && python3 tools/make_v11.py && python3 tools/make_v12.py`.
+
+- One shape at a time, no merging. Tapping another shape in the tray swaps the one on the sheet in place; tapping an empty spot moves the shape there.
+- The warning's bar reads "... PRESS TO PLAY", without blinking.
+- The video starts filming the moment Cut is pressed, while the laser animation runs (the encoder yields after every frame so the animation stays smooth).
+- Share is live once the animation ends. If the video isn't done yet, tapping Share turns the button into a progress bar ("FILMING… 65%") and the video shares as soon as it's ready; if the phone refuses a share without a fresh tap, it says "Your video is ready · tap Share".
+- The panel's first jitter comes about 4s after it lands, then every 4.6s.
