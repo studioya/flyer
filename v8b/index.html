@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yarden Amir — Designer · Making &amp; Fabrication Instructor · Craft Researcher</title>
+<meta name="description" content="Yarden Amir is on a job hunt. Arm the laser and cut a piece out of his flyer.">
+<meta property="og:title" content="Yarden Amir is on a job hunt">
+<meta property="og:description" content="Cut something with a laser on his resume.">
+<meta property="og:url" content="https://job.yardenamir.com/v8b/">
+<meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/polygon-clipping@0.15.7/dist/polygon-clipping.umd.min.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://job.yardenamir.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yarden Amir is on a job hunt. Designer, Making and Fabrication Instructor, Craft Researcher.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" crossorigin="anonymous">
+<style>
+html,body{margin:0;background:#FFFFFF}
+#stage{background:#F1E9DC}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,#warn{-webkit-tap-highlight-color:transparent}
+#stage{position:relative;max-width:480px;margin:0 auto}
+#bedBg{position:absolute;inset:0;background:#4B4A49 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2212.124%22%20height%3D%2221.000%22%3E%3Cpath%20d%3D%22M6.06%203.50L0.00%207.00L-6.06%203.50L-6.06%20-3.50L-0.00%20-7.00L6.06%20-3.50ZM18.19%203.50L12.12%207.00L6.06%203.50L6.06%20-3.50L12.12%20-7.00L18.19%20-3.50ZM12.12%2014.00L6.06%2017.50L0.00%2014.00L-0.00%207.00L6.06%203.50L12.12%207.00ZM6.06%2024.50L0.00%2028.00L-6.06%2024.50L-6.06%2017.50L-0.00%2014.00L6.06%2017.50ZM18.19%2024.50L12.12%2028.00L6.06%2024.50L6.06%2017.50L12.12%2014.00L18.19%2017.50Z%22%20fill%3D%22none%22%20stroke%3D%22%23615F5C%22%20stroke-width%3D%221.1%22/%3E%3C/svg%3E");background-size:12.124px 21.000px;z-index:0}
+#app{position:relative;z-index:1;max-width:none}
+/* hand-ruled lines: the straight hairlines are drawn as slightly uneven pen lines */
+#app [style*="border-bottom: 1px solid #262422"]{border-bottom-color:transparent !important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%203.2%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%201.52%20L12%201.56%20L24%201.53%20L36%201.58%20L48%201.63%20L60%201.48%20L72%201.36%20L84%201.54%20L96%201.48%20L108%201.43%20L120%201.64%20L132%201.62%20L144%201.72%20L156%201.68%20L168%201.70%20L180%201.56%20L192%201.61%20L204%201.73%20L216%201.70%20L228%201.74%20L240%201.76%20L252%201.57%20L264%201.66%20L276%201.67%20L288%201.59%20L300%201.44%20L312%201.61%20L324%201.60%20L336%201.67%20L348%201.77%20L360%201.79%20L372%201.86%20L384%201.75%20L396%201.80%20L408%201.72%20L420%201.83%20L432%201.88%20L444%201.67%20L456%201.53%20L468%201.46%20L480%201.65%20L492%201.62%20L504%201.65%20L516%201.57%20L528%201.58%20L540%201.55%20L552%201.52%20L564%201.57%20L576%201.61%20L588%201.73%20L600%201.75%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%221%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3Cpath%20d%3D%22M0%201.62%20L12%201.64%20L24%201.65%20L36%201.62%20L48%201.55%20L60%201.57%20L72%201.47%20L84%201.64%20L96%201.50%20L108%201.48%20L120%201.57%20L132%201.70%20L144%201.74%20L156%201.63%20L168%201.59%20L180%201.64%20L192%201.73%20L204%201.63%20L216%201.77%20L228%201.72%20L240%201.67%20L252%201.52%20L264%201.73%20L276%201.76%20L288%201.48%20L300%201.47%20L312%201.50%20L324%201.65%20L336%201.63%20L348%201.86%20L360%201.90%20L372%201.87%20L384%201.87%20L396%201.76%20L408%201.62%20L420%201.85%20L432%201.77%20L444%201.59%20L456%201.51%20L468%201.49%20L480%201.57%20L492%201.51%20L504%201.74%20L516%201.53%20L528%201.69%20L540%201.65%20L552%201.49%20L564%201.56%20L576%201.61%20L588%201.77%20L600%201.77%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%220.6%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E") left bottom/100% 3px no-repeat}
+#app div:nth-of-type(even) > [style*="border-bottom: 1px solid #262422"]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%203.2%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%201.51%20L12%201.69%20L24%201.54%20L36%201.62%20L48%201.48%20L60%201.44%20L72%201.65%20L84%201.54%20L96%201.60%20L108%201.59%20L120%201.58%20L132%201.58%20L144%201.49%20L156%201.63%20L168%201.49%20L180%201.44%20L192%201.33%20L204%201.34%20L216%201.39%20L228%201.58%20L240%201.55%20L252%201.44%20L264%201.41%20L276%201.62%20L288%201.48%20L300%201.55%20L312%201.53%20L324%201.60%20L336%201.55%20L348%201.63%20L360%201.62%20L372%201.66%20L384%201.77%20L396%201.75%20L408%201.59%20L420%201.45%20L432%201.64%20L444%201.62%20L456%201.52%20L468%201.69%20L480%201.69%20L492%201.73%20L504%201.81%20L516%201.68%20L528%201.61%20L540%201.73%20L552%201.57%20L564%201.67%20L576%201.52%20L588%201.60%20L600%201.67%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%221%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3Cpath%20d%3D%22M0%201.62%20L12%201.77%20L24%201.54%20L36%201.55%20L48%201.40%20L60%201.45%20L72%201.65%20L84%201.44%20L96%201.70%20L108%201.59%20L120%201.63%20L132%201.52%20L144%201.43%20L156%201.51%20L168%201.45%20L180%201.38%20L192%201.31%20L204%201.31%20L216%201.47%20L228%201.67%20L240%201.47%20L252%201.41%20L264%201.33%20L276%201.66%20L288%201.59%20L300%201.48%20L312%201.59%20L324%201.55%20L336%201.43%20L348%201.69%20L360%201.58%20L372%201.58%20L384%201.75%20L396%201.68%20L408%201.57%20L420%201.44%20L432%201.62%20L444%201.64%20L456%201.47%20L468%201.59%20L480%201.59%20L492%201.64%20L504%201.82%20L516%201.65%20L528%201.69%20L540%201.73%20L552%201.62%20L564%201.78%20L576%201.41%20L588%201.49%20L600%201.58%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%220.6%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E")}
+#app [style*="border-bottom: 1px solid rgba(38, 36, 34, 0.18)"]{border-bottom-color:transparent !important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%203.2%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%201.64%20L12%201.70%20L24%201.77%20L36%201.86%20L48%201.86%20L60%201.92%20L72%201.67%20L84%201.64%20L96%201.77%20L108%201.77%20L120%201.84%20L132%201.65%20L144%201.62%20L156%201.54%20L168%201.57%20L180%201.60%20L192%201.45%20L204%201.40%20L216%201.39%20L228%201.59%20L240%201.68%20L252%201.54%20L264%201.66%20L276%201.52%20L288%201.58%20L300%201.47%20L312%201.35%20L324%201.54%20L336%201.47%20L348%201.42%20L360%201.63%20L372%201.74%20L384%201.63%20L396%201.77%20L408%201.73%20L420%201.75%20L432%201.61%20L444%201.75%20L456%201.76%20L468%201.86%20L480%201.91%20L492%201.75%20L504%201.66%20L516%201.54%20L528%201.44%20L540%201.35%20L552%201.36%20L564%201.47%20L576%201.35%20L588%201.48%20L600%201.46%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3Cpath%20d%3D%22M0%201.59%20L12%201.78%20L24%201.76%20L36%201.81%20L48%201.85%20L60%201.96%20L72%201.56%20L84%201.75%20L96%201.65%20L108%201.83%20L120%201.93%20L132%201.53%20L144%201.69%20L156%201.50%20L168%201.59%20L180%201.48%20L192%201.34%20L204%201.32%20L216%201.50%20L228%201.51%20L240%201.74%20L252%201.65%20L264%201.76%20L276%201.49%20L288%201.55%20L300%201.48%20L312%201.42%20L324%201.45%20L336%201.53%20L348%201.49%20L360%201.71%20L372%201.63%20L384%201.74%20L396%201.67%20L408%201.69%20L420%201.77%20L432%201.71%20L444%201.71%20L456%201.87%20L468%201.88%20L480%201.87%20L492%201.71%20L504%201.59%20L516%201.44%20L528%201.36%20L540%201.40%20L552%201.48%20L564%201.39%20L576%201.24%20L588%201.60%20L600%201.47%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%220.077%22%20stroke-width%3D%220.6%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E") left bottom/100% 3px no-repeat}
+#app [style*="border-bottom: 1px solid rgba(38, 36, 34, 0.18)"]:nth-child(3n+2){background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%203.2%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%201.58%20L12%201.61%20L24%201.74%20L36%201.69%20L48%201.66%20L60%201.67%20L72%201.55%20L84%201.57%20L96%201.62%20L108%201.71%20L120%201.55%20L132%201.50%20L144%201.40%20L156%201.56%20L168%201.63%20L180%201.48%20L192%201.67%20L204%201.80%20L216%201.79%20L228%201.77%20L240%201.61%20L252%201.45%20L264%201.50%20L276%201.39%20L288%201.36%20L300%201.35%20L312%201.27%20L324%201.36%20L336%201.41%20L348%201.58%20L360%201.59%20L372%201.64%20L384%201.63%20L396%201.67%20L408%201.64%20L420%201.55%20L432%201.73%20L444%201.85%20L456%201.88%20L468%201.86%20L480%201.73%20L492%201.60%20L504%201.53%20L516%201.42%20L528%201.56%20L540%201.54%20L552%201.67%20L564%201.61%20L576%201.75%20L588%201.82%20L600%201.59%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3Cpath%20d%3D%22M0%201.52%20L12%201.71%20L24%201.73%20L36%201.80%20L48%201.64%20L60%201.57%20L72%201.58%20L84%201.64%20L96%201.56%20L108%201.61%20L120%201.51%20L132%201.61%20L144%201.46%20L156%201.47%20L168%201.57%20L180%201.38%20L192%201.56%20L204%201.87%20L216%201.71%20L228%201.78%20L240%201.60%20L252%201.38%20L264%201.56%20L276%201.30%20L288%201.39%20L300%201.25%20L312%201.25%20L324%201.29%20L336%201.36%20L348%201.69%20L360%201.66%20L372%201.59%20L384%201.72%20L396%201.60%20L408%201.61%20L420%201.64%20L432%201.76%20L444%201.75%20L456%202.00%20L468%201.80%20L480%201.67%20L492%201.67%20L504%201.49%20L516%201.37%20L528%201.45%20L540%201.44%20L552%201.69%20L564%201.55%20L576%201.78%20L588%201.79%20L600%201.58%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%220.077%22%20stroke-width%3D%220.6%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E")}
+#app [style*="border-bottom: 1px solid rgba(38, 36, 34, 0.18)"]:nth-child(3n){background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%203.2%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%201.61%20L12%201.70%20L24%201.82%20L36%201.69%20L48%201.75%20L60%201.77%20L72%201.77%20L84%201.59%20L96%201.44%20L108%201.45%20L120%201.58%20L132%201.50%20L144%201.53%20L156%201.50%20L168%201.64%20L180%201.77%20L192%201.69%20L204%201.82%20L216%201.61%20L228%201.71%20L240%201.80%20L252%201.63%20L264%201.68%20L276%201.68%20L288%201.80%20L300%201.65%20L312%201.65%20L324%201.75%20L336%201.75%20L348%201.65%20L360%201.50%20L372%201.67%20L384%201.64%20L396%201.79%20L408%201.62%20L420%201.71%20L432%201.78%20L444%201.86%20L456%201.63%20L468%201.58%20L480%201.44%20L492%201.57%20L504%201.53%20L516%201.70%20L528%201.63%20L540%201.71%20L552%201.79%20L564%201.65%20L576%201.65%20L588%201.78%20L600%201.74%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3Cpath%20d%3D%22M0%201.57%20L12%201.65%20L24%201.89%20L36%201.61%20L48%201.77%20L60%201.78%20L72%201.78%20L84%201.50%20L96%201.48%20L108%201.55%20L120%201.53%20L132%201.46%20L144%201.63%20L156%201.51%20L168%201.58%20L180%201.65%20L192%201.75%20L204%201.78%20L216%201.61%20L228%201.66%20L240%201.83%20L252%201.68%20L264%201.64%20L276%201.58%20L288%201.92%20L300%201.75%20L312%201.53%20L324%201.77%20L336%201.80%20L348%201.62%20L360%201.55%20L372%201.78%20L384%201.66%20L396%201.76%20L408%201.54%20L420%201.65%20L432%201.69%20L444%201.77%20L456%201.56%20L468%201.66%20L480%201.45%20L492%201.64%20L504%201.63%20L516%201.77%20L528%201.52%20L540%201.81%20L552%201.70%20L564%201.72%20L576%201.74%20L588%201.82%20L600%201.71%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%220.077%22%20stroke-width%3D%220.6%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E")}
+#app [style*="border-top: 1px solid rgba(38, 36, 34, 0.18)"]{border-top-color:transparent !important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%203.2%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%201.58%20L12%201.61%20L24%201.74%20L36%201.69%20L48%201.66%20L60%201.67%20L72%201.55%20L84%201.57%20L96%201.62%20L108%201.71%20L120%201.55%20L132%201.50%20L144%201.40%20L156%201.56%20L168%201.63%20L180%201.48%20L192%201.67%20L204%201.80%20L216%201.79%20L228%201.77%20L240%201.61%20L252%201.45%20L264%201.50%20L276%201.39%20L288%201.36%20L300%201.35%20L312%201.27%20L324%201.36%20L336%201.41%20L348%201.58%20L360%201.59%20L372%201.64%20L384%201.63%20L396%201.67%20L408%201.64%20L420%201.55%20L432%201.73%20L444%201.85%20L456%201.88%20L468%201.86%20L480%201.73%20L492%201.60%20L504%201.53%20L516%201.42%20L528%201.56%20L540%201.54%20L552%201.67%20L564%201.61%20L576%201.75%20L588%201.82%20L600%201.59%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3Cpath%20d%3D%22M0%201.52%20L12%201.71%20L24%201.73%20L36%201.80%20L48%201.64%20L60%201.57%20L72%201.58%20L84%201.64%20L96%201.56%20L108%201.61%20L120%201.51%20L132%201.61%20L144%201.46%20L156%201.47%20L168%201.57%20L180%201.38%20L192%201.56%20L204%201.87%20L216%201.71%20L228%201.78%20L240%201.60%20L252%201.38%20L264%201.56%20L276%201.30%20L288%201.39%20L300%201.25%20L312%201.25%20L324%201.29%20L336%201.36%20L348%201.69%20L360%201.66%20L372%201.59%20L384%201.72%20L396%201.60%20L408%201.61%20L420%201.64%20L432%201.76%20L444%201.75%20L456%202.00%20L468%201.80%20L480%201.67%20L492%201.67%20L504%201.49%20L516%201.37%20L528%201.45%20L540%201.44%20L552%201.69%20L564%201.55%20L576%201.78%20L588%201.79%20L600%201.58%22%20fill%3D%22none%22%20stroke%3D%22%23262422%22%20stroke-opacity%3D%220.077%22%20stroke-width%3D%220.6%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E") left top/100% 3px no-repeat}
+/* paper grain on the birch */
+#app > div{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%3E%3Cfilter%20id%3D%22g%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.36%20%200%200%200%200%20.29%20%200%200%200%200%20.2%20%200%200%200%20.55%20-.2%22/%3E%3C/filter%3E%3Crect%20width%3D%22220%22%20height%3D%22220%22%20filter%3D%22url%28%23g%29%22%20opacity%3D%22.35%22/%3E%3C/svg%3E") !important;background-size:220px 220px !important}
+
+#app > div{padding-bottom:132px !important}
+#ov,#rig{position:absolute;left:0;top:0;display:block;overflow:visible}
+#ov{z-index:2;pointer-events:none}
+#pieces{position:absolute;inset:0;z-index:3;pointer-events:none}
+#rig{z-index:6;pointer-events:none}
+.piece{position:absolute;left:0;top:0;filter:drop-shadow(0 6px 7px rgba(38,36,34,.38)) drop-shadow(0 1px 1px rgba(38,36,34,.3));will-change:transform}
+#lid{position:fixed;inset:0;z-index:7;pointer-events:none;perspective:1600px;perspective-origin:50% 0;display:none}
+#lid .frame{position:absolute;inset:0;transform-origin:50% 0;border:solid #2B2927;border-width:30px 16px calc(118px + env(safe-area-inset-bottom));box-shadow:inset 0 0 0 1px #4E4B46,0 24px 50px rgba(0,0,0,.45)}
+#lid .glass{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0) 14%,rgba(255,255,255,.30) 19%,rgba(255,255,255,.06) 24%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.18) 58%,rgba(255,255,255,0) 63%),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 22%,rgba(255,255,255,0) 80%,rgba(255,255,255,.08)),rgba(214,150,90,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 40px rgba(40,18,6,.12)}
+#lid .label{position:absolute;left:0;right:0;top:-22px;text-align:center;font-family:'IBM Plex Mono', ui-monospace, Menlo, monospace;font-size:10px;letter-spacing:.14em;color:#C79A5B}
+#lid .handle{position:absolute;left:28%;right:28%;bottom:-20px;height:9px;border-radius:5px;background:linear-gradient(#6A6660,#45423E);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
+html.locked #ov{pointer-events:auto;touch-action:none;cursor:crosshair}
+#scrim{position:fixed;inset:0;z-index:4;background:rgba(38,36,34,.32);display:none}
+#warn{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:5;width:min(318px,calc(100vw - 56px));box-sizing:border-box;
+  background:#C79A5B;color:#262422;border:1px solid rgba(38,36,34,.3);box-shadow:0 20px 44px rgba(0,0,0,.38);padding:30px 22px 24px;
+  text-align:center;font-family:'IBM Plex Mono', ui-monospace, Menlo, monospace;cursor:pointer;display:none;-webkit-tap-highlight-color:transparent}
+#warn .w1{font-weight:500;font-size:24px;line-height:1.25;letter-spacing:.06em}
+#warn .w2{font-size:13px;margin-top:14px;animation:blink 1.3s steps(2,start) infinite}
+#warn .w3{font-size:12.5px;line-height:1.55;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(38,36,34,.45);text-align:left}
+@keyframes blink{to{opacity:.35}}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:8;max-width:480px;margin:0 auto;box-sizing:border-box;padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+#panel{background:#262422;color:#F1E9DC;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:10px;display:flex;flex-direction:column;gap:8px;font-family:'IBM Plex Mono', ui-monospace, Menlo, monospace}
+#status{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;line-height:1.4;color:rgba(241,233,220,.78);min-height:16px;padding:0 2px}
+#status b{font-weight:500;white-space:nowrap}
+.row{display:grid;gap:8px}
+#tray{display:none;grid-template-columns:repeat(8,1fr);grid-auto-rows:38px;gap:6px}
+.shp{height:38px;border:1px solid rgba(241,233,220,.35);background:transparent;color:#F1E9DC;display:grid;place-items:center;cursor:pointer;padding:0;border-radius:0;-webkit-tap-highlight-color:transparent}
+.shp svg{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.shp[aria-checked="true"]{background:#C79A5B;border-color:#C79A5B;color:#262422}
+.row3{grid-template-columns:1.3fr 1fr 1fr}
+.row2{grid-template-columns:1.4fr 1fr}
+.btn{min-height:46px;border:1px solid rgba(241,233,220,.55);background:transparent;color:#F1E9DC;font-family:'IBM Plex Mono', ui-monospace, Menlo, monospace;font-weight:500;font-size:13.5px;letter-spacing:.08em;cursor:pointer;border-radius:0;padding:0 8px}
+.btn.primary{background:#B4593A;border-color:#B4593A;color:#fff}
+.btn:disabled{opacity:.38;cursor:default}
+.btn:focus-visible,.arm:focus-visible,#warn:focus-visible{outline:2px solid #C79A5B;outline-offset:2px}
+.arm{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:0 18px 0 14px;border:0;border-radius:0;
+  background:#262422;color:#F1E9DC;font-family:'IBM Plex Mono', ui-monospace, Menlo, monospace;cursor:pointer;text-align:left}
+.arm .ants{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);overflow:visible;pointer-events:none}
+.arm .ants rect{fill:none;stroke:#C79A5B;stroke-width:1.2;stroke-dasharray:7 5;animation:march 1.1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-24}}
+.arm .lz{flex:none;position:relative;width:34px;height:34px;background:#3E3D39;border:1px solid #5A5852;display:grid;place-items:center}
+.arm .lz::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:1px;background:rgba(199,154,91,.55)}
+.arm .lz::after{content:"";position:absolute;top:-6px;bottom:-6px;left:50%;width:1px;background:rgba(199,154,91,.55)}
+.arm .lz i{position:relative;z-index:1;width:10px;height:10px;border-radius:50%;background:#B4593A;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,89,58,.85),0 0 6px 2px rgba(180,89,58,.9)}100%{box-shadow:0 0 0 12px rgba(180,89,58,0),0 0 6px 2px rgba(180,89,58,.9)}}
+.arm .t{flex:1;display:flex;flex-direction:column;gap:3px}
+.arm .t b{font-weight:500;font-size:16px;letter-spacing:.12em}
+.arm .t small{font-size:12px;color:rgba(241,233,220,.72);letter-spacing:.01em}
+.arm .go{flex:none;font-size:20px;color:#C79A5B;transition:transform .2s}
+.arm:hover .go{transform:translateX(4px)}
+.arm.compact{min-height:52px}
+.arm.compact .t small{display:none}
+#shareMsg{font-size:11.5px;line-height:1.4;color:rgba(241,233,220,.72);min-height:16px;padding:0 2px}
+
+/* the arm control as a panel on a laser controller: amber LCD, a round start button, screws */
+#dock .arm{position:relative;gap:14px;min-height:82px;padding:11px 14px 11px 12px;background:linear-gradient(180deg,#3B3936 0%,#2B2926 100%);border:1px solid #4E4B46;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.35)}
+#dock .arm::before{content:"";position:absolute;inset:5px;pointer-events:none;background:radial-gradient(circle at 3px 3px,#6A6660 1.6px,#1E1D1B 2.3px,transparent 2.6px) 0 0/100% 100% no-repeat,radial-gradient(circle at calc(100% - 3px) 3px,#6A6660 1.6px,#1E1D1B 2.3px,transparent 2.6px) 0 0/100% 100% no-repeat,radial-gradient(circle at 3px calc(100% - 3px),#6A6660 1.6px,#1E1D1B 2.3px,transparent 2.6px) 0 0/100% 100% no-repeat,radial-gradient(circle at calc(100% - 3px) calc(100% - 3px),#6A6660 1.6px,#1E1D1B 2.3px,transparent 2.6px) 0 0/100% 100% no-repeat}
+#dock .arm .t{position:relative;align-self:stretch;justify-content:center;gap:4px;padding:7px 10px;margin-left:6px;background:linear-gradient(180deg,#D8B57A,#C79A5B 70%,#BC8E50);border:2px solid #171615;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 3px 8px rgba(60,35,10,.35);color:#33230E;overflow:hidden}
+#dock .arm .t::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(51,35,14,.07) 0 1px,transparent 1px 3px),linear-gradient(115deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 38%)}
+#dock .arm .t b{font-size:13.5px;letter-spacing:.1em;color:#2A1C0A}
+#dock .arm .t small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(42,28,10,.78)}
+#dock .arm .knob{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px}
+#dock .arm .cap{position:relative;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#2A2826 0 21px,transparent 21.5px),radial-gradient(circle at 35% 28%,#C9C3B6,#7D776C 55%,#4A4743);box-shadow:0 3px 5px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.35)}
+#dock .arm .cap::after{content:"";position:absolute;left:7px;top:6px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#F0A27F 0,#D9825E 22%,#B4593A 58%,#7E3520 100%);box-shadow:0 3px 0 #5A2414,0 4px 6px rgba(0,0,0,.45),inset 0 -2px 3px rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s;animation:capglow 2.4s ease-in-out infinite}
+@keyframes capglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+#dock .arm:active .cap::after{transform:translateY(3px);box-shadow:0 0 0 #5A2414,0 1px 2px rgba(0,0,0,.45),inset 0 -1px 2px rgba(0,0,0,.25)}
+#dock .arm .klbl{font-size:9px;letter-spacing:.16em;color:#BDB4A6}
+#dock .arm.compact{min-height:64px}
+#dock .arm.compact .cap{width:42px;height:42px;background:radial-gradient(circle at 50% 50%,#2A2826 0 17px,transparent 17.5px),radial-gradient(circle at 35% 28%,#C9C3B6,#7D776C 55%,#4A4743)}
+#dock .arm.compact .cap::after{left:6px;top:5px;width:30px;height:30px}
+@media (prefers-reduced-motion: reduce){#dock .arm .cap::after{animation:none}}
+@media (prefers-reduced-motion: reduce){.arm .ants rect,.arm .lz i,#warn .w2{animation:none}}
+</style>
+<style id="skin">
+/* paper grain: v6's own pass, kept as is (a data-URL override here broke the story capture) */
+.sk-tape{display:inline-block;align-self:flex-start;background:#262422;color:#fff;
+  font:700 13px/1 'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.01em;
+  padding:6px 9px 5px;transform:rotate(-.6deg)}
+.sk-tape.even{transform:rotate(.5deg)}
+.sk-tag{position:relative;border:1px solid #262422 !important;border-radius:0 !important;padding:6px 12px 6px 24px !important}
+.sk-tag::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;
+  border-radius:50%;border:1px solid #262422;background:#F1E9DC}
+#stage .sk-row{border-bottom:0 !important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='4' preserveAspectRatio='none'%3E%3Cpath d='M0 2.1 C60 1.4 110 2.7 170 2 S290 1.3 330 2.3 S380 2.6 400 1.9' fill='none' stroke='%23262422' stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/100% 4px no-repeat !important}
+#stage .sk-rule-top{border-top:0 !important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='4' preserveAspectRatio='none'%3E%3Cpath d='M0 2.1 C60 1.4 110 2.7 170 2 S290 1.3 330 2.3 S380 2.6 400 1.9' fill='none' stroke='%23262422' stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") left top/100% 4px no-repeat !important}
+.sk-primary{background:#262422 !important;color:#fff !important}
+.sk-primary:hover{background:repeating-linear-gradient(45deg,#262422 0 2.4px,#4a4642 2.4px 4.8px) !important}
+a:focus-visible,button:focus-visible{outline:2px solid #262422;outline-offset:2px}
+/* dock: terracotta leaves the UI; the dark bed takes birch buttons with an engraved hover */
+.btn.primary{background:#F1E9DC;border-color:#F1E9DC;color:#262422}
+.btn.primary:hover:not(:disabled){background:repeating-linear-gradient(45deg,#F1E9DC 0 2.4px,#D9CFBF 2.4px 4.8px)}
+.shp[aria-checked="true"]{background:#F1E9DC;border-color:#F1E9DC}
+.btn:focus-visible,.arm:focus-visible,#warn:focus-visible{outline-color:#F1E9DC}
+/* the START cap is the machine's red, not the brand's */
+#dock .arm .cap::after{background:radial-gradient(circle at 38% 30%,#FF8A7A 0,#F0473A 24%,#D42A20 58%,#8A140E 100%);box-shadow:0 3px 0 #5E0D08,0 4px 6px rgba(0,0,0,.45),inset 0 -2px 3px rgba(0,0,0,.25)}
+#dock .arm:active .cap::after{box-shadow:0 0 0 #5E0D08,0 1px 2px rgba(0,0,0,.45),inset 0 -1px 2px rgba(0,0,0,.25)}
+.arm .lz i{background:#E5322B}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="bedBg" aria-hidden="true"></div>
+<div id="app"><div id="lighten" aria-hidden="true" style="position:absolute;inset:0;background:rgba(255,255,255,.1);pointer-events:none;z-index:5;display:none"></div>
+<div style="width: 100%; min-width: 320px; box-sizing: border-box; background: #F1E9DC; color: #262422; font-family: 'EB Garamond', Garamond, 'Times New Roman', serif; font-variant-numeric: oldstyle-nums; padding: 24px 20px 40px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: center; gap: 11px"><svg width="40" height="40" viewBox="0 0 42.00 42.00" role="img" aria-label="Yarden Amir test-plate mark" style="display: block; color: #262422"><defs><pattern id="tq0" patternUnits="userSpaceOnUse" width="0.780" height="0.780" patternTransform="rotate(45)"><rect width="0.780" height="0.420" fill="currentColor"></rect></pattern><pattern id="tq1" patternUnits="userSpaceOnUse" width="1.110" height="1.110" patternTransform="rotate(45)"><rect width="1.110" height="0.420" fill="currentColor"></rect></pattern><pattern id="tq2" patternUnits="userSpaceOnUse" width="1.560" height="1.560" patternTransform="rotate(45)"><rect width="1.560" height="0.420" fill="currentColor"></rect></pattern></defs><circle cx="6.00" cy="6.00" r="6.00" fill="url(#tq0)" opacity="0.55"></circle><circle cx="6.00" cy="6.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="21.00" cy="6.00" r="6.00" fill="url(#tq1)" opacity="0.55"></circle><circle cx="21.00" cy="6.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="36.00" cy="6.00" r="6.00" fill="url(#tq2)" opacity="0.55"></circle><circle cx="36.00" cy="6.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="6.00" cy="21.00" r="6.00" fill="url(#tq0)" opacity="0.8"></circle><circle cx="6.00" cy="21.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="21.00" cy="21.00" r="6.00" fill="url(#tq1)" opacity="0.8"></circle><circle cx="21.00" cy="21.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="36.00" cy="21.00" r="6.00" fill="url(#tq2)" opacity="0.8"></circle><circle cx="36.00" cy="21.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="6.00" cy="36.00" r="6.00" fill="url(#tq0)" opacity="1"></circle><circle cx="6.00" cy="36.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="21.00" cy="36.00" r="6.00" fill="url(#tq1)" opacity="1"></circle><circle cx="21.00" cy="36.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle><circle cx="36.00" cy="36.00" r="6.00" fill="url(#tq2)" opacity="1"></circle><circle cx="36.00" cy="36.00" r="6.00" fill="none" stroke="currentColor" stroke-width="0.300" stroke-opacity=".6"></circle></svg></div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.005em">Yarden Amir is looking for the next thing.</h1>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.5; color: #5F5A52">Designer · Making &amp; Fabrication Instructor · Craft Researcher</div>
+<p style="margin: 0; font-size: 22px; line-height: 1.45; color: #262422">I design and make handmade objects in a digital way, working in a hybrid space of traditional, industrial, and modern technologies. I observe and research workshop culture, and instruct others in both old and new practices.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="sk-tape">01&nbsp;&nbsp;What I bring</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="sk-tag" style="border: 1px solid #262422; border-radius: 2px; padding: 6px 12px; font-size: 17px; background: #FFFFFF">Rhino / Grasshopper</span>
+<span class="sk-tag" style="border: 1px solid #262422; border-radius: 2px; padding: 6px 12px; font-size: 17px; background: #FFFFFF">Adobe Creative Suite</span>
+<span class="sk-tag" style="border: 1px solid #262422; border-radius: 2px; padding: 6px 12px; font-size: 17px; background: #FFFFFF">3D printing</span>
+<span class="sk-tag" style="border: 1px solid #262422; border-radius: 2px; padding: 6px 12px; font-size: 17px; background: #FFFFFF">Laser cutting</span>
+<span class="sk-tag" style="border: 1px solid #262422; border-radius: 2px; padding: 6px 12px; font-size: 17px; background: #FFFFFF">CNC milling</span>
+<span class="sk-tag" style="border: 1px solid #262422; border-radius: 2px; padding: 6px 12px; font-size: 17px; background: #FFFFFF">AI fluency</span>
+<span class="sk-tag" style="border: 1px solid #262422; border-radius: 2px; padding: 6px 12px; font-size: 17px; background: #FFFFFF">Parametric thinking</span>
+<span class="sk-tag" style="border: 1px solid #262422; border-radius: 2px; padding: 6px 12px; font-size: 17px; background: #FFFFFF">Craft research</span>
+<span class="sk-tag" style="border: 1px solid #262422; border-radius: 2px; padding: 6px 12px; font-size: 17px; background: #FFFFFF">Workshop culture</span>
+<span class="sk-tag" style="border: 1px solid #262422; border-radius: 2px; padding: 6px 12px; font-size: 17px; background: #FFFFFF">Craft instruction</span>
+<span class="sk-tag" style="border: 1px solid #262422; border-radius: 2px; padding: 6px 12px; font-size: 17px; background: #FFFFFF">Workshop design</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="sk-tape even">02&nbsp;&nbsp;Background</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 0">
+<li class="sk-row" style="padding: 12px 0; font-size: 17px; line-height: 1.45; color: #5F5A52"><span style="color: #262422; font-weight: 500">Workshop Supervisor</span>, Bezalel Academy, Jerusalem: running digital fabrication for design, architecture, and art students <span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #5F5A52; white-space: nowrap">· 2019–2026</span></li>
+<li class="sk-row" style="padding: 12px 0; font-size: 17px; line-height: 1.45; color: #5F5A52"><span style="color: #262422; font-weight: 500">Own practice</span>: designing and fabricating under my own name <span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #5F5A52; white-space: nowrap">· 2017–now</span></li>
+<li class="sk-row" style="padding: 12px 0; font-size: 17px; line-height: 1.45; color: #5F5A52"><span style="color: #262422; font-weight: 500">MDes Industrial Design</span>, Bezalel Academy <span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #5F5A52; white-space: nowrap">· 2023</span></li>
+<li class="sk-row" style="padding: 12px 0; font-size: 17px; line-height: 1.45; color: #5F5A52"><span style="color: #262422; font-weight: 500">Before design</span>: fine woodworker, art printer and framer, high-school history teacher</li><li class="sk-row" style="padding: 12px 0; font-size: 17px; line-height: 1.45; color: #5F5A52"><span style="color: #262422; font-weight: 500">MA in Jewish History</span>, Tel Aviv University&nbsp;<span style="color: #5F5A52; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; white-space: nowrap">· 2018</span></li>
+
+</ul>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="sk-tape">03&nbsp;&nbsp;Selected work</div>
+<a href="https://studioya.github.io/pdf/lasers-ceramics.pdf" target="_blank" rel="noopener" class="sk-row" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 72px; padding: 8px 0; text-decoration: none; color: #262422; font-size: 19px; line-height: 1.3"><img src="../img/085277a97b.jpg" alt="Ceramic test tile etched with a radial pattern of tones" style="display: block; width: 56px; height: 56px; flex: none; object-fit: cover; border-radius: 0"><span style="flex: 1; min-width: 0">Lasers × ceramics: research to objects</span><span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #5F5A52; white-space: nowrap">2023–24 ↗</span></a>
+<a href="https://studioya.github.io/pdf/parametric-objects.pdf" target="_blank" rel="noopener" class="sk-row" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 72px; padding: 8px 0; text-decoration: none; color: #262422; font-size: 19px; line-height: 1.3"><img src="../img/efdc1edb24.jpg" alt="Terracotta dish covered in a laser-etched black pixel pattern" style="display: block; width: 56px; height: 56px; flex: none; object-fit: cover; border-radius: 0"><span style="flex: 1; min-width: 0">Parametric objects</span><span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #5F5A52; white-space: nowrap">2021–now ↗</span></a>
+<a href="https://studioya.github.io/pdf/aumbry-2.0.pdf" target="_blank" rel="noopener" class="sk-row" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 72px; padding: 8px 0; text-decoration: none; color: #262422; font-size: 19px; line-height: 1.3"><img src="../img/aumbry-front.jpg" alt="Render of the Aumbry 2.0 front: three-ply oak with pierced Gothic tracery and orange aluminium tracks" style="display: block; width: 56px; height: 56px; flex: none; object-fit: cover; border-radius: 0"><span style="flex: 1; min-width: 0">Aumbry 2.0: historical craft, redesigned</span><span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #5F5A52; white-space: nowrap">2024–25 ↗</span></a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="sk-tape even">04&nbsp;&nbsp;What’s next</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #262422">Looking for a full-time or near-full-time role, or projects in design and fabrication · Tel Aviv, on site or remote.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
+<a href="mailto:studio@yardenamir.com" target="_blank" rel="noopener" class="sk-primary" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 0; color: #FFFFFF; font-weight: 500; font-size: 20px; text-decoration: none">Write to studio@yardenamir.com</a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="https://wa.me/972524251299" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #262422; border-radius: 0; color: #262422; text-decoration: none; font-size: 18px">WhatsApp</a>
+<a href="https://www.instagram.com/yardenamirstudio/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #262422; border-radius: 0; color: #262422; text-decoration: none; font-size: 18px">Instagram</a>
+<a href="https://studioya.github.io/pdf/cv-yarden-amir.pdf" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #262422; border-radius: 0; color: #262422; text-decoration: none; font-size: 18px">CV</a>
+<a href="https://github.com/studioya?tab=repositories" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #262422; border-radius: 0; color: #262422; text-decoration: none; font-size: 18px">GitHub</a>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><button id="shareLinkBtn" style="border: 0; background: none; padding: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #262422; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Share this flyer ↗</button><span id="linkMsg" style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #5F5A52"></span></div>
+<div class="sk-rule-top" style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; "><svg width="32.2" height="32.2" viewBox="0 0 32.20 32.20" role="img" aria-label="Yarden Amir test-plate mark" style="display: block; color: #262422"><defs><pattern id="fp0" patternUnits="userSpaceOnUse" width="0.598" height="0.598" patternTransform="rotate(45)"><rect width="0.598" height="0.322" fill="currentColor"></rect></pattern><pattern id="fp1" patternUnits="userSpaceOnUse" width="0.851" height="0.851" patternTransform="rotate(45)"><rect width="0.851" height="0.322" fill="currentColor"></rect></pattern><pattern id="fp2" patternUnits="userSpaceOnUse" width="1.196" height="1.196" patternTransform="rotate(45)"><rect width="1.196" height="0.322" fill="currentColor"></rect></pattern></defs><circle cx="4.60" cy="4.60" r="4.60" fill="url(#fp0)" opacity="0.55"></circle><circle cx="4.60" cy="4.60" r="4.60" fill="none" stroke="currentColor" stroke-width="0.230" stroke-opacity=".6"></circle><circle cx="16.10" cy="4.60" r="4.60" fill="url(#fp1)" opacity="0.55"></circle><circle cx="16.10" cy="4.60" r="4.60" fill="none" stroke="currentColor" stroke-width="0.230" stroke-opacity=".6"></circle><circle cx="27.60" cy="4.60" r="4.60" fill="url(#fp2)" opacity="0.55"></circle><circle cx="27.60" cy="4.60" r="4.60" fill="none" stroke="currentColor" stroke-width="0.230" stroke-opacity=".6"></circle><circle cx="4.60" cy="16.10" r="4.60" fill="url(#fp0)" opacity="0.8"></circle><circle cx="4.60" cy="16.10" r="4.60" fill="none" stroke="currentColor" stroke-width="0.230" stroke-opacity=".6"></circle><circle cx="16.10" cy="16.10" r="4.60" fill="url(#fp1)" opacity="0.8"></circle><circle cx="16.10" cy="16.10" r="4.60" fill="none" stroke="currentColor" stroke-width="0.230" stroke-opacity=".6"></circle><circle cx="27.60" cy="16.10" r="4.60" fill="url(#fp2)" opacity="0.8"></circle><circle cx="27.60" cy="16.10" r="4.60" fill="none" stroke="currentColor" stroke-width="0.230" stroke-opacity=".6"></circle><circle cx="4.60" cy="27.60" r="4.60" fill="url(#fp0)" opacity="1"></circle><circle cx="4.60" cy="27.60" r="4.60" fill="none" stroke="currentColor" stroke-width="0.230" stroke-opacity=".6"></circle><circle cx="16.10" cy="27.60" r="4.60" fill="url(#fp1)" opacity="1"></circle><circle cx="16.10" cy="27.60" r="4.60" fill="none" stroke="currentColor" stroke-width="0.230" stroke-opacity=".6"></circle><circle cx="27.60" cy="27.60" r="4.60" fill="url(#fp2)" opacity="1"></circle><circle cx="27.60" cy="27.60" r="4.60" fill="none" stroke="currentColor" stroke-width="0.230" stroke-opacity=".6"></circle></svg><div style="font-size: 26px; font-weight: 500; letter-spacing: -0.005em; line-height: 1; margin-top: 1px">Yarden Amir</div><div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #5F5A52; margin-top: 6px">yardenamir.com · hand-coded, view source welcome</div></div>
+</div>
+</div>
+<svg id="ov" aria-hidden="true"></svg>
+<div id="pieces" aria-hidden="true"></div>
+<svg id="rig" aria-hidden="true"></svg>
+</div>
+
+<div id="scrim"></div>
+
+<div id="warn" role="button" tabindex="0" aria-label="Laser cutters are not a game. Tap the sheet to play. Pick a shape, place it on the flyer and press Cut; that piece of the flyer lifts out.">
+<div class="w1">LASER CUTTERS<br>ARE NOT A GAME!</div>
+<div class="w2">&#9654; tap the sheet to play</div>
+<div class="w3">Pick a shape, tap the flyer to place it, drag it where you like. Press Cut, and that piece of the flyer lifts out.</div>
+</div>
+<div id="dock"><div id="panel">
+<div id="status"><span id="hintT"></span><b id="readout"></b></div>
+<button id="arm" class="arm" aria-label="Arm the laser, cut a piece out of this flyer">
+<span class="t"><b>READY &middot; PRESS START</b><small>cut a piece out of this flyer</small></span>
+<span class="knob" aria-hidden="true"><span class="cap"></span><span class="klbl">START</span></span>
+</button>
+<div id="tray" role="radiogroup" aria-label="Shapes"><button class="shp" data-shape="rosette" role="radio" aria-label="Mashrabiya rosette" title="Mashrabiya rosette"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M10.0 7.1L10.0 6.6L10.1 6.0L10.2 5.5L10.3 5.1L10.5 4.6L10.7 4.1L11.0 3.7L11.3 3.3L11.6 2.9L12.0 2.5L12.4 2.9L12.7 3.3L13.0 3.7L13.3 4.1L13.5 4.6L13.7 5.1L13.8 5.5L13.9 6.0L14.0 6.6L14.0 7.1L14.4 6.7L14.9 6.4L15.3 6.2L15.7 5.9L16.2 5.7L16.7 5.6L17.2 5.4L17.7 5.3L18.2 5.3L18.7 5.3L18.7 5.8L18.7 6.3L18.6 6.8L18.4 7.3L18.3 7.8L18.1 8.3L17.8 8.7L17.6 9.1L17.3 9.6L16.9 10.0L17.4 10.0L18.0 10.1L18.5 10.2L18.9 10.3L19.4 10.5L19.9 10.7L20.3 11.0L20.7 11.3L21.1 11.6L21.5 12.0L21.1 12.4L20.7 12.7L20.3 13.0L19.9 13.3L19.4 13.5L18.9 13.7L18.5 13.8L18.0 13.9L17.4 14.0L16.9 14.0L17.3 14.4L17.6 14.9L17.8 15.3L18.1 15.7L18.3 16.2L18.4 16.7L18.6 17.2L18.7 17.7L18.7 18.2L18.7 18.7L18.2 18.7L17.7 18.7L17.2 18.6L16.7 18.4L16.2 18.3L15.7 18.1L15.3 17.8L14.9 17.6L14.4 17.3L14.0 16.9L14.0 17.4L13.9 18.0L13.8 18.5L13.7 18.9L13.5 19.4L13.3 19.9L13.0 20.3L12.7 20.7L12.4 21.1L12.0 21.5L11.6 21.1L11.3 20.7L11.0 20.3L10.7 19.9L10.5 19.4L10.3 18.9L10.2 18.5L10.1 18.0L10.0 17.4L10.0 16.9L9.6 17.3L9.1 17.6L8.7 17.8L8.3 18.1L7.8 18.3L7.3 18.4L6.8 18.6L6.3 18.7L5.8 18.7L5.3 18.7L5.3 18.2L5.3 17.7L5.4 17.2L5.6 16.7L5.7 16.2L5.9 15.7L6.2 15.3L6.4 14.9L6.7 14.4L7.1 14.0L6.6 14.0L6.0 13.9L5.5 13.8L5.1 13.7L4.6 13.5L4.1 13.3L3.7 13.0L3.3 12.7L2.9 12.4L2.5 12.0L2.9 11.6L3.3 11.3L3.7 11.0L4.1 10.7L4.6 10.5L5.1 10.3L5.5 10.2L6.0 10.1L6.6 10.0L7.1 10.0L6.7 9.6L6.4 9.1L6.2 8.7L5.9 8.3L5.7 7.8L5.6 7.3L5.4 6.8L5.3 6.3L5.3 5.8L5.3 5.3L5.8 5.3L6.3 5.3L6.8 5.4L7.3 5.6L7.8 5.7L8.3 5.9L8.7 6.2L9.1 6.4L9.6 6.7Z"/></svg></button><button class="shp" data-shape="carvedStar" role="radio" aria-label="Carved Gothic star" title="Carved Gothic star"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12.0 2.5L12.2 3.6L12.5 4.6L12.8 5.6L13.1 6.5L13.6 7.3L14.0 8.1L14.5 8.8L15.1 9.4L15.7 10.0L16.3 10.5L17.0 11.0L17.8 11.4L18.6 11.7L19.4 12.0L18.6 12.3L17.8 12.6L17.0 13.0L16.3 13.5L15.7 14.0L15.1 14.6L14.5 15.2L14.0 15.9L13.6 16.7L13.1 17.5L12.8 18.4L12.5 19.4L12.2 20.4L12.0 21.5L11.8 20.4L11.5 19.4L11.2 18.4L10.9 17.5L10.4 16.7L10.0 15.9L9.5 15.2L8.9 14.6L8.3 14.0L7.7 13.5L7.0 13.0L6.2 12.6L5.4 12.3L4.6 12.0L5.4 11.7L6.2 11.4L7.0 11.0L7.7 10.5L8.3 10.0L8.9 9.4L9.5 8.8L10.0 8.1L10.4 7.3L10.9 6.5L11.2 5.6L11.5 4.6L11.8 3.6Z"/></svg></button><button class="shp" data-shape="tracery" role="radio" aria-label="Lancet tracery" title="Lancet tracery"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6.7 21.5L11.6 21.5L11.6 12.2L11.6 11.8L11.6 11.5L11.5 11.1L11.4 10.8L11.3 10.4L11.1 10.1L11.0 9.7L10.8 9.4L10.5 9.1L10.3 8.9L10.0 8.6L9.8 8.4L9.5 8.1L9.2 8.0L8.8 8.1L8.6 8.4L8.3 8.6L8.0 8.9L7.8 9.1L7.6 9.4L7.4 9.7L7.2 10.1L7.0 10.4L6.9 10.8L6.8 11.1L6.8 11.5L6.7 11.8L6.7 12.2ZM12.4 21.5L17.3 21.5L17.3 12.2L17.3 11.8L17.2 11.5L17.2 11.1L17.1 10.8L17.0 10.4L16.8 10.1L16.6 9.7L16.4 9.4L16.2 9.1L16.0 8.9L15.7 8.6L15.4 8.4L15.2 8.1L14.8 8.0L14.5 8.1L14.2 8.4L14.0 8.6L13.7 8.9L13.5 9.1L13.2 9.4L13.0 9.7L12.9 10.1L12.7 10.4L12.6 10.8L12.5 11.1L12.4 11.5L12.4 11.8L12.4 12.2ZM14.0 4.5L13.9 4.8L13.9 5.1L13.7 5.3L13.6 5.6L13.4 5.8L13.2 6.0L12.9 6.2L12.6 6.3L12.3 6.4L12.0 6.4L11.7 6.4L11.4 6.3L11.1 6.2L10.8 6.0L10.6 5.8L10.4 5.6L10.3 5.3L10.1 5.1L10.1 4.8L10.0 4.5L10.1 4.2L10.1 3.9L10.3 3.6L10.4 3.3L10.6 3.1L10.8 2.9L11.1 2.7L11.4 2.6L11.7 2.5L12.0 2.5L12.3 2.5L12.6 2.6L12.9 2.7L13.2 2.9L13.4 3.1L13.6 3.3L13.7 3.6L13.9 3.9L13.9 4.2Z"/></svg></button><button class="shp" data-shape="quatrefoil" role="radio" aria-label="Quatrefoil" title="Quatrefoil"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M16.8 7.3L17.5 7.3L18.2 7.5L18.9 7.8L19.5 8.2L20.1 8.6L20.6 9.2L21.0 9.8L21.3 10.5L21.4 11.3L21.5 12.0L21.4 12.7L21.3 13.5L21.0 14.2L20.6 14.8L20.1 15.4L19.5 15.8L18.9 16.2L18.2 16.5L17.5 16.7L16.8 16.8L16.7 17.5L16.5 18.2L16.2 18.9L15.8 19.5L15.4 20.1L14.8 20.6L14.2 21.0L13.5 21.3L12.7 21.4L12.0 21.5L11.3 21.4L10.5 21.3L9.8 21.0L9.2 20.6L8.6 20.1L8.2 19.5L7.8 18.9L7.5 18.2L7.3 17.5L7.3 16.8L6.5 16.7L5.8 16.5L5.1 16.2L4.5 15.8L3.9 15.4L3.4 14.8L3.0 14.2L2.7 13.5L2.6 12.7L2.5 12.0L2.6 11.3L2.7 10.5L3.0 9.8L3.4 9.2L3.9 8.6L4.5 8.2L5.1 7.8L5.8 7.5L6.5 7.3L7.3 7.3L7.3 6.5L7.5 5.8L7.8 5.1L8.2 4.5L8.6 3.9L9.2 3.4L9.8 3.0L10.5 2.7L11.3 2.6L12.0 2.5L12.7 2.6L13.5 2.7L14.2 3.0L14.8 3.4L15.4 3.9L15.8 4.5L16.2 5.1L16.5 5.8L16.7 6.5Z"/></svg></button><button class="shp" data-shape="trefoil" role="radio" aria-label="Trefoil" title="Trefoil"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12.0 3.0L12.5 3.1L13.1 3.1L13.6 3.3L14.1 3.4L14.5 3.7L15.0 3.9L15.4 4.2L15.8 4.6L16.2 5.0L16.5 5.4L16.8 5.8L17.0 6.3L17.2 6.8L17.3 7.3L17.4 7.7L17.5 8.2L17.5 8.7L17.4 9.2L17.3 9.7L17.2 10.2L17.7 10.3L18.1 10.4L18.6 10.6L19.0 10.9L19.4 11.2L19.8 11.5L20.1 11.9L20.5 12.3L20.7 12.7L21.0 13.2L21.2 13.6L21.3 14.1L21.4 14.7L21.5 15.2L21.5 15.7L21.5 16.2L21.4 16.8L21.2 17.3L21.0 17.8L20.8 18.2L20.5 18.7L20.2 19.1L19.8 19.5L19.4 19.8L19.0 20.1L18.5 20.4L18.0 20.6L17.5 20.8L17.0 20.9L16.5 20.9L16.0 21.0L15.5 20.9L15.0 20.9L14.5 20.7L14.0 20.6L13.5 20.4L13.1 20.1L12.7 19.8L12.3 19.5L12.0 19.2L11.7 19.5L11.3 19.8L10.9 20.1L10.5 20.4L10.0 20.6L9.5 20.7L9.0 20.9L8.5 20.9L8.0 21.0L7.5 20.9L7.0 20.9L6.5 20.8L6.0 20.6L5.5 20.4L5.0 20.1L4.6 19.8L4.2 19.5L3.8 19.1L3.5 18.7L3.2 18.2L3.0 17.8L2.8 17.3L2.6 16.8L2.5 16.2L2.5 15.7L2.5 15.2L2.6 14.7L2.7 14.1L2.8 13.6L3.0 13.2L3.3 12.7L3.5 12.3L3.9 11.9L4.2 11.5L4.6 11.2L5.0 10.9L5.4 10.6L5.9 10.4L6.3 10.3L6.8 10.2L6.7 9.7L6.6 9.2L6.5 8.7L6.5 8.2L6.6 7.7L6.7 7.3L6.8 6.8L7.0 6.3L7.2 5.8L7.5 5.4L7.8 5.0L8.2 4.6L8.6 4.2L9.0 3.9L9.5 3.7L9.9 3.4L10.4 3.3L10.9 3.1L11.5 3.1Z"/></svg></button><button class="shp" data-shape="ogee" role="radio" aria-label="Ogee arch" title="Ogee arch"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6.4 21.5L6.4 12.0L6.4 11.5L6.5 11.0L6.5 10.6L6.7 10.2L6.8 9.9L7.0 9.5L7.2 9.2L7.4 8.9L7.6 8.6L7.8 8.4L8.1 8.1L8.4 7.9L8.6 7.6L8.9 7.4L9.2 7.2L9.5 7.0L9.8 6.7L10.0 6.5L10.3 6.3L10.5 6.0L10.8 5.8L11.0 5.5L11.2 5.2L11.4 4.9L11.6 4.6L11.7 4.2L11.8 3.8L11.9 3.4L12.0 3.0L12.0 2.5L12.0 3.0L12.1 3.4L12.2 3.8L12.3 4.2L12.4 4.6L12.6 4.9L12.8 5.2L13.0 5.5L13.2 5.8L13.5 6.0L13.7 6.3L14.0 6.5L14.2 6.7L14.5 7.0L14.8 7.2L15.1 7.4L15.4 7.6L15.6 7.9L15.9 8.1L16.2 8.4L16.4 8.6L16.6 8.9L16.8 9.2L17.0 9.5L17.2 9.9L17.3 10.2L17.5 10.6L17.5 11.0L17.6 11.5L17.6 12.0L17.6 21.5Z"/></svg></button><button class="shp" data-shape="egg" role="radio" aria-label="Egg" title="Egg"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M19.0 12.0L19.1 12.8L19.1 13.6L19.0 14.5L18.9 15.2L18.7 16.0L18.5 16.8L18.2 17.4L17.8 18.1L17.4 18.7L17.0 19.3L16.5 19.8L15.9 20.2L15.3 20.6L14.7 20.9L14.0 21.2L13.4 21.4L12.7 21.5L12.0 21.5L11.3 21.5L10.6 21.4L10.0 21.2L9.3 20.9L8.7 20.6L8.1 20.2L7.5 19.8L7.0 19.3L6.6 18.7L6.2 18.1L5.8 17.4L5.5 16.8L5.3 16.0L5.1 15.2L5.0 14.5L4.9 13.6L4.9 12.8L5.0 12.0L5.1 11.2L5.2 10.4L5.4 9.5L5.7 8.8L6.0 8.0L6.3 7.2L6.7 6.6L7.1 5.9L7.5 5.3L7.9 4.7L8.4 4.2L8.9 3.8L9.4 3.4L9.9 3.1L10.4 2.8L10.9 2.6L11.5 2.5L12.0 2.5L12.5 2.5L13.1 2.6L13.6 2.8L14.1 3.1L14.6 3.4L15.1 3.8L15.6 4.2L16.1 4.7L16.5 5.3L16.9 5.9L17.3 6.6L17.7 7.2L18.0 8.0L18.3 8.8L18.6 9.5L18.8 10.4L18.9 11.2Z"/></svg></button><button class="shp" data-shape="mark" role="radio" aria-label="Test-plate mark" title="Test-plate mark"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M7.9 5.2L7.8 5.7L7.7 6.2L7.4 6.7L7.1 7.1L6.7 7.4L6.2 7.7L5.7 7.8L5.2 7.9L4.7 7.8L4.2 7.7L3.7 7.4L3.3 7.1L3.0 6.7L2.7 6.2L2.6 5.7L2.5 5.2L2.6 4.7L2.7 4.2L3.0 3.7L3.3 3.3L3.7 3.0L4.2 2.7L4.7 2.6L5.2 2.5L5.7 2.6L6.2 2.7L6.7 3.0L7.1 3.3L7.4 3.7L7.7 4.2L7.8 4.7ZM14.7 5.2L14.6 5.7L14.5 6.2L14.2 6.7L13.9 7.1L13.5 7.4L13.0 7.7L12.5 7.8L12.0 7.9L11.5 7.8L11.0 7.7L10.5 7.4L10.1 7.1L9.8 6.7L9.5 6.2L9.4 5.7L9.3 5.2L9.4 4.7L9.5 4.2L9.8 3.7L10.1 3.3L10.5 3.0L11.0 2.7L11.5 2.6L12.0 2.5L12.5 2.6L13.0 2.7L13.5 3.0L13.9 3.3L14.2 3.7L14.5 4.2L14.6 4.7ZM21.5 5.2L21.4 5.7L21.3 6.2L21.0 6.7L20.7 7.1L20.3 7.4L19.8 7.7L19.3 7.8L18.8 7.9L18.3 7.8L17.8 7.7L17.3 7.4L16.9 7.1L16.6 6.7L16.3 6.2L16.2 5.7L16.1 5.2L16.2 4.7L16.3 4.2L16.6 3.7L16.9 3.3L17.3 3.0L17.8 2.7L18.3 2.6L18.8 2.5L19.3 2.6L19.8 2.7L20.3 3.0L20.7 3.3L21.0 3.7L21.3 4.2L21.4 4.7ZM7.9 12.0L7.8 12.5L7.7 13.0L7.4 13.5L7.1 13.9L6.7 14.2L6.2 14.5L5.7 14.6L5.2 14.7L4.7 14.6L4.2 14.5L3.7 14.2L3.3 13.9L3.0 13.5L2.7 13.0L2.6 12.5L2.5 12.0L2.6 11.5L2.7 11.0L3.0 10.5L3.3 10.1L3.7 9.8L4.2 9.5L4.7 9.4L5.2 9.3L5.7 9.4L6.2 9.5L6.7 9.8L7.1 10.1L7.4 10.5L7.7 11.0L7.8 11.5ZM14.7 12.0L14.6 12.5L14.5 13.0L14.2 13.5L13.9 13.9L13.5 14.2L13.0 14.5L12.5 14.6L12.0 14.7L11.5 14.6L11.0 14.5L10.5 14.2L10.1 13.9L9.8 13.5L9.5 13.0L9.4 12.5L9.3 12.0L9.4 11.5L9.5 11.0L9.8 10.5L10.1 10.1L10.5 9.8L11.0 9.5L11.5 9.4L12.0 9.3L12.5 9.4L13.0 9.5L13.5 9.8L13.9 10.1L14.2 10.5L14.5 11.0L14.6 11.5ZM21.5 12.0L21.4 12.5L21.3 13.0L21.0 13.5L20.7 13.9L20.3 14.2L19.8 14.5L19.3 14.6L18.8 14.7L18.3 14.6L17.8 14.5L17.3 14.2L16.9 13.9L16.6 13.5L16.3 13.0L16.2 12.5L16.1 12.0L16.2 11.5L16.3 11.0L16.6 10.5L16.9 10.1L17.3 9.8L17.8 9.5L18.3 9.4L18.8 9.3L19.3 9.4L19.8 9.5L20.3 9.8L20.7 10.1L21.0 10.5L21.3 11.0L21.4 11.5ZM7.9 18.8L7.8 19.3L7.7 19.8L7.4 20.3L7.1 20.7L6.7 21.0L6.2 21.3L5.7 21.4L5.2 21.5L4.7 21.4L4.2 21.3L3.7 21.0L3.3 20.7L3.0 20.3L2.7 19.8L2.6 19.3L2.5 18.8L2.6 18.3L2.7 17.8L3.0 17.3L3.3 16.9L3.7 16.6L4.2 16.3L4.7 16.2L5.2 16.1L5.7 16.2L6.2 16.3L6.7 16.6L7.1 16.9L7.4 17.3L7.7 17.8L7.8 18.3ZM14.7 18.8L14.6 19.3L14.5 19.8L14.2 20.3L13.9 20.7L13.5 21.0L13.0 21.3L12.5 21.4L12.0 21.5L11.5 21.4L11.0 21.3L10.5 21.0L10.1 20.7L9.8 20.3L9.5 19.8L9.4 19.3L9.3 18.8L9.4 18.3L9.5 17.8L9.8 17.3L10.1 16.9L10.5 16.6L11.0 16.3L11.5 16.2L12.0 16.1L12.5 16.2L13.0 16.3L13.5 16.6L13.9 16.9L14.2 17.3L14.5 17.8L14.6 18.3ZM21.5 18.8L21.4 19.3L21.3 19.8L21.0 20.3L20.7 20.7L20.3 21.0L19.8 21.3L19.3 21.4L18.8 21.5L18.3 21.4L17.8 21.3L17.3 21.0L16.9 20.7L16.6 20.3L16.3 19.8L16.2 19.3L16.1 18.8L16.2 18.3L16.3 17.8L16.6 17.3L16.9 16.9L17.3 16.6L17.8 16.3L18.3 16.2L18.8 16.1L19.3 16.2L19.8 16.3L20.3 16.6L20.7 16.9L21.0 17.3L21.3 17.8L21.4 18.3Z"/></svg></button></div>
+<div id="armedRow" class="row row3"><button id="cutB" class="btn primary">CUT</button><button id="clearB" class="btn">CLEAR</button><button id="doneB" class="btn">DONE</button></div>
+<div id="afterRow" class="row row2"><button id="shareB" class="btn primary">SHARE YOUR CUT &#8599;</button><button id="reloadB" class="btn">RELOAD FLYER</button></div>
+<div id="shareMsg"></div>
+</div></div>
+<script>
+(function () {
+const $ = (id) => document.getElementById(id);
+const stage = $('stage'), app = $('app'), ov = $('ov'), rig = $('rig'), piecesEl = $('pieces');
+const SVGNS = 'http://www.w3.org/2000/svg';
+const LIB = 'https://cdn.jsdelivr.net/npm/modern-screenshot@4.6.8/dist/index.js';
+const LOGO = "<defs><pattern id=\"tq0\" patternUnits=\"userSpaceOnUse\" width=\"0.780\" height=\"0.780\" patternTransform=\"rotate(45)\"><rect width=\"0.780\" height=\"0.420\" fill=\"currentColor\"></rect></pattern><pattern id=\"tq1\" patternUnits=\"userSpaceOnUse\" width=\"1.110\" height=\"1.110\" patternTransform=\"rotate(45)\"><rect width=\"1.110\" height=\"0.420\" fill=\"currentColor\"></rect></pattern><pattern id=\"tq2\" patternUnits=\"userSpaceOnUse\" width=\"1.560\" height=\"1.560\" patternTransform=\"rotate(45)\"><rect width=\"1.560\" height=\"0.420\" fill=\"currentColor\"></rect></pattern></defs><circle cx=\"6.00\" cy=\"6.00\" r=\"6.00\" fill=\"url(#tq0)\" opacity=\"0.55\"></circle><circle cx=\"6.00\" cy=\"6.00\" r=\"6.00\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.300\" stroke-opacity=\".6\"></circle><circle cx=\"21.00\" cy=\"6.00\" r=\"6.00\" fill=\"url(#tq1)\" opacity=\"0.55\"></circle><circle cx=\"21.00\" cy=\"6.00\" r=\"6.00\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.300\" stroke-opacity=\".6\"></circle><circle cx=\"36.00\" cy=\"6.00\" r=\"6.00\" fill=\"url(#tq2)\" opacity=\"0.55\"></circle><circle cx=\"36.00\" cy=\"6.00\" r=\"6.00\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.300\" stroke-opacity=\".6\"></circle><circle cx=\"6.00\" cy=\"21.00\" r=\"6.00\" fill=\"url(#tq0)\" opacity=\"0.8\"></circle><circle cx=\"6.00\" cy=\"21.00\" r=\"6.00\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.300\" stroke-opacity=\".6\"></circle><circle cx=\"21.00\" cy=\"21.00\" r=\"6.00\" fill=\"url(#tq1)\" opacity=\"0.8\"></circle><circle cx=\"21.00\" cy=\"21.00\" r=\"6.00\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.300\" stroke-opacity=\".6\"></circle><circle cx=\"36.00\" cy=\"21.00\" r=\"6.00\" fill=\"url(#tq2)\" opacity=\"0.8\"></circle><circle cx=\"36.00\" cy=\"21.00\" r=\"6.00\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.300\" stroke-opacity=\".6\"></circle><circle cx=\"6.00\" cy=\"36.00\" r=\"6.00\" fill=\"url(#tq0)\" opacity=\"1\"></circle><circle cx=\"6.00\" cy=\"36.00\" r=\"6.00\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.300\" stroke-opacity=\".6\"></circle><circle cx=\"21.00\" cy=\"36.00\" r=\"6.00\" fill=\"url(#tq1)\" opacity=\"1\"></circle><circle cx=\"21.00\" cy=\"36.00\" r=\"6.00\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.300\" stroke-opacity=\".6\"></circle><circle cx=\"36.00\" cy=\"36.00\" r=\"6.00\" fill=\"url(#tq2)\" opacity=\"1\"></circle><circle cx=\"36.00\" cy=\"36.00\" r=\"6.00\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.300\" stroke-opacity=\".6\"></circle>";
+// Cut shapes drawn from Yarden's own work. Each returns a list of paths in unit space
+// (roughly -1..1), each {pts, closed}. Closed paths become pieces; open paths are cut lines.
+(function (root) {
+  const TAU = Math.PI * 2;
+  const arcPts = (cx, cy, r, a0, a1, n) => { const o = []; for (let k = 0; k <= n; k++) { const t = a0 + (a1 - a0) * k / n; o.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); } return o; };
+  const close = (p) => ({ pts: p, closed: true });
+  // a straight edge bowed outward (away from c) by `bow` x its length, sampled
+  const bowed = (a, b, bow, c, n = 10) => {
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    let nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L;
+    if ((mx - c[0]) * nx + (my - c[1]) * ny < 0) { nx = -nx; ny = -ny; }
+    const o = [];
+    for (let k = 0; k < n; k++) { const t = k / n, off = bow * L * 4 * t * (1 - t); o.push([a[0] + (b[0] - a[0]) * t + nx * off, a[1] + (b[1] - a[1]) * t + ny * off]); }
+    return o;
+  };
+  const lancet = (cx, base, spring, w, n = 14) => {
+    // pointed (equilateral) arch, springing at y=spring, half-width w
+    const o = [[cx - w, base], [cx + w, base], [cx + w, spring]];
+    for (let k = 1; k <= n; k++) { const t = k / n * Math.PI / 3; o.push([cx - w + 2 * w * Math.cos(t), spring - 2 * w * Math.sin(t)]); }
+    for (let k = 1; k <= n; k++) { const t = 2 * Math.PI / 3 + k / n * Math.PI / 3; o.push([cx + w + 2 * w * Math.cos(t), spring - 2 * w * Math.sin(t)]); }
+    return o;
+  };
+  const lens = (cx, cy, len, wid, ang, n = 12) => {
+    // a grain: two arcs meeting in points at both ends
+    const o = [];
+    for (let k = 0; k < n; k++) { const t = -1 + 2 * k / n; o.push([t * len / 2, -wid / 2 * (1 - t * t)]); }
+    for (let k = 0; k < n; k++) { const t = 1 - 2 * k / n; o.push([t * len / 2, wid / 2 * (1 - t * t)]); }
+    const c = Math.cos(ang), s = Math.sin(ang);
+    return o.map(([x, y]) => [cx + x * c - y * s, cy + x * s + y * c]);
+  };
+
+  const SHAPES = {
+    // Mashrabiya, Museum for Islamic Art: the eight-point star, each arm bowed out ~10% "into a petal"
+    rosette() {
+      const o = [];
+      for (let k = 0; k < 8; k++) {
+        const a = -Math.PI / 2 + k * TAU / 8, b = a + TAU / 16;
+        const tip = [Math.cos(a), Math.sin(a)], inn = [0.56 * Math.cos(b), 0.56 * Math.sin(b)];
+        const prevIn = [0.56 * Math.cos(a - TAU / 16), 0.56 * Math.sin(a - TAU / 16)];
+        o.push(...bowed(prevIn, tip, 0.1, [0, 0]), ...bowed(tip, inn, 0.1, [0, 0]));
+      }
+      return [close(o)];
+    },
+    // Aumbry 2.0, the hand-carved Gothic piercing: a four-point star of concave arcs
+    carvedStar() {
+      const o = [], tips = [[0, -1], [0.78, 0], [0, 1], [-0.78, 0]];
+      for (let k = 0; k < 4; k++) {
+        const A = tips[k], B = tips[(k + 1) % 4], C = [(A[0] + B[0]) * 0.18, (A[1] + B[1]) * 0.18];
+        for (let j = 0; j < 14; j++) { const t = j / 14; o.push([(1 - t) * (1 - t) * A[0] + 2 * (1 - t) * t * C[0] + t * t * B[0], (1 - t) * (1 - t) * A[1] + 2 * (1 - t) * t * C[1] + t * t * B[1]]); }
+      }
+      return [close(o)];
+    },
+    // Aumbry 2.0 tracery: two pointed lancets under a round oculus, three openings
+    tracery() {
+      return [close(lancet(-0.29, 1, 0.05, 0.25)), close(lancet(0.29, 1, 0.05, 0.25)), close(arcPts(0, -0.74, 0.2, 0, TAU, 40).slice(0, -1))];
+    },
+    // Seven Species porcelain: an ear of wheat, the stem a cut line, each grain its own piece
+    wheat() {
+      // an icon of an ear: a straight stem, three pairs of plump grains and one at the top, none touching
+      const L = 0.46, W = 0.22, a = 0.6, gap = 0.04, top = -0.66;
+      const p = [{ pts: [[0, 1.1], [0, top]], closed: false }];
+      [0.42, -0.04, -0.5].forEach((y) => {
+        [-1, 1].forEach((side) => {
+          const ang = -Math.PI / 2 + side * a;
+          p.push(close(lens(Math.cos(ang) * (gap + L / 2) + side * 0.02, y + Math.sin(ang) * (gap + L / 2), L, W, ang, 14)));
+        });
+      });
+      p.push(close(lens(0, top - gap - L / 2, L, W, -Math.PI / 2, 14)));
+      return p;
+    },
+    // The first ceramic test: an octagonal tile cut into eight tone wedges
+    radialTile() {
+      const v = []; for (let k = 0; k < 8; k++) { const a = -Math.PI / 2 + TAU / 16 + k * TAU / 8; v.push([Math.cos(a), Math.sin(a)]); }
+      const p = [close(v)];
+      v.forEach((q) => p.push({ pts: [[0, 0], q], closed: false }));
+      return p;
+    },
+    // Parametric planters: one tapered terracotta pot from the gradient column
+    planter() {
+      return [close([[-0.74, -0.86], [0.74, -0.86], [0.74, -0.6], [0.64, -0.6], [0.44, 0.92], [-0.44, 0.92], [-0.64, -0.6], [-0.74, -0.6]])];
+    },
+    // Aumbry 2.0: the forged key
+    key() {
+      const cy = -0.55, r = 0.4, hw = 0.07, jy = cy + Math.sqrt(r * r - hw * hw);
+      const a0 = Math.atan2(jy - cy, -hw), a1 = Math.atan2(jy - cy, hw) + TAU;
+      const o = [[hw, jy], [hw, 0.52], [0.36, 0.52], [0.36, 0.64], [0.24, 0.64], [0.24, 0.74], [0.36, 0.74], [0.36, 0.9], [hw, 0.9], [hw, 1.0], [-hw, 1.0], [-hw, jy]];
+      const arc = arcPts(0, cy, r, a0, a1, 44);
+      return [close(o.concat(arc.slice(1, -1)))];
+    },
+    // Passover pot holders and Gothic tracery alike: the quatrefoil
+    quatrefoil() {
+      const o = [], d = 0.48, r = 0.48;
+      [[d, 0, -Math.PI / 2], [0, d, 0], [-d, 0, Math.PI / 2], [0, -d, Math.PI]].forEach(([cx, cy, a]) => o.push(...arcPts(cx, cy, r, a, a + Math.PI, 20).slice(0, -1)));
+      return [close(o)];
+    },
+    // G-code muddler: a toolpath ring with its coordinates jittered into a nest
+    nest() {
+      const o = []; let s = 7;
+      const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+      for (let k = 0; k < 90; k++) { const a = k / 90 * TAU, rr = 1 + (rnd() - 0.5) * 0.12 + 0.04 * Math.sin(a * 7); o.push([rr * Math.cos(a), rr * Math.sin(a)]); }
+      return [close(o)];
+    },
+    // Aumbry 2.0 tracery: the mouchette, a round head trailing into a curved, tapering flame
+    mouchette() {
+      // A round head and two curves that leave it along its own edge (tangent) and sweep to one point.
+      const C = [0, -0.4], R = 0.44, T = [0.18, 1.05];
+      const P = (deg) => [C[0] + R * Math.cos(deg * Math.PI / 180), C[1] + R * Math.sin(deg * Math.PI / 180)];
+      const cub = (a, b, c, d, n) => { const o = []; for (let k = 0; k <= n; k++) { const t = k / n, u = 1 - t; o.push([u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]); } return o; };
+      const aR = 4, aL = 172;                       // where the flanks leave the circle (y points down)
+      const PR = P(aR), PL = P(aL);
+      const tR = [-Math.sin(aR * Math.PI / 180), Math.cos(aR * Math.PI / 180)];   // heading down, clockwise
+      const tL = [Math.sin(aL * Math.PI / 180), -Math.cos(aL * Math.PI / 180)];   // heading down, anticlockwise
+      const arrive = [-0.62, 0.78];                 // both flanks reach the tip travelling this way: a pointed, curled tail
+      const cap = arcPts(C[0], C[1], R, aR * Math.PI / 180, (aL - 360) * Math.PI / 180, 44);   // over the top, right to left
+      const left = cub(PL, [PL[0] + tL[0] * 0.55, PL[1] + tL[1] * 0.55], [T[0] - arrive[0] * 0.95, T[1] - arrive[1] * 0.95], T, 44);
+      const right = cub(PR, [PR[0] + tR[0] * 0.7, PR[1] + tR[1] * 0.7], [T[0] - arrive[0] * 0.55, T[1] - arrive[1] * 0.55], T, 44);
+      return [close(cap.slice(0, -1).concat(left.slice(0, -1), right.reverse().slice(0, -1)))];
+    },
+    // The mashrabiya: one medallion of the lattice, a six-armed star inside a ring with the openings between its arms (gen_lattice.js)
+    medallion() {
+      return [[[-0.125,-0.217],[-0.13,-0.258],[-0.134,-0.299],[-0.136,-0.34],[-0.136,-0.381],[-0.134,-0.421],[-0.131,-0.461],[-0.126,-0.5],[-0.119,-0.54],[-0.11,-0.578],[-0.099,-0.617],[-0.087,-0.655],[-0.073,-0.693],[-0.058,-0.73],[-0.04,-0.767],[-0.021,-0.804],[0,-0.84],[0.021,-0.804],[0.04,-0.767],[0.058,-0.73],[0.073,-0.693],[0.087,-0.655],[0.099,-0.617],[0.11,-0.578],[0.119,-0.54],[0.126,-0.5],[0.131,-0.461],[0.134,-0.421],[0.136,-0.381],[0.136,-0.34],[0.134,-0.299],[0.13,-0.258],[0.125,-0.217],[0.158,-0.242],[0.192,-0.266],[0.227,-0.288],[0.262,-0.308],[0.298,-0.327],[0.334,-0.344],[0.371,-0.359],[0.408,-0.372],[0.446,-0.384],[0.484,-0.395],[0.523,-0.403],[0.563,-0.41],[0.603,-0.415],[0.644,-0.418],[0.686,-0.42],[0.727,-0.42],[0.706,-0.384],[0.684,-0.349],[0.661,-0.315],[0.636,-0.283],[0.611,-0.252],[0.584,-0.222],[0.556,-0.194],[0.527,-0.167],[0.496,-0.141],[0.464,-0.117],[0.432,-0.094],[0.398,-0.073],[0.363,-0.053],[0.326,-0.034],[0.289,-0.016],[0.25,0],[0.289,0.016],[0.326,0.034],[0.363,0.053],[0.398,0.073],[0.432,0.094],[0.464,0.117],[0.496,0.141],[0.527,0.167],[0.556,0.194],[0.584,0.222],[0.611,0.252],[0.636,0.283],[0.661,0.315],[0.684,0.349],[0.706,0.384],[0.727,0.42],[0.686,0.42],[0.644,0.418],[0.603,0.415],[0.563,0.41],[0.523,0.403],[0.484,0.395],[0.446,0.384],[0.408,0.372],[0.371,0.359],[0.334,0.344],[0.298,0.327],[0.262,0.308],[0.227,0.288],[0.192,0.266],[0.158,0.242],[0.125,0.217],[0.13,0.258],[0.134,0.299],[0.136,0.34],[0.136,0.381],[0.134,0.421],[0.131,0.461],[0.126,0.5],[0.119,0.54],[0.11,0.578],[0.099,0.617],[0.087,0.655],[0.073,0.693],[0.058,0.73],[0.04,0.767],[0.021,0.804],[0,0.84],[-0.021,0.804],[-0.04,0.767],[-0.058,0.73],[-0.073,0.693],[-0.087,0.655],[-0.099,0.617],[-0.11,0.578],[-0.119,0.54],[-0.126,0.5],[-0.131,0.461],[-0.134,0.421],[-0.136,0.381],[-0.136,0.34],[-0.134,0.299],[-0.13,0.258],[-0.125,0.217],[-0.158,0.242],[-0.192,0.266],[-0.227,0.288],[-0.262,0.308],[-0.298,0.327],[-0.334,0.344],[-0.371,0.359],[-0.408,0.372],[-0.446,0.384],[-0.484,0.395],[-0.523,0.403],[-0.563,0.41],[-0.603,0.415],[-0.644,0.418],[-0.686,0.42],[-0.727,0.42],[-0.706,0.384],[-0.684,0.349],[-0.661,0.315],[-0.636,0.283],[-0.611,0.252],[-0.584,0.222],[-0.556,0.194],[-0.527,0.167],[-0.496,0.141],[-0.464,0.117],[-0.432,0.094],[-0.398,0.073],[-0.363,0.053],[-0.326,0.034],[-0.289,0.016],[-0.25,0],[-0.289,-0.016],[-0.326,-0.034],[-0.363,-0.053],[-0.398,-0.073],[-0.432,-0.094],[-0.464,-0.117],[-0.496,-0.141],[-0.527,-0.167],[-0.556,-0.194],[-0.584,-0.222],[-0.611,-0.252],[-0.636,-0.283],[-0.661,-0.315],[-0.684,-0.349],[-0.706,-0.384],[-0.727,-0.42],[-0.686,-0.42],[-0.644,-0.418],[-0.603,-0.415],[-0.563,-0.41],[-0.523,-0.403],[-0.484,-0.395],[-0.446,-0.384],[-0.408,-0.372],[-0.371,-0.359],[-0.334,-0.344],[-0.298,-0.327],[-0.262,-0.308],[-0.227,-0.288],[-0.192,-0.266],[-0.158,-0.242]],[[0.154,-0.776],[0.16,-0.754],[0.166,-0.732],[0.17,-0.71],[0.175,-0.689],[0.179,-0.668],[0.182,-0.647],[0.185,-0.626],[0.188,-0.606],[0.19,-0.586],[0.192,-0.566],[0.194,-0.547],[0.195,-0.528],[0.196,-0.509],[0.196,-0.492],[0.196,-0.474],[0.196,-0.457],[0.196,-0.441],[0.196,-0.425],[0.195,-0.409],[0.194,-0.394],[0.194,-0.38],[0.192,-0.366],[0.191,-0.352],[0.19,-0.339],[0.189,-0.327],[0.199,-0.334],[0.209,-0.342],[0.221,-0.349],[0.232,-0.358],[0.244,-0.365],[0.257,-0.373],[0.27,-0.382],[0.284,-0.39],[0.298,-0.399],[0.312,-0.407],[0.328,-0.416],[0.343,-0.424],[0.36,-0.433],[0.377,-0.441],[0.394,-0.449],[0.412,-0.458],[0.43,-0.466],[0.45,-0.474],[0.469,-0.481],[0.489,-0.489],[0.509,-0.496],[0.53,-0.503],[0.551,-0.51],[0.573,-0.516],[0.595,-0.522],[0.617,-0.541],[0.608,-0.551],[0.598,-0.561],[0.589,-0.57],[0.58,-0.58],[0.57,-0.589],[0.561,-0.598],[0.551,-0.608],[0.541,-0.617],[0.531,-0.625],[0.52,-0.634],[0.51,-0.642],[0.499,-0.651],[0.488,-0.659],[0.478,-0.667],[0.467,-0.674],[0.456,-0.682],[0.444,-0.689],[0.433,-0.696],[0.422,-0.703],[0.41,-0.71],[0.398,-0.717],[0.387,-0.723],[0.375,-0.729],[0.363,-0.735],[0.351,-0.741],[0.338,-0.747],[0.326,-0.752],[0.314,-0.758],[0.301,-0.763],[0.289,-0.767],[0.276,-0.772],[0.264,-0.776],[0.251,-0.781],[0.238,-0.785],[0.225,-0.788],[0.212,-0.792],[0.199,-0.795],[0.186,-0.799],[0.173,-0.802],[0.16,-0.804]],[[0.749,-0.254],[0.733,-0.238],[0.717,-0.223],[0.7,-0.207],[0.684,-0.193],[0.668,-0.179],[0.651,-0.165],[0.635,-0.152],[0.619,-0.14],[0.603,-0.128],[0.586,-0.117],[0.57,-0.106],[0.555,-0.095],[0.539,-0.085],[0.524,-0.076],[0.509,-0.067],[0.494,-0.058],[0.48,-0.05],[0.466,-0.043],[0.452,-0.036],[0.438,-0.029],[0.426,-0.022],[0.413,-0.016],[0.401,-0.01],[0.389,-0.005],[0.378,0],[0.389,0.005],[0.401,0.01],[0.413,0.016],[0.426,0.022],[0.438,0.029],[0.452,0.036],[0.466,0.043],[0.48,0.05],[0.494,0.058],[0.509,0.067],[0.524,0.076],[0.539,0.085],[0.555,0.095],[0.57,0.106],[0.586,0.117],[0.603,0.128],[0.619,0.14],[0.635,0.152],[0.651,0.165],[0.668,0.179],[0.684,0.193],[0.7,0.207],[0.717,0.223],[0.733,0.238],[0.749,0.254],[0.776,0.264],[0.781,0.251],[0.785,0.238],[0.788,0.225],[0.792,0.212],[0.795,0.199],[0.799,0.186],[0.802,0.173],[0.804,0.16],[0.807,0.147],[0.809,0.134],[0.811,0.12],[0.813,0.107],[0.815,0.094],[0.816,0.08],[0.817,0.067],[0.818,0.054],[0.819,0.04],[0.82,0.027],[0.82,0.013],[0.82,0],[0.82,-0.013],[0.82,-0.027],[0.819,-0.04],[0.818,-0.054],[0.817,-0.067],[0.816,-0.08],[0.815,-0.094],[0.813,-0.107],[0.811,-0.12],[0.809,-0.134],[0.807,-0.147],[0.804,-0.16],[0.802,-0.173],[0.799,-0.186],[0.795,-0.199],[0.792,-0.212],[0.788,-0.225],[0.785,-0.238],[0.781,-0.251],[0.776,-0.264]],[[0.595,0.522],[0.573,0.516],[0.551,0.51],[0.53,0.503],[0.509,0.496],[0.489,0.489],[0.469,0.481],[0.45,0.474],[0.43,0.466],[0.412,0.458],[0.394,0.449],[0.377,0.441],[0.36,0.433],[0.343,0.424],[0.328,0.416],[0.312,0.407],[0.298,0.399],[0.284,0.39],[0.27,0.382],[0.257,0.373],[0.244,0.365],[0.232,0.358],[0.221,0.349],[0.209,0.342],[0.199,0.334],[0.189,0.327],[0.19,0.339],[0.191,0.352],[0.192,0.366],[0.194,0.38],[0.194,0.394],[0.195,0.409],[0.196,0.425],[0.196,0.441],[0.196,0.457],[0.196,0.474],[0.196,0.492],[0.196,0.509],[0.195,0.528],[0.194,0.547],[0.192,0.566],[0.19,0.586],[0.188,0.606],[0.185,0.626],[0.182,0.647],[0.179,0.668],[0.175,0.689],[0.17,0.71],[0.166,0.732],[0.16,0.754],[0.154,0.776],[0.16,0.804],[0.173,0.802],[0.186,0.799],[0.199,0.795],[0.212,0.792],[0.225,0.788],[0.238,0.785],[0.251,0.781],[0.264,0.776],[0.276,0.772],[0.289,0.767],[0.301,0.763],[0.314,0.758],[0.326,0.752],[0.338,0.747],[0.351,0.741],[0.363,0.735],[0.375,0.729],[0.387,0.723],[0.398,0.717],[0.41,0.71],[0.422,0.703],[0.433,0.696],[0.444,0.689],[0.456,0.682],[0.467,0.674],[0.478,0.667],[0.488,0.659],[0.499,0.651],[0.51,0.642],[0.52,0.634],[0.531,0.625],[0.541,0.617],[0.551,0.608],[0.561,0.598],[0.57,0.589],[0.58,0.58],[0.589,0.57],[0.598,0.561],[0.608,0.551],[0.617,0.541]],[[-0.154,0.776],[-0.16,0.754],[-0.166,0.732],[-0.17,0.71],[-0.175,0.689],[-0.179,0.668],[-0.182,0.647],[-0.185,0.626],[-0.188,0.606],[-0.19,0.586],[-0.192,0.566],[-0.194,0.547],[-0.195,0.528],[-0.196,0.509],[-0.196,0.492],[-0.196,0.474],[-0.196,0.457],[-0.196,0.441],[-0.196,0.425],[-0.195,0.409],[-0.194,0.394],[-0.194,0.38],[-0.192,0.366],[-0.191,0.352],[-0.19,0.339],[-0.189,0.327],[-0.199,0.334],[-0.209,0.342],[-0.221,0.349],[-0.232,0.358],[-0.244,0.365],[-0.257,0.373],[-0.27,0.382],[-0.284,0.39],[-0.298,0.399],[-0.312,0.407],[-0.328,0.416],[-0.343,0.424],[-0.36,0.433],[-0.377,0.441],[-0.394,0.449],[-0.412,0.458],[-0.43,0.466],[-0.45,0.474],[-0.469,0.481],[-0.489,0.489],[-0.509,0.496],[-0.53,0.503],[-0.551,0.51],[-0.573,0.516],[-0.595,0.522],[-0.617,0.541],[-0.608,0.551],[-0.598,0.561],[-0.589,0.57],[-0.58,0.58],[-0.57,0.589],[-0.561,0.598],[-0.551,0.608],[-0.541,0.617],[-0.531,0.625],[-0.52,0.634],[-0.51,0.642],[-0.499,0.651],[-0.488,0.659],[-0.478,0.667],[-0.467,0.674],[-0.456,0.682],[-0.444,0.689],[-0.433,0.696],[-0.422,0.703],[-0.41,0.71],[-0.398,0.717],[-0.387,0.723],[-0.375,0.729],[-0.363,0.735],[-0.351,0.741],[-0.338,0.747],[-0.326,0.752],[-0.314,0.758],[-0.301,0.763],[-0.289,0.767],[-0.276,0.772],[-0.264,0.776],[-0.251,0.781],[-0.238,0.785],[-0.225,0.788],[-0.212,0.792],[-0.199,0.795],[-0.186,0.799],[-0.173,0.802],[-0.16,0.804]],[[-0.749,0.254],[-0.733,0.238],[-0.717,0.223],[-0.7,0.207],[-0.684,0.193],[-0.668,0.179],[-0.651,0.165],[-0.635,0.152],[-0.619,0.14],[-0.603,0.128],[-0.586,0.117],[-0.57,0.106],[-0.555,0.095],[-0.539,0.085],[-0.524,0.076],[-0.509,0.067],[-0.494,0.058],[-0.48,0.05],[-0.466,0.043],[-0.452,0.036],[-0.438,0.029],[-0.426,0.022],[-0.413,0.016],[-0.401,0.01],[-0.389,0.005],[-0.378,0],[-0.389,-0.005],[-0.401,-0.01],[-0.413,-0.016],[-0.426,-0.022],[-0.438,-0.029],[-0.452,-0.036],[-0.466,-0.043],[-0.48,-0.05],[-0.494,-0.058],[-0.509,-0.067],[-0.524,-0.076],[-0.539,-0.085],[-0.555,-0.095],[-0.57,-0.106],[-0.586,-0.117],[-0.603,-0.128],[-0.619,-0.14],[-0.635,-0.152],[-0.651,-0.165],[-0.668,-0.179],[-0.684,-0.193],[-0.7,-0.207],[-0.717,-0.223],[-0.733,-0.238],[-0.749,-0.254],[-0.776,-0.264],[-0.781,-0.251],[-0.785,-0.238],[-0.788,-0.225],[-0.792,-0.212],[-0.795,-0.199],[-0.799,-0.186],[-0.802,-0.173],[-0.804,-0.16],[-0.807,-0.147],[-0.809,-0.134],[-0.811,-0.12],[-0.813,-0.107],[-0.815,-0.094],[-0.816,-0.08],[-0.817,-0.067],[-0.818,-0.054],[-0.819,-0.04],[-0.82,-0.027],[-0.82,-0.013],[-0.82,0],[-0.82,0.013],[-0.82,0.027],[-0.819,0.04],[-0.818,0.054],[-0.817,0.067],[-0.816,0.08],[-0.815,0.094],[-0.813,0.107],[-0.811,0.12],[-0.809,0.134],[-0.807,0.147],[-0.804,0.16],[-0.802,0.173],[-0.799,0.186],[-0.795,0.199],[-0.792,0.212],[-0.788,0.225],[-0.785,0.238],[-0.781,0.251],[-0.776,0.264]],[[-0.595,-0.522],[-0.573,-0.516],[-0.551,-0.51],[-0.53,-0.503],[-0.509,-0.496],[-0.489,-0.489],[-0.469,-0.481],[-0.45,-0.474],[-0.43,-0.466],[-0.412,-0.458],[-0.394,-0.449],[-0.377,-0.441],[-0.36,-0.433],[-0.343,-0.424],[-0.328,-0.416],[-0.312,-0.407],[-0.298,-0.399],[-0.284,-0.39],[-0.27,-0.382],[-0.257,-0.373],[-0.244,-0.365],[-0.232,-0.358],[-0.221,-0.349],[-0.209,-0.342],[-0.199,-0.334],[-0.189,-0.327],[-0.19,-0.339],[-0.191,-0.352],[-0.192,-0.366],[-0.194,-0.38],[-0.194,-0.394],[-0.195,-0.409],[-0.196,-0.425],[-0.196,-0.441],[-0.196,-0.457],[-0.196,-0.474],[-0.196,-0.492],[-0.196,-0.509],[-0.195,-0.528],[-0.194,-0.547],[-0.192,-0.566],[-0.19,-0.586],[-0.188,-0.606],[-0.185,-0.626],[-0.182,-0.647],[-0.179,-0.668],[-0.175,-0.689],[-0.17,-0.71],[-0.166,-0.732],[-0.16,-0.754],[-0.154,-0.776],[-0.16,-0.804],[-0.173,-0.802],[-0.186,-0.799],[-0.199,-0.795],[-0.212,-0.792],[-0.225,-0.788],[-0.238,-0.785],[-0.251,-0.781],[-0.264,-0.776],[-0.276,-0.772],[-0.289,-0.767],[-0.301,-0.763],[-0.314,-0.758],[-0.326,-0.752],[-0.338,-0.747],[-0.351,-0.741],[-0.363,-0.735],[-0.375,-0.729],[-0.387,-0.723],[-0.398,-0.717],[-0.41,-0.71],[-0.422,-0.703],[-0.433,-0.696],[-0.444,-0.689],[-0.456,-0.682],[-0.467,-0.674],[-0.478,-0.667],[-0.488,-0.659],[-0.499,-0.651],[-0.51,-0.642],[-0.52,-0.634],[-0.531,-0.625],[-0.541,-0.617],[-0.551,-0.608],[-0.561,-0.598],[-0.57,-0.589],[-0.58,-0.58],[-0.589,-0.57],[-0.598,-0.561],[-0.608,-0.551],[-0.617,-0.541]]].map((r) => close(r));
+    },
+    // Paisley (boteh): a round body whose top tapers and hooks over, one smooth contour
+    paisley() {
+      const C = [-0.1, 0.42], R = 0.52, T = [0.62, -0.5];
+      const P = (deg) => [C[0] + R * Math.cos(deg * Math.PI / 180), C[1] + R * Math.sin(deg * Math.PI / 180)];
+      const cub = (a, b, c, d, n) => { const o = []; for (let k = 0; k <= n; k++) { const t = k / n, u = 1 - t; o.push([u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]); } return o; };
+      const aL = 190, aR = 350;                     // the flanks leave the body here, heading up (y points down)
+      const PL = P(aL), PR = P(aR);
+      const tL = [-Math.sin(aL * Math.PI / 180), Math.cos(aL * Math.PI / 180)];   // continuing the body's turn: up the left
+      const tR = [Math.sin(aR * Math.PI / 180), -Math.cos(aR * Math.PI / 180)];   // against it: up the right
+      const arrive = [0.42, 0.91];                   // the tip hooks over to the right and down
+      // the round body: from the right flank, down round the bottom, up to the left flank
+      const arc = []; const a0 = (aR - 360) * Math.PI / 180, a1 = aL * Math.PI / 180;
+      for (let k = 0; k <= 48; k++) { const t = a0 + (a1 - a0) * k / 48; arc.push([C[0] + R * Math.cos(t), C[1] + R * Math.sin(t)]); }
+      const left = cub(PL, [PL[0] + tL[0] * 1.05, PL[1] + tL[1] * 1.05], [T[0] - arrive[0] * 1.05, T[1] - arrive[1] * 1.05], T, 56);
+      const right = cub(PR, [PR[0] + tR[0] * 0.42, PR[1] + tR[1] * 0.42], [T[0] - arrive[0] * 0.5, T[1] - arrive[1] * 0.5], T, 56);
+      return [close(arc.slice(0, -1).concat(left.slice(0, -1), right.reverse().slice(0, -1)))];
+    },
+    // The egg from the Passover pot holder: fuller at the base, narrower at the top
+    egg() {
+      const o = []; for (let k = 0; k < 72; k++) { const t = k / 72 * 2 * Math.PI; o.push([0.74 * Math.cos(t) * (1 + 0.13 * Math.sin(t)), Math.sin(t)]); }
+      return [close(o)];
+    },
+    // Joinery: a board end cut with two dovetails
+    dovetail() {
+      // the tail board and its mating pin board, separated by a kerf: two pieces that fit together
+      const prof = [[-1, 0.15], [-0.68, 0.15], [-0.86, -0.95], [-0.2, -0.95], [-0.36, 0.15], [0.36, 0.15], [0.2, -0.95], [0.86, -0.95], [0.68, 0.15], [1, 0.15]];
+      const tails = [[-1, 1], [1, 1]].concat(prof.slice().reverse());
+      // offset the joint line upward by the kerf (mitred), for the pin board's edge
+      const g = 0.07, nrm = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy); return [dy / m, -dx / m]; };
+      const off = prof.map((p, i) => {
+        if (i === 0 || i === prof.length - 1) { const n = i === 0 ? nrm(prof[0], prof[1]) : nrm(prof[i - 1], prof[i]); return [p[0], p[1] + n[1] * g]; }
+        const n1 = nrm(prof[i - 1], p), n2 = nrm(p, prof[i + 1]), k = g / (1 + n1[0] * n2[0] + n1[1] * n2[1]);
+        return [p[0] + (n1[0] + n2[0]) * k, p[1] + (n1[1] + n2[1]) * k];
+      });
+      // one board outline and one joint line across it: the line is shared by both pieces
+      return [close([[-1, -1.75], [1, -1.75], [1, 1], [-1, 1]]), { pts: prof, closed: false }];
+    },
+    // The Seven Species tiles: a pomegranate, round body and crowned top
+    pomegranate() {
+      const C = [0, 0.18], R = 0.8, o = [];
+      const a0 = -70 * Math.PI / 180, a1 = (-110 + 360) * Math.PI / 180;
+      for (let k = 0; k <= 60; k++) { const t = a0 + (a1 - a0) * k / 60; o.push([C[0] + R * Math.cos(t), C[1] + R * Math.sin(t)]); }
+      const nl = [C[0] + R * Math.cos(a1), C[1] + R * Math.sin(a1)], nr = [C[0] + R * Math.cos(a0), C[1] + R * Math.sin(a0)];
+      // neck, then a crown of five points
+      o.push([nl[0] + 0.02, -0.82], [-0.34, -1.02], [-0.2, -0.86], [-0.1, -1.08], [0, -0.88], [0.1, -1.08], [0.2, -0.86], [0.34, -1.02], [nr[0] - 0.02, -0.82]);
+      return [close(o)];
+    },
+    // Islamic and late-Gothic windows: the ogee arch, its top an S-curve rising to a point
+    ogee() {
+      const cub = (a, b, c, d, n) => { const o = []; for (let k = 0; k <= n; k++) { const t = k / n, u = 1 - t; o.push([u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]); } return o; };
+      const w = 0.62, sp = -0.05, ap = [0, -1.1];
+      const L = cub([-w, sp], [-w, -0.62], [0, -0.55], ap, 30), R = cub(ap, [0, -0.55], [w, -0.62], [w, sp], 30);
+      return [close([[-w, 1], ...L, ...R.slice(1), [w, 1]])];
+    },
+    // Gothic tracery: the trefoil, three lobes
+    trefoil() {
+      const n = 3, d = 0.46, r = 0.54, o = [];
+      for (let k = 0; k < 120; k++) {
+        const th = -Math.PI / 2 + k / 120 * 2 * Math.PI; let best = 0;
+        for (let j = 0; j < n; j++) { const a = -Math.PI / 2 + j * 2 * Math.PI / n, cx = d * Math.cos(a), cy = d * Math.sin(a);
+          const b = cx * Math.cos(th) + cy * Math.sin(th), c = cx * cx + cy * cy - r * r, disc = b * b - c; if (disc >= 0) best = Math.max(best, b + Math.sqrt(disc)); }
+        o.push([best * Math.cos(th), best * Math.sin(th)]);
+      }
+      return [close(o)];
+    },
+    // The laser bed under the flyer: seven honeycomb cells, each its own piece
+    honeycomb() {
+      const R = 0.34, gap = 0.05, p = [], hex = (cx, cy) => { const o = []; for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; o.push([cx + (R - gap) * Math.cos(a), cy + (R - gap) * Math.sin(a)]); } return close(o); };
+      const w = Math.sqrt(3) * R; p.push(hex(0, 0));
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; p.push(hex(w * Math.cos(a), w * Math.sin(a))); }
+      return p;
+    },
+    // the test-plate mark: nine circles
+    mark() {
+      const p = []; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) p.push(close(arcPts(i * 0.68, j * 0.68, 0.27, 0, TAU, 32).slice(0, -1)));
+      return p;
+    },
+  };
+  root.CUT_SHAPES = SHAPES;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+class Game {
+  constructor() {
+    this.state = { strokes: [], cur: null };
+    this.parts = []; this.faceKey = '';
+    this.W = 0; this.H = 0;
+    this.mode = 'idle';        // idle | intro | tracing | draw | cutting
+    this.introDone = false;
+    this.segs = []; this.total = 0; this.el = 0; this.job = null;
+    this.smoke = []; this.now = 0; this.raf = null;
+    this.lastJob = null; this.jobPartsStart = 0;
+    this.storyFile = null; this.storyURL = null; this.storyBusy = false; this.shareMsg = ''; this.linkMsg = '';
+    this.cap = null;
+    this.SITE = 'https://job.yardenamir.com';
+  }
+  setState(s) { Object.assign(this.state, s); draw(); }
+  // ---------- geometry: turn a scribble into lines and arcs ----------
+  distSeg(p, a, b) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
+    let t = L ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+  }
+  circum(A, M, B) {
+    const d = 2 * (A[0] * (M[1] - B[1]) + M[0] * (B[1] - A[1]) + B[0] * (A[1] - M[1]));
+    if (Math.abs(d) < 1e-6) return null;
+    const a2 = A[0] * A[0] + A[1] * A[1], m2 = M[0] * M[0] + M[1] * M[1], b2 = B[0] * B[0] + B[1] * B[1];
+    const ux = (a2 * (M[1] - B[1]) + m2 * (B[1] - A[1]) + b2 * (A[1] - M[1])) / d;
+    const uy = (a2 * (B[0] - M[0]) + m2 * (A[0] - B[0]) + b2 * (M[0] - A[0])) / d;
+    return { c: [ux, uy], r: Math.hypot(A[0] - ux, A[1] - uy) };
+  }
+  arcPts(A, M, B) {
+    const C = this.circum(A, M, B);
+    if (!C || C.r > 2000) return [B];
+    const TAU = Math.PI * 2, ang = (p) => Math.atan2(p[1] - C.c[1], p[0] - C.c[0]);
+    const ccw = (f, t) => (((t - f) % TAU) + TAU) % TAU;
+    const a0 = ang(A), am = ang(M), a1 = ang(B);
+    const sweep = ccw(a0, am) < ccw(a0, a1) ? ccw(a0, a1) : -(TAU - ccw(a0, a1));
+    const n = Math.max(4, Math.ceil(Math.abs(sweep) * C.r / 4));
+    const out = [];
+    for (let i = 1; i < n; i++) {
+      const a = a0 + sweep * i / n;
+      out.push([C.c[0] + C.r * Math.cos(a), C.c[1] + C.r * Math.sin(a)]);
+    }
+    out.push(B);
+    return out;
+  }
+  clampP(p) { return [Math.max(4, Math.min(this.W - 4, p[0])), Math.max(4, Math.min(this.H - 4, p[1]))]; }
+  fitStroke(raw, closed, pinEnd) {
+    // Even spacing, then a light [1,2,1] smoothing: keeps the hand in the line, takes the jitter out.
+    let src = raw.slice();
+    if (closed && src.length > 2 && Math.hypot(src[0][0] - src[src.length - 1][0], src[0][1] - src[src.length - 1][1]) < 1) src.pop();
+    const loop = closed ? src.concat([src[0]]) : src;
+    const STEP = 3, res = [loop[0].slice()];
+    let need = STEP;
+    for (let i = 1; i < loop.length; i++) {
+      let a = res.length && i === 1 ? loop[0].slice() : loop[i - 1].slice();
+      const b = loop[i];
+      let L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      while (L >= need) {
+        const t = need / L;
+        a = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        res.push(a); L -= need; need = STEP;
+      }
+      need -= L;
+    }
+    if (closed) { if (res.length > 3 && Math.hypot(res[res.length - 1][0] - res[0][0], res[res.length - 1][1] - res[0][1]) < STEP * 0.6) res.pop(); }
+    else { const e = loop[loop.length - 1]; if (Math.hypot(e[0] - res[res.length - 1][0], e[1] - res[res.length - 1][1]) > 0.5) res.push(e.slice()); }
+    let p = res;
+    const n = p.length;
+    if (n >= 3) for (let pass = 0; pass < 3; pass++) {
+      const q = p.map((v) => v.slice());
+      for (let i = 0; i < n; i++) {
+        if (!closed && (i === 0 || i === n - 1)) continue;
+        const A = p[(i - 1 + n) % n], B = p[(i + 1) % n];
+        q[i] = [(A[0] + 2 * p[i][0] + B[0]) / 4, (A[1] + 2 * p[i][1] + B[1]) / 4];
+      }
+      p = q;
+    }
+    // drop points that add nothing (Ramer-Douglas-Peucker, 0.45 px)
+    const keep = new Array(p.length).fill(false);
+    const rdp = (i, j) => {
+      let dmax = 0, k = -1;
+      for (let m = i + 1; m < j; m++) { const d = this.distSeg(p[m], p[i], p[j]); if (d > dmax) { dmax = d; k = m; } }
+      if (dmax > 0.45 && k > 0) { keep[k] = true; rdp(i, k); rdp(k, j); }
+    };
+    keep[0] = true; keep[p.length - 1] = true; rdp(0, p.length - 1);
+    let out = p.filter((v, i) => keep[i]).map((v) => this.clampP(v));
+    if (closed) out.push(out[0]);
+    return { pts: out, closed, nodes: closed ? [] : [out[0], out[out.length - 1]], cut: false };
+  }
+
+  // ---------- joining strokes into shapes ----------
+  snapPoint(p) {
+    let best = null, bd = 14;
+    this.state.strokes.forEach((s) => {
+      [s.pts[0], s.pts[s.pts.length - 1]].forEach((q) => {
+        const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        if (d < bd) { bd = d; best = q.slice(); }
+      });
+    });
+    if (best) return best;
+    bd = 10;
+    this.state.strokes.forEach((s) => {
+      for (let i = 1; i < s.pts.length; i++) {
+        const a = s.pts[i - 1], b = s.pts[i], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
+        if (!L) continue;
+        const u = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L));
+        const q = [a[0] + u * dx, a[1] + u * dy], d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        if (d < bd) { bd = d; best = q; }
+      }
+    });
+    return best;
+  }
+  computeFaces(polys) {
+    const segs = [];
+    polys.forEach((p) => { for (let i = 1; i < p.length; i++) if (Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]) > 0.01) segs.push([p[i - 1], p[i]]); });
+    const splits = segs.map(() => [0, 1]);
+    const box = segs.map(([a, b]) => [Math.min(a[0], b[0]) - 3, Math.min(a[1], b[1]) - 3, Math.max(a[0], b[0]) + 3, Math.max(a[1], b[1]) + 3]);
+    for (let i = 0; i < segs.length; i++) {
+      for (let j = i + 1; j < segs.length; j++) {
+        const A = box[i], B = box[j];
+        if (A[0] > B[2] || B[0] > A[2] || A[1] > B[3] || B[1] > A[3]) continue;
+        const [a, b] = segs[i], [c, d] = segs[j];
+        const r = [b[0] - a[0], b[1] - a[1]], s = [d[0] - c[0], d[1] - c[1]];
+        const den = r[0] * s[1] - r[1] * s[0];
+        if (Math.abs(den) < 1e-9) continue;
+        const ca = [c[0] - a[0], c[1] - a[1]];
+        const t = (ca[0] * s[1] - ca[1] * s[0]) / den, u = (ca[0] * r[1] - ca[1] * r[0]) / den;
+        const eT = 2.5 / Math.hypot(r[0], r[1]), eU = 2.5 / Math.hypot(s[0], s[1]);
+        if (t >= -eT && t <= 1 + eT && u >= -eU && u <= 1 + eU) {
+          splits[i].push(Math.max(0, Math.min(1, t)));
+          splits[j].push(Math.max(0, Math.min(1, u)));
+        }
+      }
+    }
+    const nodes = [], grid = {};
+    const nid = (p) => {
+      const gx = Math.round(p[0] / 2), gy = Math.round(p[1] / 2);
+      for (let x = gx - 1; x <= gx + 1; x++) for (let y = gy - 1; y <= gy + 1; y++) {
+        for (const id of (grid[x + ',' + y] || [])) if (Math.hypot(nodes[id][0] - p[0], nodes[id][1] - p[1]) < 1.6) return id;
+      }
+      nodes.push(p); (grid[gx + ',' + gy] = grid[gx + ',' + gy] || []).push(nodes.length - 1);
+      return nodes.length - 1;
+    };
+    const adj = new Map(), link = (u, v) => {
+      if (u === v) return;
+      if (!adj.has(u)) adj.set(u, new Set());
+      if (!adj.has(v)) adj.set(v, new Set());
+      adj.get(u).add(v); adj.get(v).add(u);
+    };
+    segs.forEach(([a, b], i) => {
+      const ts = Array.from(new Set(splits[i].map((x) => Math.round(x * 1e5) / 1e5))).sort((x, y) => x - y);
+      let prev = null;
+      ts.forEach((tt) => {
+        const id = nid([a[0] + (b[0] - a[0]) * tt, a[1] + (b[1] - a[1]) * tt]);
+        if (prev !== null) link(prev, id);
+        prev = id;
+      });
+    });
+    let pruned = true;
+    while (pruned) {
+      pruned = false;
+      for (const [u, set] of adj) if (set.size < 2) { set.forEach((v) => adj.get(v) && adj.get(v).delete(u)); adj.delete(u); pruned = true; }
+    }
+    const order = new Map();
+    for (const [u, set] of adj) {
+      const p = nodes[u];
+      order.set(u, Array.from(set).sort((x, y) => Math.atan2(nodes[x][1] - p[1], nodes[x][0] - p[0]) - Math.atan2(nodes[y][1] - p[1], nodes[y][0] - p[0])));
+    }
+    const seen = new Set(), faces = [];
+    for (const [u0, list] of order) {
+      for (const v0 of list) {
+        if (seen.has(u0 + '>' + v0)) continue;
+        const cyc = [];
+        let u = u0, v = v0, guard = 0;
+        while (guard++ < 20000) {
+          seen.add(u + '>' + v);
+          cyc.push(nodes[u]);
+          const nb = order.get(v), k = nb.indexOf(u);
+          const w = nb[(k - 1 + nb.length) % nb.length];
+          u = v; v = w;
+          if (u === u0 && v === v0) break;
+        }
+        let area = 0;
+        for (let i = 0; i < cyc.length; i++) { const p = cyc[i], q = cyc[(i + 1) % cyc.length]; area += p[0] * q[1] - q[0] * p[1]; }
+        area /= 2;
+        if (area > 40) faces.push({ pts: cyc.concat([cyc[0]]), area });
+      }
+    }
+    return faces;
+  }
+  nearEdge(p, poly) {
+    for (let i = 1; i < poly.length; i++) if (this.distSeg(p, poly[i - 1], poly[i]) < 2.5) return true;
+    return false;
+  }
+  inPoly(p, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const a = poly[i], b = poly[j];
+      if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+    }
+    return inside;
+  }
+  updateParts(cutSet) {
+    const key = cutSet.join(',');
+    if (key === this.faceKey) return;
+    this.faceKey = key;
+    if (!cutSet.length) return;
+    const faces = this.computeFaces(cutSet.map((si) => this.state.strokes[si].pts));
+    faces.sort((a, b) => b.area - a.area).forEach((f) => {
+      const n = f.pts.length - 1;
+      const c = [f.pts.slice(0, n).reduce((t, p) => t + p[0], 0) / n, f.pts.slice(0, n).reduce((t, p) => t + p[1], 0) / n];
+      if (this.parts.some((p) => f.area <= p.area * 1.03 && this.inPoly(c, p.pts))) return;
+      this.parts.push({ pts: f.pts, area: f.area, t: performance.now() });
+    });
+  }
+
+
+  plateSVG(r) {
+    const g = r / 2, sp = [0.13 * r, 0.185 * r, 0.26 * r], tw = 0.07 * r, op = [0.55, 0.8, 1], w = 6 * r + 2 * g;
+    let s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + w + '" viewBox="0 0 ' + w + ' ' + w + '"><defs>';
+    sp.forEach((p, i) => { s += '<pattern id="h' + i + '" patternUnits="userSpaceOnUse" width="' + p + '" height="' + p + '" patternTransform="rotate(45)"><rect width="' + p + '" height="' + tw + '" fill="#262422"/></pattern>'; });
+    s += '</defs>';
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) {
+      const cx = r + i * (2 * r + g), cy = r + j * (2 * r + g);
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#h' + i + ')" opacity="' + op[j] + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#262422" stroke-width="' + (0.05 * r) + '" stroke-opacity=".6"/>';
+    }
+    return s + '</svg>';
+  }
+  svgImage(svg) {
+    return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+  }
+  innerPath(part) {
+    let d = '';
+    this.state.strokes.filter((s) => s.cut).forEach((s) => {
+      const pts = s.pts, step = Math.max(1, Math.floor(pts.length / 16));
+      let n = 0, inside = 0;
+      for (let k = 0; k < pts.length; k += step) { n++; if (!this.nearEdge(pts[k], part.pts) && this.inPoly(pts[k], part.pts)) inside++; }
+      if (n && inside > n / 2) d += 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+    });
+    return d;
+  }
+
+  // ---------- view ----------
+  viewTop() { return -stage.getBoundingClientRect().top; }
+  home() { return [(this.W || 390) - 32, this.viewTop() + 30]; }
+  pt(e) { const r = ov.getBoundingClientRect(); return this.clampP([e.clientX - r.left, e.clientY - r.top]); }
+
+  // ---------- arming ----------
+  arm() {
+    if (this.mode !== 'idle') return;
+    document.documentElement.classList.add('locked');
+    this.capture().catch(() => {});
+    if (this.introDone) { this.mode = 'draw'; this.slideGantry(true); draw(); return; }
+    this.mode = 'intro';
+    $('scrim').style.display = 'block'; $('scrim').style.opacity = '1';
+    const w = $('warn'); w.style.display = 'block'; w.style.opacity = '1'; w.style.transform = ''; w.style.pointerEvents = 'none';
+    this.gK = 0;
+    const a = w.animate([
+      { transform: 'translate(calc(-50% - 110vw),-50%)' },
+      { transform: 'translate(calc(-50% + 12px),-50%)', offset: 0.8 },
+      { transform: 'translate(-50%,-50%)' }
+    ], { duration: 560, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    a.onfinish = () => { w.style.pointerEvents = ''; };
+    $('scrim').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+    w.focus({ preventScroll: true });
+    draw();
+  }
+  disarm() {
+    if (this.mode !== 'draw') return;
+    this.state.strokes = this.state.strokes.filter((s) => s.cut);
+    this.state.cur = null;
+    this.mode = 'parking';
+    this.slideGantry(false, () => { this.mode = 'idle'; document.documentElement.classList.remove('locked'); draw(); });
+    draw();
+  }
+  slideGantry(inward, done) {
+    // gK: 0 = machine hidden, 1 = in place. In: rails slide in from the sides, the gantry drops from the top
+    // and bounces, then the head homes from left to right with its LED blinking. Out: the reverse, faster.
+    const t0 = performance.now(), D = inward ? 1700 : 650, from = inward ? 0 : 1;
+    if (this.gRaf) cancelAnimationFrame(this.gRaf);
+    const step = () => {
+      const k = Math.min(1, (performance.now() - t0) / D);
+      this.gK = inward ? k : 1 - k;
+      draw();
+      if (k < 1) this.gRaf = requestAnimationFrame(step); else { this.gRaf = null; this.gK = inward ? 1 : 0; draw(); if (done) done(); }
+    };
+    this.gK = from;
+    this.gRaf = requestAnimationFrame(step);
+  }
+  clearWarning() {
+    if (this.mode !== 'intro') return;
+    const w = $('warn'), sc = $('scrim');
+    w.style.pointerEvents = 'none';
+    this.introDone = true; this.mode = 'draw'; this.slideGantry(true); draw();
+    const a = w.animate([
+      { transform: 'translate(-50%,-50%)', opacity: 1 },
+      { transform: 'translate(calc(-50% - 12px),-50%)', opacity: 1, offset: 0.15 },
+      { transform: 'translate(calc(-50% + 110vw),-50%)', opacity: 1 }
+    ], { duration: 650, easing: 'cubic-bezier(.55,0,.75,.3)', fill: 'forwards' });
+    sc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+    a.onfinish = () => { w.style.display = 'none'; sc.style.display = 'none'; a.cancel(); };
+  }
+
+  // ---------- drawing ----------
+  freeDown(e) {
+    if (this.mode !== 'draw') return;
+    e.preventDefault();
+    try { ov.setPointerCapture(e.pointerId); } catch (err) {}
+    this.setState({ cur: [this.pt(e)] });
+  }
+  freeMove(e) {
+    const c = this.state.cur;
+    if (!c) return;
+    const p = this.pt(e), l = c[c.length - 1];
+    if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 3) return;
+    this.setState({ cur: c.concat([p]) });
+  }
+  freeUp() {
+    const c = this.state.cur;
+    if (!c) return;
+    if (c.length < 2) { this.setState({ cur: null }); return; }
+    const closed = c.length >= 6 && Math.hypot(c[0][0] - c[c.length - 1][0], c[0][1] - c[c.length - 1][1]) < 22;
+    let raw = c.slice(), pinEnd = false;
+    if (!closed) {
+      const a = this.snapPoint(raw[0]), b = this.snapPoint(raw[raw.length - 1]);
+      if (a) raw[0] = a;
+      if (b) { raw[raw.length - 1] = b; pinEnd = true; }
+    }
+    const body = closed ? raw.slice(0, -1) : raw;
+    const s = this.fitStroke(body.length >= 2 ? body : raw, closed, pinEnd);
+    this.setState({ cur: null, strokes: this.state.strokes.concat([s]) });
+  }
+  // ---------- shapes ----------
+  unitShape(type) {
+    // a traced shape, centred on its bounding box, longer side 2 units
+    this.units = this.units || {};
+    if (!this.units[type]) {
+      const paths = window.CUT_SHAPES[type]();
+      const all = [].concat(...paths.map((q) => q.pts));
+      const x0 = Math.min(...all.map((p) => p[0])), x1 = Math.max(...all.map((p) => p[0])), y0 = Math.min(...all.map((p) => p[1])), y1 = Math.max(...all.map((p) => p[1]));
+      const k = 2 / Math.max(x1 - x0, y1 - y0), mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+      this.units[type] = paths.map((q) => ({ pts: q.pts.map((p) => [(p[0] - mx) * k, (p[1] - my) * k]), closed: q.closed }));
+    }
+    return this.units[type];
+  }
+  groupPaths(gr) {
+    const base = gr.base || this.unitShape(gr.type), c = Math.cos(gr.rot || 0), sn = Math.sin(gr.rot || 0), k = gr.s;
+    return base.map((q) => {
+      const pts = q.pts.map((p) => this.clampP([gr.cx + (p[0] * c - p[1] * sn) * k, gr.cy + (p[0] * sn + p[1] * c) * k]));
+      if (q.closed) pts.push(pts[0]);
+      return { pts, closed: q.closed };
+    });
+  }
+  setGroup(gid) {
+    const gr = this.groups[gid];
+    const keep = this.state.strokes.filter((s) => s.gid !== gid || s.cut);
+    const fresh = this.groupPaths(gr).map((q) => ({ pts: q.pts, closed: q.closed, nodes: [], cut: false, gid }));
+    this.state.strokes = keep.concat(fresh);
+  }
+  // shapes that overlap are welded into one outline, one shape from then on
+  mergeOverlaps(gid) {
+    const PC = window.polygonClipping;
+    if (!PC || !this.groups[gid]) return;
+    const rings = (g) => this.groupPaths(this.groups[g]).filter((q) => q.closed).map((q) => [q.pts]);
+    let merged = true;
+    while (merged) {
+      merged = false;
+      for (const k of Object.keys(this.groups).map(Number)) {
+        if (k === gid || !this.groupBox(k)) continue;
+        const A = rings(gid), B = rings(k);
+        let hit = [];
+        try { hit = PC.intersection(A, B); } catch (e) { hit = []; }
+        if (!hit.length) continue;
+        let U; try { U = PC.union(A, B); } catch (e) { continue; }
+        const outl = []; U.forEach((poly) => poly.forEach((ring) => outl.push(ring.slice(0, -1))));
+        const all = [].concat(...outl), cx = (Math.min(...all.map((p) => p[0])) + Math.max(...all.map((p) => p[0]))) / 2, cy = (Math.min(...all.map((p) => p[1])) + Math.max(...all.map((p) => p[1]))) / 2;
+        this.groups[gid] = { type: 'merged', base: outl.map((r) => ({ pts: r.map((p) => [p[0] - cx, p[1] - cy]), closed: true })), cx, cy, s: 1, rot: 0 };
+        this.state.strokes = this.state.strokes.filter((st) => st.gid !== k || st.cut);
+        delete this.groups[k];
+        this.setGroup(gid);
+        merged = true;
+        break;
+      }
+    }
+  }
+  rotHandle(b) { return [(b[0] + b[2]) / 2, b[1] - 26]; }
+  groupBox(gid) {
+    const pts = [].concat(...this.state.strokes.filter((s) => s.gid === gid && !s.cut).map((s) => s.pts));
+    if (!pts.length) return null;
+    return [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+  }
+  onDown(e) {
+    if (this.mode !== 'draw') return;
+    if (this.sel === 'free') { this.active = null; return this.freeDown(e); }
+    e.preventDefault();
+    try { ov.setPointerCapture(e.pointerId); } catch (err) {}
+    this.groups = this.groups || {}; this.gseq = this.gseq || 0;
+    const p = this.pt(e);
+    const live = Object.keys(this.groups).map(Number).filter((gid) => this.groupBox(gid)).reverse();
+    if (this.active && this.groupBox(this.active)) live.unshift(this.active);
+    for (const gid of live) {
+      const b = this.groupBox(gid), gr = this.groups[gid];
+      const rh = this.rotHandle(b);
+      if (gid === this.active && Math.hypot(p[0] - rh[0], p[1] - rh[1]) < 20) { this.drag = { gid, kind: 'rot', a0: Math.atan2(p[1] - gr.cy, p[0] - gr.cx), r0: gr.rot || 0 }; return; }
+      if (gid === this.active && Math.hypot(p[0] - b[2], p[1] - b[3]) < 26) { this.drag = { gid, kind: 'size', d0: Math.hypot(p[0] - gr.cx, p[1] - gr.cy), s0: gr.s }; return; }
+      if (p[0] > b[0] - 8 && p[0] < b[2] + 8 && p[1] > b[1] - 8 && p[1] < b[3] + 8) { this.active = gid; this.drag = { gid, kind: 'move', ox: p[0] - gr.cx, oy: p[1] - gr.cy }; draw(); return; }
+    }
+    const gid = ++this.gseq;
+    this.groups[gid] = { type: this.sel || 'rosette', cx: p[0], cy: p[1], s: ({ tracery: 56, mark: 50, medallion: 60, egg: 46, honeycomb: 58, dovetail: 62 })[this.sel || 'rosette'] || 52, rot: 0 };
+    this.active = gid; this.setGroup(gid);
+    this.drag = { gid, kind: 'move', ox: 0, oy: 0 };
+    draw();
+  }
+  onMove(e) {
+    if (this.state.cur) return this.freeMove(e);
+    const d = this.drag;
+    if (!d) return;
+    const p = this.pt(e), gr = this.groups[d.gid];
+    if (d.kind === 'move') { gr.cx = p[0] - d.ox; gr.cy = p[1] - d.oy; }
+    else if (d.kind === 'rot') gr.rot = d.r0 + Math.atan2(p[1] - gr.cy, p[0] - gr.cx) - d.a0;
+    else { const f = Math.hypot(p[0] - gr.cx, p[1] - gr.cy) / Math.max(10, d.d0); const lim = gr.type === 'merged' ? [0.3, 3] : [18, 150]; gr.s = gr.type === 'merged' ? Math.max(lim[0], Math.min(lim[1], d.s0 * f)) : Math.max(lim[0], Math.min(lim[1], d.s0 * f)); }
+    this.setGroup(d.gid); draw();
+  }
+  onUp() { if (this.state.cur) return this.freeUp(); const d = this.drag; this.drag = null; if (d) { this.mergeOverlaps(d.gid); draw(); } }
+  onClear() {
+    if (this.mode !== 'draw') return;
+    this.active = null;
+    this.setState({ cur: null, strokes: this.state.strokes.filter((s) => s.cut) });
+  }
+
+  // ---------- machine ----------
+  onCut() {
+    if (this.mode !== 'draw') return;
+    const strokes = this.state.strokes;
+    const job = strokes.map((s, si) => s.cut ? -1 : si).filter((si) => si >= 0);
+    if (!job.length) return;
+    // Inside-out: lines inside an enclosed area are cut before that area's edges.
+    const faces = this.computeFaces(strokes.filter((s) => s.cut).map((s) => s.pts).concat(job.map((si) => strokes[si].pts)));
+    const depth = {};
+    job.forEach((si) => {
+      const pts = strokes[si].pts, step = Math.max(1, Math.floor(pts.length / 24));
+      depth[si] = faces.filter((fc) => {
+        let n = 0, inside = 0;
+        for (let k = 0; k < pts.length; k += step) { n++; if (!this.nearEdge(pts[k], fc.pts) && this.inPoly(pts[k], fc.pts)) inside++; }
+        return inside > n / 2;
+      }).length;
+    });
+    job.sort((x, y) => depth[y] - depth[x] || x - y);
+    this.job = job;
+    this.runJob(job.map((si) => strokes[si].pts), false);
+  }
+  lid(close, done) {
+    const lid = $('lid'), f = lid.querySelector('.frame');
+    lid.style.display = 'block';
+    // hinged along the top edge of the screen: open, the lid stands up out of the screen toward you
+    const shut = { transform: 'rotateX(0deg)', opacity: 1 }, open = { transform: 'rotateX(84deg)', opacity: 0 };
+    const kf = close ? [open, { transform: 'rotateX(55deg)', opacity: 1, offset: 0.35 }, { transform: 'rotateX(-1.2deg)', opacity: 1, offset: 0.86 }, shut]
+                     : [shut, { transform: 'rotateX(40deg)', opacity: 1, offset: 0.55 }, open];
+    const a = f.animate(kf, { duration: close ? 700 : 650, easing: close ? 'cubic-bezier(.5,0,.85,.4)' : 'cubic-bezier(.3,.1,.4,1)', fill: 'forwards' });
+    a.onfinish = () => { if (!close) { lid.style.display = 'none'; a.cancel(); } if (done) done(); };
+  }
+  runJob(paths, intro) {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    const CUT = intro ? 520 : 300, TRAVEL = 1100, segs = [];
+    const HOME = this.home();
+    let pos = HOME;
+    const add = (a, b, cut, pi, pj) => segs.push({ a, b, cut, pi, pj, dur: Math.max(0.001, Math.hypot(b[0] - a[0], b[1] - a[1]) / (cut ? CUT : TRAVEL)) });
+    paths.forEach((p, pi) => {
+      add(pos, p[0], false, pi, 0);
+      for (let i = 1; i < p.length; i++) add(p[i - 1], p[i], true, pi, i);
+      pos = p[p.length - 1];
+    });
+    add(pos, HOME, false, -1, 0);
+    this.segs = segs; this.paths = paths;
+    this.total = segs.reduce((t, s) => t + s.dur, 0);
+    this.mode = intro ? 'tracing' : 'cutting';
+    this.el = 0;
+    const start = performance.now();
+    let done = false;
+    const tick = () => {
+      const now = performance.now();
+      if (done) {
+        this.stepSmoke(now, null); draw();
+        this.raf = this.smoke.length ? requestAnimationFrame(tick) : null;
+        return;
+      }
+      this.el = Math.min(this.total, (now - start) / 1000);
+      const h = this.headAt(this.el);
+      this.stepSmoke(now, h.laserOn ? h.head : null);
+      if (this.el >= this.total) { done = true; this.finishJob(intro); }
+      else draw();
+      this.raf = requestAnimationFrame(tick);
+    };
+    draw();
+    this.raf = requestAnimationFrame(tick);
+  }
+  headAt(el) {
+    let t = 0;
+    for (const s of this.segs) {
+      if (t + s.dur <= el) { t += s.dur; continue; }
+      const f = (el - t) / s.dur;
+      return { head: [s.a[0] + (s.b[0] - s.a[0]) * f, s.a[1] + (s.b[1] - s.a[1]) * f], laserOn: s.cut };
+    }
+    return { head: this.home(), laserOn: false };
+  }
+  stepSmoke(now, at) {
+    this.now = now;
+    if (at && this.smoke.length < 120) this.smoke.push({ x0: at[0], y0: at[1], born: now, life: 1100 + Math.random() * 500, w: Math.random() * 6.28 });
+    this.smoke = this.smoke.filter((p) => now - p.born < p.life);
+  }
+  clusters(parts) {
+    const box = parts.map((p) => { const xs = p.pts.map((q) => q[0]), ys = p.pts.map((q) => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; });
+    const up = parts.map((_, i) => i), find = (i) => (up[i] === i ? i : (up[i] = find(up[i])));
+    const near = (a, b) => a[0] - 14 < b[2] && b[0] - 14 < a[2] && a[1] - 14 < b[3] && b[1] - 14 < a[3];
+    for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) if (near(box[i], box[j])) up[find(i)] = find(j);
+    const groups = {};
+    parts.forEach((_, i) => { const k = find(i); (groups[k] = groups[k] || []).push(i); });
+    return Object.values(groups).map((idx) => {
+      const b = [Math.min(...idx.map((i) => box[i][0])), Math.min(...idx.map((i) => box[i][1])), Math.max(...idx.map((i) => box[i][2])), Math.max(...idx.map((i) => box[i][3]))];
+      return { idx, box: b, cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2 };
+    });
+  }
+  pathLen(pts) { return pts.reduce((u, p, i) => i ? u + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0, 0); }
+  finishJob(intro) {
+    const job = this.job;
+    const strokes = this.state.strokes.map((s, si) => job.indexOf(si) >= 0 ? Object.assign({}, s, { cut: true }) : s);
+    this.state.strokes = strokes;
+    const start = this.parts.length;
+    this.updateParts(strokes.map((s, si) => s.cut ? si : -1).filter((si) => si >= 0));
+    const fresh = this.parts.slice(start);
+    this.lastJob = { paths: job.length, pieces: fresh.length, start, mm: Math.round(job.reduce((t, si) => t + this.pathLen(strokes[si].pts), 0) * 0.2646) };
+    applyHoles();
+    this.mode = 'opening'; draw();
+    this.storyFile = null; this.shareMsg = '';
+    // pieces of one shape (the wedges of a tile, the grains of an ear) lift together, as one
+    this.clusters(fresh).forEach((c) => {
+      const side = c.cx < this.W / 2 ? 1 : -1;
+      const dx = side * (16 + Math.random() * 8), dy = -(7 + Math.random() * 5), rot = side * (2 + Math.random() * 2.5);
+      if (c.idx.length === 2) {
+        // two pieces that share a cut (a joint): pull them apart, each its own way
+        const cen = c.idx.map((i) => { const q = fresh[i].pts, n = q.length - 1; return [q.slice(0, n).reduce((t, p) => t + p[0], 0) / n, q.slice(0, n).reduce((t, p) => t + p[1], 0) / n]; });
+        let ux = cen[1][0] - cen[0][0], uy = cen[1][1] - cen[0][1]; const m = Math.hypot(ux, uy) || 1; ux /= m; uy /= m;
+        const sep = 18 + Math.random() * 4;
+        c.idx.forEach((i, j) => { const sg = j ? 1 : -1; fresh[i].lift = { dx: sg * ux * sep + side * 4, dy: sg * uy * sep - 6, rot: sg * (3 + Math.random() * 2.5), ox: cen[j][0], oy: cen[j][1] }; });
+        return;
+      }
+      c.idx.forEach((i) => { fresh[i].lift = { dx, dy, rot, ox: c.cx, oy: c.cy }; });
+    });
+    const els = fresh.map((p) => this.makePiece(p));  // in place right away, so the hole is never empty
+    setTimeout(() => {
+      this.mode = 'draw';
+      fresh.forEach((p, i) => this.liftPiece(p, i, els[i]));
+      this.prepareStory();
+      draw();
+    }, 320);
+  }
+  makePiece(part) {
+    const n = part.pts.length - 1;
+    const cx = part.pts.slice(0, n).reduce((t, p) => t + p[0], 0) / n, cy = part.pts.slice(0, n).reduce((t, p) => t + p[1], 0) / n;
+    const outer = document.createElement('div');
+    outer.className = 'piece';
+    outer.style.width = this.W + 'px'; outer.style.height = this.H + 'px';
+    outer.style.transformOrigin = cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px';
+    outer.style.filter = 'none';
+    const inner = document.createElement('div');
+    inner.style.cssText = 'position:absolute;inset:0;clip-path:path(\'' + polyD(part.pts) + '\')';
+    const clone = app.cloneNode(true);
+    clone.removeAttribute('id'); clone.style.clipPath = 'none'; clone.setAttribute('aria-hidden', 'true');
+    const veil = clone.querySelector('#lighten'); if (veil) veil.remove();
+    clone.querySelectorAll('[id]').forEach((el) => { if (!el.closest('svg')) el.removeAttribute('id'); });
+    inner.appendChild(clone);
+    const edge = document.createElementNS(SVGNS, 'svg');
+    edge.setAttribute('width', this.W); edge.setAttribute('height', this.H);
+    edge.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+    const cuts = this.state.strokes.filter((s) => s.cut).map((s) => lineD(s.pts)).join('');
+    edge.innerHTML = '<path d="' + cuts + '" fill="none" stroke="rgba(92,52,20,.38)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<path d="' + polyD(part.pts) + '" fill="none" stroke="rgba(92,52,20,.55)" stroke-width="5" stroke-linejoin="round"/>'
+      + '<path d="' + cuts + '" fill="none" stroke="#262422" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+    inner.appendChild(edge);
+    outer.appendChild(inner);
+    piecesEl.appendChild(outer);
+    return outer;
+  }
+  liftPiece(part, i, outer) {
+    const { dx, dy, rot, ox, oy } = part.lift;
+    outer.style.transformOrigin = ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px';
+    outer.style.filter = '';
+    outer.animate([
+      { transform: 'none', filter: 'drop-shadow(0 0 0 rgba(38,36,34,0))' },
+      { transform: 'translate(' + (dx * 0.25).toFixed(1) + 'px,' + (dy * 1.4).toFixed(1) + 'px) scale(1.03)', offset: 0.4 },
+      { transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg) scale(1.01)' }
+    ], { duration: 750, easing: 'cubic-bezier(.25,.8,.35,1)', fill: 'forwards' });
+  }
+  reload() {
+    if (this.mode !== 'draw' && this.mode !== 'idle') return;
+    this.parts = []; this.faceKey = ''; this.lastJob = null;
+    this.state.strokes = []; this.state.cur = null;
+    this.storyFile = null; this.shareMsg = '';
+    piecesEl.innerHTML = '';
+    app.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
+    applyHoles(); draw();
+  }
+
+  // ---------- story image ----------
+  loadLib() {
+    if (window.modernScreenshot) return Promise.resolve();
+    if (!this.libP) this.libP = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = LIB; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+    return this.libP;
+  }
+  capture() {
+    if (!this.cap) {
+      this.cap = (async () => {
+        await this.loadLib();
+        try { await document.fonts.ready; } catch (e) {}
+        const sc = Math.max(1, Math.min(2, Math.sqrt(14e6 / (this.W * this.H))));
+        const cv = await window.modernScreenshot.domToCanvas(app, { scale: sc, backgroundColor: '#F1E9DC', style: { clipPath: 'none' }, width: this.W, height: this.H, filter: (n) => n.id !== 'lighten' });
+        return { cv, sc };
+      })();
+      this.cap.catch(() => { this.cap = null; });
+    }
+    return this.cap;
+  }
+  async prepareStory() {
+    if (this.storyBusy) { this.storyAgain = true; return; }
+    const cuts = this.state.strokes.filter((s) => s.cut);
+    if (!cuts.length) return;
+    this.storyBusy = true; draw();
+    try {
+      let cap = null;
+      try { cap = await this.capture(); } catch (e) { cap = null; }
+      const plateImg = await this.svgImage(this.plateSVG(13));
+      try { await Promise.all(['500 70px "EB Garamond"', '500 46px "EB Garamond"', '500 26px "IBM Plex Mono"', '400 30px "IBM Plex Mono"'].map((f) => document.fonts.load(f))); } catch (e) {}
+      const CW = 1080, CH = 1920;
+      const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
+      const ctx = cv.getContext('2d');
+      const serif = '"EB Garamond", Garamond, serif', mono = '"IBM Plex Mono", monospace';
+      const parts = this.parts;
+      // everything that was cut or lifted, in page coordinates
+      // focus on the latest cut: its lines and the pieces it freed
+      const jobPts = (this.job || []).map((si) => this.state.strokes[si]).filter(Boolean).map((s) => s.pts);
+      const freshIdx = parts.map((p, i) => i).filter((i) => i >= (this.lastJob ? this.lastJob.start : 0));
+      // each piece is set down beside its hole, overlapping it a little, toward the side with more room
+      const place = [];
+      this.clusters(parts).forEach((c) => {
+        const minX = c.box[0], maxX = c.box[2], w = maxX - minX;
+        const toRight = (this.W - maxX) >= minX;
+        // up to ~60% of its width to the side, never past the edge of the flyer (big pieces overlap their hole more)
+        const room = toRight ? this.W - 6 - maxX : minX - 6;
+        const dx = (toRight ? 1 : -1) * Math.min(w * 0.38, 36, Math.max(room, w * 0.18));
+        if (c.idx.length === 2 && parts[c.idx[0]].lift && parts[c.idx[1]].lift) { c.idx.forEach((i) => { place[i] = Object.assign({}, parts[i].lift); }); return; }
+        c.idx.forEach((i) => { place[i] = { dx, dy: -8, rot: toRight ? 4 : -4, ox: c.cx, oy: c.cy }; });
+      });
+      const all = [].concat(...(jobPts.length ? jobPts : cuts.map((s) => s.pts)));
+      freshIdx.forEach((i) => parts[i].pts.forEach((q) => all.push([q[0] + place[i].dx, q[1] + place[i].dy])));
+      const bx0 = Math.min(...all.map((p) => p[0])), by0 = Math.min(...all.map((p) => p[1]));
+      const bx1 = Math.max(...all.map((p) => p[0])), by1 = Math.max(...all.map((p) => p[1]));
+      const cw = bx1 - bx0, ch = by1 - by0;
+      // The flyer is shown as what it is: a webpage in a browser window, with the cut in view.
+      const BG = '#F1E9DC', WX = 96, WW = 888, WY = 600, TB = 80, CY0 = WY + TB, WB = 1470;
+      const k = WW / this.W;                       // the whole page width, like a phone browser
+      const visH = (WB - CY0) / k;
+      const y0 = Math.max(0, Math.min(this.H - visH, (by0 + by1) / 2 - visH * 0.5));
+      ctx.fillStyle = BG; ctx.fillRect(0, 0, CW, CH);
+      const rr = (x, y, w, h, r) => { const p = new Path2D(); p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r); p.lineTo(x + w, y + h); p.lineTo(x, y + h); p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y); p.closePath(); return p; };
+      const win = rr(WX, WY, WW, WB - WY + 60, 30);
+      ctx.save(); ctx.shadowColor = 'rgba(38,36,34,0.25)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; ctx.fillStyle = BG; ctx.fill(win); ctx.restore();
+      // page content inside the window
+      const toPage = () => { ctx.translate(WX, CY0); ctx.scale(k, k); ctx.translate(0, -y0); };
+      ctx.save();
+      ctx.beginPath(); ctx.rect(WX, CY0, WW, WB - CY0 + 60); ctx.clip();
+      ctx.save(); toPage();
+      if (cap) ctx.drawImage(cap.cv, 0, 0, cap.cv.width, cap.cv.height, 0, 0, this.W, this.H);
+      ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(0, y0, this.W, visH + 40);  // the flyer reads 10% lighter than the pieces
+      const strokesPath = new Path2D(cuts.map((s) => 'M' + s.pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')).join(''));
+      const hex = (x, y, w, h, R) => {
+        ctx.beginPath();
+        const HW = Math.sqrt(3) * R;
+        const c0 = Math.floor(x / HW) - 1, r0 = Math.floor(y / (1.5 * R)) - 1;
+        for (let row = r0; row * 1.5 * R < y + h + R; row++) for (let col = c0; col * HW < x + w + HW; col++) {
+          const hx = col * HW + (Math.abs(row) % 2 ? HW / 2 : 0), hy = row * 1.5 * R;
+          for (let q = 0; q < 6; q++) { const a = Math.PI / 6 + q * Math.PI / 3; ctx[q ? 'lineTo' : 'moveTo'](hx + R * Math.cos(a), hy + R * Math.sin(a)); }
+          ctx.closePath();
+        }
+        ctx.stroke();
+      };
+      if (parts.length) {
+        ctx.save(); ctx.clip(new Path2D(parts.map((p) => polyD(p.pts)).join('')), 'evenodd');
+        ctx.fillStyle = '#4B4A49'; ctx.fillRect(0, y0, this.W, visH + 40);
+        ctx.strokeStyle = '#615F5C'; ctx.lineWidth = 1.1; hex(0, y0, this.W, visH + 40, 7);
+        ctx.restore();
+      }
+      const kerf = () => {
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(92,52,20,0.36)'; ctx.lineWidth = 5; ctx.stroke(strokesPath);
+        ctx.strokeStyle = '#262422'; ctx.lineWidth = 1.6; ctx.stroke(strokesPath);
+      };
+      ctx.save();
+      ctx.clip(new Path2D('M-50 ' + (y0 - 50) + 'h' + (this.W + 100) + 'v' + (visH + 150) + 'h' + (-(this.W + 100)) + 'Z' + parts.map((p) => polyD(p.pts)).join('')), 'evenodd');
+      kerf();
+      ctx.restore();
+      ctx.restore();
+      ctx.restore();
+      // browser toolbar with the address
+      ctx.save(); ctx.clip(win);
+      ctx.fillStyle = '#E6DFD1'; ctx.fillRect(WX, WY, WW, TB);
+      ctx.fillStyle = 'rgba(38,36,34,0.18)'; ctx.fillRect(WX, CY0 - 2, WW, 2);
+      const pill = rr(WX + 26, WY + 17, WW - 52, 46, 23);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill(pill);
+      // padlock
+      ctx.strokeStyle = '#5F5A52'; ctx.fillStyle = '#5F5A52'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(WX + 62, WY + 36, 6.5, Math.PI, 0); ctx.stroke();
+      ctx.fillRect(WX + 53, WY + 36, 18, 13);
+      ctx.font = '400 25px ' + mono; ctx.fillStyle = '#262422'; ctx.textBaseline = 'middle';
+      ctx.fillText('job.yardenamir.com', WX + 86, WY + 41); ctx.textBaseline = 'alphabetic';
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(38,36,34,0.55)'; ctx.lineWidth = 2; ctx.stroke(win);
+      // the pieces, lifted out of the page; they may rise over the window's edge
+      ctx.save(); toPage();
+      parts.forEach((part, pi) => {
+        const L = place[pi];
+        const n = part.pts.length - 1;
+        const cx = part.pts.slice(0, n).reduce((t, p) => t + p[0], 0) / n, cy = part.pts.slice(0, n).reduce((t, p) => t + p[1], 0) / n;
+        if (cy + 80 < y0 || cy - 80 > y0 + visH) return;
+        const path = new Path2D(polyD(part.pts));
+        ctx.save();
+        ctx.translate(L.ox + L.dx, L.oy + L.dy); ctx.rotate(L.rot * Math.PI / 180); ctx.translate(-L.ox, -L.oy);
+        ctx.save();
+        ctx.shadowColor = 'rgba(38,36,34,0.42)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 12;
+        ctx.fillStyle = cap ? '#F1E9DC' : '#C79A5B'; ctx.fill(path);
+        ctx.restore();
+        ctx.save(); ctx.clip(path);
+        if (cap) {
+          const xs = part.pts.map((p) => p[0]), ys = part.pts.map((p) => p[1]);
+          const px = Math.min(...xs) - 2, py = Math.min(...ys) - 2, pw = Math.max(...xs) - px + 4, ph = Math.max(...ys) - py + 4;
+          ctx.drawImage(cap.cv, px * cap.sc, py * cap.sc, pw * cap.sc, ph * cap.sc, px, py, pw, ph);
+        }
+        kerf();
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(92,52,20,0.5)'; ctx.lineWidth = 3.5; ctx.stroke(path);
+        ctx.strokeStyle = '#262422'; ctx.lineWidth = 1.4; ctx.stroke(path);
+        ctx.restore();
+      });
+      ctx.restore();
+      // the window runs on below and fades into the page
+      const gr = ctx.createLinearGradient(0, 1240, 0, 1480);
+      for (let q = 0; q <= 8; q++) { const t = q / 8, e = t * t * (3 - 2 * t); gr.addColorStop(t, 'rgba(241,233,220,' + e.toFixed(3) + ')'); }
+      ctx.fillStyle = gr; ctx.fillRect(0, 1240, CW, 240);
+      ctx.fillStyle = BG; ctx.fillRect(0, 1480, CW, CH - 1480);
+      // text
+      ctx.fillStyle = '#5F5A52'; ctx.font = '500 26px ' + mono;
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+      ctx.fillText('I LASER-CUT HIS WEBSITE', 110, 278);
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      ctx.fillStyle = '#262422'; ctx.font = '500 70px ' + serif;
+      ['Yarden Amir is on a job hunt.', 'He wants you to cut up', 'his resume.'].forEach((l, i) => ctx.fillText(l, 110, 370 + i * 76));
+      // the call to action: a terracotta bar, white type
+      ctx.fillStyle = '#262422'; ctx.fillRect(110, 1500, 860, 124);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '500 66px ' + serif; ctx.fillText('Your turn \u2192', 146, 1583);
+      ctx.font = '500 26px ' + mono; ctx.textAlign = 'right'; ctx.fillText('job.yardenamir.com', 934, 1577); ctx.textAlign = 'left';
+      ctx.drawImage(plateImg, 110, 1664, 91, 91);
+      ctx.fillStyle = '#262422'; ctx.font = '500 44px ' + serif; ctx.fillText('Yarden Amir', 223, 1704);
+      ctx.fillStyle = '#5F5A52'; ctx.font = '400 19px ' + mono; ctx.fillText('Designer \u00b7 Making & Fabrication Instructor \u00b7 Craft Researcher', 223, 1742);
+      const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+      this.storyFile = new File([blob], 'yarden-amir-laser-cut.png', { type: 'image/png' });
+      if (this.storyURL) URL.revokeObjectURL(this.storyURL);
+      this.storyURL = URL.createObjectURL(blob);
+      this.shareMsg = '';
+    } catch (e) {
+      this.shareMsg = 'Could not build the image; the link will still be copied';
+    } finally {
+      this.storyBusy = false; draw();
+      if (this.storyAgain) { this.storyAgain = false; this.prepareStory(); }
+    }
+  }
+  copyLink() { try { if (navigator.clipboard) navigator.clipboard.writeText(this.SITE).catch(() => {}); } catch (e) {} }
+  isTouch() { return (window.matchMedia && matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0; }
+  onShare() {
+    this.copyLink();
+    const f = this.storyFile;
+    const text = 'Yarden Amir is on a job hunt. He wants you to cut up his resume. ' + this.SITE;
+    if (f && this.isTouch() && navigator.canShare && navigator.canShare({ files: [f] })) {
+      navigator.share({ files: [f], text }).then(() => { this.shareMsg = 'Shared · the link is copied: add it with a Link sticker'; draw(); }).catch(() => {});
+      this.shareMsg = 'Link copied: job.yardenamir.com · add it with a Link sticker';
+    } else if (f) {
+      const a = document.createElement('a'); a.href = this.storyURL; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+      this.shareMsg = 'Image saved and link copied · post it to your story with a Link sticker';
+    } else this.shareMsg = 'Link copied: job.yardenamir.com';
+    draw();
+  }
+  onShareLink() {
+    this.copyLink();
+    if (this.isTouch() && navigator.share) { navigator.share({ title: 'Yarden Amir is on a job hunt', text: 'Cut something with a laser on his resume.', url: this.SITE }).catch(() => {}); this.linkMsg = ''; }
+    else this.linkMsg = 'Link copied: job.yardenamir.com';
+    draw();
+  }
+}
+
+const g = new Game();
+window.__flyer = g;
+function polyD(pts) { return 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z'; }
+function lineD(pts) { return 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'); }
+
+function measure() {
+  const W = app.offsetWidth, H = app.offsetHeight;
+  const changedW = g.W && Math.abs(W - g.W) > 1;
+  const ls = document.getElementById('logoSlot');
+  if (ls) { const a = ls.getBoundingClientRect(), b = stage.getBoundingClientRect(); g.slot = [a.left - b.left + a.width / 2, a.top - b.top + a.height / 2]; }
+  g.W = W; g.H = H;
+  [ov, rig].forEach((s) => { s.setAttribute('width', W); s.setAttribute('height', H); s.setAttribute('viewBox', '0 0 ' + W + ' ' + H); });
+  if (changedW && g.parts.length) { g.cap = null; g.reload(); }
+  else if (changedW) g.cap = null;
+  applyHoles(); draw();
+}
+function applyHoles() {
+  const veil = document.getElementById('lighten'); if (veil) veil.style.display = g.parts.length ? 'block' : 'none';
+  if (!g.parts.length) { app.style.clipPath = ''; return; }
+  app.style.clipPath = "path(evenodd, 'M0 0H" + g.W + 'V' + g.H + 'H0Z' + g.parts.map((p) => polyD(p.pts)).join('') + "')";
+}
+
+let drawing = false;
+function draw() {
+  if (drawing) return; drawing = true;
+  try {
+    const st = g.state, mode = g.mode, accent = '#B4593A';
+    const cutting = mode === 'cutting' || mode === 'tracing' || mode === 'closing' || mode === 'opening';
+    // ---- strokes and kerf (under the pieces)
+    let o = '<defs><mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="' + g.W + '" height="' + g.H + '"><rect width="' + g.W + '" height="' + g.H + '" fill="#fff"/>' + g.parts.map((p) => '<path d="' + polyD(p.pts) + '" fill="#000"/>').join('') + '</mask></defs>';
+    const reached = {}; let partial = null, partialPi = -1, head = g.home(), laserOn = false;  // head is reassigned while homing
+    if (mode === 'cutting') {
+      let t = 0;
+      for (const s of g.segs) {
+        if (t + s.dur <= g.el) { if (s.cut) reached[s.pi] = s.pj; t += s.dur; head = s.b; continue; }
+        const f = (g.el - t) / s.dur;
+        head = [s.a[0] + (s.b[0] - s.a[0]) * f, s.a[1] + (s.b[1] - s.a[1]) * f];
+        laserOn = s.cut; if (s.cut) { partial = head; partialPi = s.pi; }
+        break;
+      }
+    }
+    const kerfPaths = st.strokes.filter((s) => s.cut).map((s) => s.pts);
+    if (mode === 'cutting') (g.paths || []).forEach((p, pi) => {
+      let pts = reached[pi] > 0 ? p.slice(0, reached[pi] + 1) : (pi === partialPi ? [p[0]] : []);
+      if (pi === partialPi) pts = pts.concat([partial]);
+      if (pts.length > 1) kerfPaths.push(pts);
+    });
+    o += '<g mask="url(#hm)">' + kerfPaths.map((p) => '<path d="' + lineD(p) + '" fill="none" stroke="rgba(92,52,20,.38)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="' + lineD(p) + '" fill="none" stroke="#262422" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>').join('') + '</g>';
+    const uncut = st.strokes.filter((s) => !s.cut);
+    o += uncut.map((s, i) => (cutting && g.job && g.job.indexOf(st.strokes.indexOf(s)) >= 0 && false) ? '' : '<path d="' + lineD(s.pts) + '" fill="none" stroke="' + accent + '" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>').join('');
+    const ab = g.active && mode === 'draw' ? g.groupBox(g.active) : null;
+    if (ab) o += '<rect x="' + (ab[0] - 6).toFixed(1) + '" y="' + (ab[1] - 6).toFixed(1) + '" width="' + (ab[2] - ab[0] + 12).toFixed(1) + '" height="' + (ab[3] - ab[1] + 12).toFixed(1) + '" fill="none" stroke="#262422" stroke-width=".8" stroke-dasharray="2 4" opacity=".5"/>'
+      + '<g transform="translate(' + ab[2].toFixed(1) + ',' + ab[3].toFixed(1) + ')"><circle r="11" fill="#C79A5B" stroke="#262422" stroke-width="1.2"/><path d="M-4 -4 L4 4 M4 -1 V4 H-1 M-4 1 V-4 H1" fill="none" stroke="#262422" stroke-width="1.4"/></g>'
+      + (() => { const h = g.rotHandle(ab); return '<line x1="' + h[0].toFixed(1) + '" y1="' + (ab[1] - 6).toFixed(1) + '" x2="' + h[0].toFixed(1) + '" y2="' + (h[1] + 11).toFixed(1) + '" stroke="#262422" stroke-width=".8" opacity=".6"/><g transform="translate(' + h[0].toFixed(1) + ',' + h[1].toFixed(1) + ')"><circle r="11" fill="#C79A5B" stroke="#262422" stroke-width="1.2"/><path d="M4.6 -2.2 A5 5 0 1 0 4.4 2.8 M4.6 -2.2 L4.8 -6 M4.6 -2.2 L1 -2.6" fill="none" stroke="#262422" stroke-width="1.4" stroke-linecap="round"/></g>'; })();
+    const cur = st.cur;
+    if (cur && cur.length > 1) o += '<path d="' + lineD(cur) + '" fill="none" stroke="#262422" stroke-width="1.4" stroke-dasharray="2 3" stroke-linecap="round" opacity=".7"/>';
+    if (cur && cur.length > 3) {
+      const l = cur[cur.length - 1], near = cur.length >= 6 && Math.hypot(cur[0][0] - l[0], cur[0][1] - l[1]) < 22;
+      o += '<circle cx="' + cur[0][0].toFixed(1) + '" cy="' + cur[0][1].toFixed(1) + '" r="11" fill="none" stroke="' + accent + '" stroke-width="1.6" ' + (near ? '' : 'stroke-dasharray="3 3" opacity=".6"') + '/>';
+    }
+    ov.innerHTML = o;
+    // ---- gantry, head and smoke (above everything but the dock)
+    let r = '';
+    if (mode !== 'idle' && mode !== 'intro') {
+      const gk = g.gK == null ? 1 : g.gK, clamp = (v) => Math.max(0, Math.min(1, v)), nowT = performance.now();
+      const bounce = (t) => { const n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375; return n * (t -= 2.625 / d) * t + 0.984375; };
+      const railP = 1 - Math.pow(1 - clamp(gk / 0.28), 3);
+      const dropP = bounce(clamp((gk - 0.2) / 0.42));
+      const homeT = clamp((gk - 0.64) / 0.36), homeP = homeT * homeT * (3 - 2 * homeT);
+      const vt = g.viewTop(), vh = innerHeight;
+      const y = vt - 44 + dropP * (head[1] - vt + 44);
+      if (gk < 1 && !cutting) head = [26 + homeP * (head[0] - 26), head[1]];
+      // Y rails along both edges of the screen
+      const ro = (1 - railP) * 18;
+      r += '<defs><linearGradient id="rl" x1="0" x2="1"><stop offset="0" stop-color="#1F1E1C"/><stop offset=".55" stop-color="#4A4743"/><stop offset="1" stop-color="#2A2926"/></linearGradient></defs>';
+      [[-ro, 1], [g.W - 10 + ro, -1]].forEach(([rx, dir]) => {
+        r += '<rect x="' + (rx + (dir > 0 ? 10 : -12)).toFixed(1) + '" y="' + vt.toFixed(1) + '" width="12" height="' + vh + '" fill="#000" opacity=".16" filter="url(#hs)"/>';
+        r += '<rect x="' + rx.toFixed(1) + '" y="' + vt.toFixed(1) + '" width="10" height="' + vh + '" fill="url(#rl)"/>';
+        r += '<rect x="' + (rx + (dir > 0 ? 7 : 1)).toFixed(1) + '" y="' + vt.toFixed(1) + '" width="1.5" height="' + vh + '" fill="#6A6660" opacity=".7"/>';
+      });
+      r += '<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".45" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
+        + '<filter id="hs" x="-60%" y="-60%" width="220%" height="260%"><feGaussianBlur stdDeviation="4"/></filter></defs>';
+      r += '<rect x="0" y="' + (y + 5).toFixed(1) + '" width="' + g.W + '" height="26" fill="url(#gs)"/>';
+      r += '<rect x="' + (head[0] - 18).toFixed(1) + '" y="' + (y - 16).toFixed(1) + '" width="37" height="37" rx="4" fill="#000" opacity=".34" filter="url(#hs)" transform="translate(4,9)"/>';
+      r += '<rect x="0" y="' + (y - 8).toFixed(1) + '" width="' + g.W + '" height="16" fill="#3E3D39" opacity=".97"/><rect x="0" y="' + (y - 8).toFixed(1) + '" width="' + g.W + '" height="2.5" fill="#5F5C57"/>';
+      // carriages where the gantry rides on the rails
+      r += '<rect x="' + (-ro - 2).toFixed(1) + '" y="' + (y - 13).toFixed(1) + '" width="18" height="26" rx="2" fill="#2E2D2A"/><rect x="' + (g.W - 16 + ro).toFixed(1) + '" y="' + (y - 13).toFixed(1) + '" width="18" height="26" rx="2" fill="#2E2D2A"/>';
+      // the head carries the test-plate mark (20% smaller than the header logo); the middle circle is the laser
+      const fire = laserOn ? 0.85 + Math.random() * 0.15 : 0, moving = cutting && !laserOn ? 0.22 : (gk < 1 && homeT > 0 && homeT < 1 ? (Math.floor(nowT / 110) % 2 ? 0.9 : 0.15) : 0);
+      const L = 27, S = L / 42, c = -L / 2 + 21 * S, rr = 6 * S;
+      const glow = Math.max(fire, moving);
+      r += '<defs><filter id="led" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="3"/></filter></defs>';
+      r += '<g transform="translate(' + head[0].toFixed(1) + ',' + y.toFixed(1) + ')">'
+        + '<rect x="-18.5" y="-18.5" width="37" height="37" rx="3.5" fill="#E4DDCE" stroke="#262422" stroke-width=".8"/>'
+        + '<rect x="-16.5" y="-16.5" width="33" height="2.5" rx="1.2" fill="#fff" opacity=".45"/>'
+        + '<svg x="' + (-L / 2) + '" y="' + (-L / 2) + '" width="' + L + '" height="' + L + '" viewBox="0 0 42 42" style="color:#262422" overflow="visible">' + LOGO + '</svg>'
+        + (glow ? '<circle cx="' + c.toFixed(2) + '" cy="' + c.toFixed(2) + '" r="' + (rr * 1.5).toFixed(2) + '" fill="#FF3B2A" opacity="' + (glow * 0.85).toFixed(2) + '" filter="url(#led)"/>'
+          + '<circle cx="' + c.toFixed(2) + '" cy="' + c.toFixed(2) + '" r="' + rr.toFixed(2) + '" fill="#FF4A30" opacity="' + glow.toFixed(2) + '"/>'
+          + (fire ? '<circle cx="' + c.toFixed(2) + '" cy="' + c.toFixed(2) + '" r="' + (rr * 0.42).toFixed(2) + '" fill="#FFE0CC" opacity="' + (fire * 0.85).toFixed(2) + '"/>' : '') : '')
+        + '</g>';
+      const now = g.now;
+      g.smoke.forEach((p) => {
+        const k = Math.min(1, (now - p.born) / p.life);
+        const x = p.x0 + Math.sin(k * 7 + p.w) * 9 * k, yy = p.y0 - 70 * k;
+        const op = 0.4 * (1 - k) * Math.min(1, k * 8);
+        r += '<circle cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="' + (3 + 10 * k).toFixed(1) + '" fill="rgba(214,208,196,' + op.toFixed(3) + ')"/>';
+      });
+    }
+    rig.innerHTML = r;
+    // ---- dock
+    const n = uncut.length;
+    let hint = '';
+    if (mode === 'intro') hint = 'tap the warning to begin';
+    else if (mode === 'tracing') hint = 'clearing the warning…';
+    else if (mode === 'closing') hint = 'closing the lid…';
+    else if (mode === 'opening') hint = 'cut done…';
+    else if (mode === 'cutting') hint = 'cutting… ' + Math.round(g.el / g.total * 100) + '%';
+    else if (mode === 'draw' && g.gK != null && g.gK < 1) hint = 'homing the laser…';
+    else if (mode === 'draw') {
+      if (n) hint = (g.sel || 'rosette') === 'free' ? 'draw more, or press Cut' : 'drag · top knob turns · corner sizes · overlaps merge';
+      else if (g.lastJob && g.lastJob.pieces) hint = g.lastJob.pieces + (g.lastJob.pieces === 1 ? ' piece' : ' pieces') + ' cut free · ' + g.lastJob.mm + ' mm of kerf';
+      else if (g.lastJob) hint = g.lastJob.mm + ' mm of kerf · close a shape to cut out a piece';
+      else hint = (g.sel || 'rosette') === 'free' ? 'draw on the flyer · close a shape · press Cut' : 'pick a shape · tap the flyer to place it';
+    }
+    $('hintT').textContent = hint;
+    $('readout').textContent = mode === 'idle' ? '' : (laserOn ? 'LASER ON' : (cutting ? 'MOVING' : 'ARMED'));
+    $('readout').style.color = laserOn ? '#E08A6A' : '#C79A5B';
+    $('status').style.display = mode === 'idle' ? 'none' : 'flex';
+    const armB = $('arm');
+    armB.style.display = mode === 'idle' ? 'flex' : 'none';
+    armB.classList.toggle('compact', g.state.strokes.some((s) => s.cut));
+    armB.querySelector('.t small').textContent = 'cut a piece out of this flyer';
+    $('armedRow').style.display = (mode === 'draw' || cutting || mode === 'parking') ? 'grid' : 'none';
+    $('tray').style.display = mode === 'draw' ? 'grid' : 'none';
+    document.querySelectorAll('.shp').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.shape === (g.sel || 'rosette'))));
+    $('cutB').disabled = mode !== 'draw' || !n;
+    $('clearB').disabled = mode !== 'draw' || !n;
+    $('doneB').disabled = mode !== 'draw';
+    const showAfter = g.state.strokes.some((s) => s.cut) && mode !== 'intro';
+    $('afterRow').style.display = showAfter ? 'grid' : 'none';
+    $('shareB').disabled = cutting;
+    $('reloadB').disabled = cutting;
+    const sm = showAfter ? (g.storyBusy ? 'Preparing your image…' : (g.shareMsg || 'Shares a picture of your piece · the link is copied for a Link sticker')) : '';
+    $('shareMsg').textContent = sm; $('shareMsg').style.display = sm ? 'block' : 'none';
+    $('linkMsg').textContent = g.linkMsg || '';
+  } finally { drawing = false; }
+}
+
+ov.addEventListener('pointerdown', (e) => g.onDown(e));
+ov.addEventListener('pointermove', (e) => g.onMove(e));
+ov.addEventListener('pointerup', () => g.onUp());
+ov.addEventListener('pointercancel', () => g.onUp());
+ov.addEventListener('touchmove', (e) => { if (g.mode !== 'idle') e.preventDefault(); }, { passive: false });
+$('arm').addEventListener('click', () => g.arm());
+$('warn').addEventListener('click', () => g.clearWarning());
+$('warn').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.clearWarning(); } });
+$('cutB').addEventListener('click', () => g.onCut());
+document.querySelectorAll('.shp').forEach((b) => b.addEventListener('click', () => {
+  g.sel = b.dataset.shape;
+  g.active = null;  // the next tap on the flyer places this shape
+  draw();
+}));
+$('clearB').addEventListener('click', () => g.onClear());
+$('doneB').addEventListener('click', () => g.disarm());
+$('shareB').addEventListener('click', () => g.onShare());
+$('reloadB').addEventListener('click', () => g.reload());
+$('shareLinkBtn').addEventListener('click', () => g.onShareLink());
+window.addEventListener('resize', measure);
+if (window.ResizeObserver) new ResizeObserver(() => measure()).observe(app);
+measure();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+<script>
+/* Phones get the phone-format PDFs; desktops and tablets keep the originals. */
+(function () { try { if (matchMedia("(max-width: 820px) and (pointer: coarse)").matches) document.querySelectorAll("a[href*=\"studioya.github.io/pdf/\"]").forEach(function (a) { a.href = a.href.replace(/\.pdf$/, "-mobile.pdf"); }); } catch (e) {} })();
+</script>
+</body>
+</html>
