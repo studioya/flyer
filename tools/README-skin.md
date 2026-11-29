@@ -24,3 +24,12 @@ Layout, components, and copy stay exactly as in v6. The script asserts how many 
 
 - The idle START panel is drawn rather than modelled: a white plate with an ink outline, ruler ticks along the top, registration corners, a READY readout with a blinking laser-red status dot, and an outlined START button that fills with a 45° hatch on hover.
 - The dock slides up 1.2s after the page loads (a fade instead, with reduced motion).
+
+## v10 (tools/make_v10.py)
+
+Reads `v9/index.html` and writes `v10/`. Run `python3 tools/skin.py && python3 tools/make_v10.py`.
+
+- The intro card is a machine warning label: "LASER CUTTERS ARE NOT A GAME." then, underlined in laser red, "This one is." and a PRESS PLAY bar. The panel button reads PLAY.
+- Once the panel lands, a red laser line sweeps its ruler once.
+- Pressing Share flashes the screen white, like a camera.
+- The shared file is an MP4 (1080×1920, H.264, about 9s) of the laser cutting the piece and the pieces lifting out, encoded in the browser with WebCodecs and mp4-muxer@5.1.3. Browsers that can't encode H.264 get the PNG instead.
