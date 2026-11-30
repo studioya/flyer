@@ -220,7 +220,38 @@ page('Parametric objects · clay candelabra slicer',
             'Section through the G-code: support cylinders and hatched corbels'),
           fig('772fefe59e3633d666826fd83cd0993c', 'Layer 30 from above: double outer wall with fuzzy skin, support cylinders, and corbels joined into one line', 486, 385,
             'Layer 30, one continuous line · 2.5mm lines, 1.8mm layers, 88% flow'), gap=22)
-    + '</div>', '14', foot='studio@yardenamir.com · +972 52-425-1299 · @yardenamirstudio')
+    + '</div>', '14')
+
+# 15 moire lampshade, the object
+page('Parametric objects · moiré lampshade', cols(
+    tape('06 · MOIRÉ LAMPSHADE') + h2('A moiré you turn by hand')
+    + p('Two printed cylinders sit on an IKEA FADO lamp base, one inside the other. The inner one is clear PLA with coloured stripes on its inside face; the outer one has fine ribs on its outside. Turn the outer cylinder and the two sets of lines interfere, so a moiré moves through the light.')
+    + mono('In development · Snapmaker U1, four heads · Python → G-code, no slicer · Nov 2026'),
+    row(fig('4eb21ad35f1303d074966fe5cf307455', 'Toolpaths of a test arc: red and yellow stripes on clear PLA, each stripe ending in stepped ramps', 690, 529,
+            '<b><i>Moiré lampshade, test arcs</i></b> (2026; red, yellow, and clear PLA) · toolpaths in my U1 G-code Viewer', serif=True))), '15')
+
+# 16 moire lampshade, the pattern and the split
+page('Parametric objects · moiré lampshade pattern',
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
+    '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
+    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('06 · MOIRÉ LAMPSHADE') + h2('Two patterns from one seed') + '</div>'
+    '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">THE SPLIT</div>' % MONO
+    + '<div>Claude wrote the generator, and I told it how. Claude is not a design or a fabrication expert, so the method came from me: both patterns drawn from one seed and written straight to G-code, the filament swapped inside each layer, and every stripe end softened into a ramp that never overlaps its neighbour.</div></div></div>'
+    + fig('d9dd9684a5a663d592995da3fcaa23d5', 'Three panels: the inner stripes, the outer ribs, and both nested, where the moiré appears', 1011, 339,
+          'Inner stripes (64 lines at −23°), outer ribs (59 at −31°), and both nested: the moiré · seed 1340')
+    + '</div>', '16')
+
+# 17 moire lampshade, fit and test
+page('Parametric objects · moiré lampshade fit and test', cols(
+    tape('06 · MOIRÉ LAMPSHADE') + h2('Fitting the base, softening the ends')
+    + ol(['I modelled the FADO channel in Rhino; the foot follows it with a 45° cone and a 1mm floor plate',
+          'The first 50mm test rings split at the foot and at the lid, so the foot got thicker and the lid got a 2.5mm fillet',
+          'Rib ends became ramps of 0.8–2.8mm, drifting with height, so the edges soften instead of stepping',
+          'Four 50mm colour-test arcs on one plate: 200 layers and 397 head swaps']),
+    colm(fig('9b7ae33eb6eee1fe5c0d700005b8f43e', 'Section through the seat: the FADO channel, the inner part’s foot, and the outer part standing flush on the rim', 540, 256,
+             'The seat, in section'),
+         fig('741623bad7612caa64ca755fea821a25', 'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps', 540, 282,
+             'Rib ends: first tests against soft ramps'), gap=26)), '17', foot='studio@yardenamir.com · +972 52-425-1299 · @yardenamirstudio')
 
 for n, (title, html) in enumerate(pages, start=2):
     open(os.path.join(OUT, 'Parametric%02d.dc.html' % n), 'w').write(html)
