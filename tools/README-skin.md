@@ -72,3 +72,9 @@ No page may end a text block with one word alone on its last line, or a tag list
     node tools/check_orphans.js v13e v13h
 
 It loads each page at ten widths from 320 to 1440 and prints `ok` or each orphan it finds. The page server must be running (`python3 -m http.server 8765`).
+
+## Live (tools/make_live.py, tools/make_og.py)
+
+`python3 tools/make_live.py` publishes v13: `v13e` becomes `index.html` (job.yardenamir.com) and `v13h` becomes `he/index.html` (job.yardenamir.com/he). Both are indexable, link to each other, and share, copy, and print their own address (the Hebrew video and messages say job.yardenamir.com/he). The previous front page is kept at `v3/`.
+
+`python3 tools/make_og.py` renders the link previews `og-en.png` and `og-he.png` (1200×630): white ground with grain, the mark, a tape label, the headline and title line, "Give it a go →" / "נסו בעצמכם.ן" with the address, and a rosette cut out of the sheet with the piece lifted beside it.
