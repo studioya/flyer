@@ -16,7 +16,7 @@ os.makedirs(OUT, exist_ok=True)
 DOCS = {
     'lasers-ceramics': ['Ceramics%02d' % i for i in range(1, 11)],
     'lasers-ceramics-he': ['CeramicsHe%02d' % i for i in range(1, 11)],
-    'parametric-objects': ['Parametric%02d' % i for i in range(1, 7)],
+    'parametric-objects': ['Parametric%02d' % i for i in range(1, 12)],
     'aumbry-2.0': ['Aumbry%02d' % i for i in range(1, 7)],
     'cv-yarden-amir': ['CV'],
 }

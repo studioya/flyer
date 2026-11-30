@@ -1,0 +1,192 @@
+"""Parametric objects PDF, airier layout: one idea per page, 1-3 large images.
+Writes Parametric02-11.dc.html into the folder given as argv[1]. Page 01 (cover) is untouched."""
+import re, sys, os
+OUT = sys.argv[1]
+OLD = sys.argv[2]  # folder with the previous Parametric06 (for the G-code panels)
+MONO = "'IBM Plex Mono', ui-monospace, Menlo, monospace"
+HEAD = '''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>%s</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#262422;text-decoration:underline;text-underline-offset:2px}a:hover{color:#262422}
+</style>
+</helmet>
+<div style="width: 1123px; height: 794px; box-sizing: border-box; background: #FFFFFF; color: #262422; font-variant-numeric: oldstyle-nums; font-family: 'EB Garamond', Garamond, 'Times New Roman', serif; padding: 48px 56px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; justify-content: space-between; font-family: %s; font-size: 12px; color: #5F5A52"><span>PARAMETRIC OBJECTS</span><span>YARDEN AMIR</span></div>
+'''
+FOOT = '''<div style="display: flex; justify-content: space-between; font-family: %s; font-size: 12px; color: #5F5A52"><span>%s</span><span>%s</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
+'''
+_tape_n = [0]
+def tape(t):
+    _tape_n[0] += 1
+    rot = '-0.6deg' if _tape_n[0] % 2 else '0.5deg'
+    return ('<div style="align-self: flex-start; display: inline-block; background: #262422; color: #FFFFFF; font-family: %s; font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; padding: 6px 9px 5px; white-space: nowrap; transform: rotate(%s)">%s</div>' % (MONO, rot, t))
+def h2(t): return '<h2 style="margin: 0; font-size: 34px; line-height: 1.08; font-weight: 500; letter-spacing: -0.005em">%s</h2>' % t
+def p(t): return '<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.45">%s</p>' % t
+CAPS = "font-family: %s; font-size: 12px; line-height: 1.5; color: #5F5A52" % MONO
+RULE = "padding-top: 12px; border-top: 1px solid rgba(38, 36, 34, 0.18)"
+def mono(t, rule=True): return '<div style="%s%s">%s</div>' % (CAPS, '; ' + RULE if rule else '', t)
+def ol(items, start=1):
+    return ('<ol start="%d" style="margin: 6px 0 0; padding: 12px 0 0 22px; %s; %s; color: #262422; display: flex; flex-direction: column; gap: 6px">%s</ol>'
+            % (start, RULE, CAPS, ''.join('<li>%s</li>' % i for i in items)))
+def img(i, alt, w, h, extra=''):
+    return '<img src="/_blob/%s" alt="%s" style="display: block; width: %dpx; height: %dpx; object-fit: contain; border-radius: 0%s">' % (i, alt, w, h, extra)
+def fig(i, alt, w, h, cap, serif=False, credit=None):
+    cs = "font-family: 'EB Garamond', Garamond, 'Times New Roman', serif; font-size: 14px; line-height: 1.35; color: #262422" if serif else CAPS
+    cr = ('<span style="position: absolute; left: 0; top: 0; background: #FFFFFF; color: #262422; font-family: %s; font-size: 10px; line-height: 1; padding: 4px 6px 3px">%s</span>' % (MONO, credit)) if credit else ''
+    return ('<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; position: relative; width: %dpx; max-width: 100%%">%s%s<figcaption style="%s">%s</figcaption></figure>'
+            % (w, cr, img(i, alt, w, h), cs, cap))
+def crop(i, alt, w, h, n, idx, cap):
+    # one panel of a horizontal strip of n equal panels, chosen with object-position so it survives the phone reflow
+    pos = 100.0 * idx / (n - 1)
+    return ('<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; width: %dpx; max-width: 100%%"><img src="/_blob/%s" alt="%s" style="display: block; width: %dpx; height: %dpx; aspect-ratio: %d / %d; object-fit: cover; object-position: %.2f%% 50%%; border-radius: 0"><figcaption style="%s">%s</figcaption></figure>'
+            % (w, i, alt, w, h, w, h, pos, CAPS, cap))
+def cols(left, right, align='center', lw=250):
+    return ('<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: %dpx minmax(0, 1fr); gap: 40px; align-items: %s">'
+            '<div style="display: flex; flex-direction: column; gap: 14px">%s</div>%s</div>' % (lw, align, left, right))
+def row(*figs, gap=16, align='flex-end'):
+    return '<div style="display: flex; gap: %dpx; align-items: %s">%s</div>' % (gap, align, ''.join(figs))
+def colm(*items, gap=22, align='flex-start'):
+    return '<div style="display: flex; flex-direction: column; gap: %dpx; align-items: %s">%s</div>' % (gap, align, ''.join(items))
+
+pages = []
+def page(title, body, num, foot='yardenamir.com'):
+    pages.append((title, HEAD % (title, MONO) + body + '\n' + FOOT % (MONO, foot, num)))
+
+# 02 terracotta, the object
+page('Parametric objects · terracotta', cols(
+    tape('01 · TERRACOTTA') + h2('A gradient planned in code, etched pot by pot')
+    + p('A rectangular grid loses more cells on each planter, so the column darkens toward its base.')
+    + mono('random gradient etch.gh → Rhino → laser'),
+    row(fig('abafa0ce6fde50fc6d9c13d1f4bf7242', 'Tall column of stacked terracotta planters, etched darker toward the base', 333, 500,
+            '<b><i>The column</i></b>, MDes final exhibition (2023; terracotta)', serif=True, credit='Photo: Dor Kedmi'),
+        fig('c60f1acfd2faf1b7da5df69f4c1b0431', 'Close-up of the etched terracotta planters', 373, 500, 'Etched, up close'))), '02')
+
+# 03 terracotta, the process
+page('Parametric objects · terracotta process', cols(
+    tape('01 · TERRACOTTA') + h2('From a pencil sketch to a script')
+    + ol(['Sketch: dense to sparse', 'The column, drawn', 'Random Reduce: each planter loses more cells than the one below', 'Fitted to the tapered planter in Rhino']),
+    colm(fig('61b36811c546844e7d159b12fde9502e', 'The etch pattern in steps, from dense to sparse, as Random Reduce removes more cells', 691, 235, '03 Random Reduce'),
+         row(fig('0d00e96f1a56ef21ea175dca0c845d02', 'Early pencil sketch of the gradient, dense to sparse', 143, 300, '01 Sketch'),
+             fig('77ce168cfef3e96504405bf90be10f60', 'Concept drawing of the stacked planter column', 40, 300, '02'),
+             fig('84522606cda3307b54ef78f845beb06d', 'Rhino screenshot of the pattern fitted to the tapered planter', 220, 300, '04 Fitted in Rhino')))), '03')
+
+# 04 woven seat, the object
+page('Parametric objects · woven seat',
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 40px">'
+    '<div style="display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: end">'
+    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('02 · WOVEN SEAT') + h2('A weave drawn in code, imperfect on purpose') + '</div>'
+    '<div style="display: flex; flex-direction: column; gap: 14px; max-width: 520px">'
+    + p('Warp and weft strips run over and under, then every crossing drifts slightly off true “to mimic the handmade”. A vector shape tells the weave where to skip, which is how a word hides in the pattern.')
+    + mono('weave pattern v2.gh') + '</div></div>'
+    + fig('3f6ac3f4b589a886bd51a7735359b091', 'Render of the weave as a relief in pine, the word HANDMADE hidden in the pattern', 1011, 259,
+          'Render: the word HANDMADE woven into the pattern') + '</div>', '04')
+
+# 05 woven seat, the process
+W = 262
+page('Parametric objects · woven seat process', cols(
+    tape('02 · WOVEN SEAT') + h2('Four steps from a grid to a hidden word')
+    + ol(['Warp and weft strips, laid flat', 'Over / under', 'Random deviation on every crossing', 'Inside a letter, the weft runs over every warp, so the letter shows as a skip']),
+    '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, %dpx)); gap: 22px 28px">' % W
+    + fig('69351890c0059276f5bdfb49b1b31129', 'Warp and weft strips, laid flat', W, W, '01 Strips, laid flat')
+    + fig('b3b19cb136816e89da10b03363783119', 'The strips woven over and under', W, W, '02 Over / under')
+    + fig('4fa1a455f243bd6723c356253d43a71f', 'The weave with a random deviation on each crossing', W, W, '03 Random deviation')
+    + fig('7c0d35d81f7a8cb84b7f62ccdfdb1c8c', 'The weave skipping inside the letter H: within the dashed outline the weft runs over every warp', W, W, '04 Skip inside a letter: H')
+    + '</div>'), '05')
+
+# 06 mashrabiya, the brief
+page('Parametric objects · mashrabiya brief', cols(
+    tape('03 · MASHRABIYA') + h2('Designed in conversation with AI, from one photograph')
+    + p('One photograph of a carved window from an 8th-century palace was the whole brief. I looked, compared against the photo, and named what was wrong; the AI rewrote the Python geometry and sent back a new drawing to judge. Eight rounds turned a generic star grid into the museum’s rosette, then into framed panels that read as one continuous screen.')
+    + mono('Museum for Islamic Art, Jerusalem · Sept–Nov 2026 · Python (shapely + ezdxf) → DXF → CNC'),
+    row(fig('dba5d49ce041cd0c8aec563ca7415e1b', 'Carved stucco window grille from Hisham’s Palace in a museum display', 373, 560,
+            '<b><i>The brief</i></b>: carved stucco grille, Khirbat al-Mafjar (8th century), Rockefeller Museum', serif=True)), lw=420), '06')
+
+# 07 mashrabiya, the design rounds
+S5 = 'ff2fd716f86b4297d74221e88f897536'; CW, CH = 183, 247
+steps = ['<b>01</b> Rebuilt from its symmetry, not traced → p6m grid, every crossing checked for CNC',
+         '<b>02</b> Each star sits in a circle → a circle centred on every star',
+         '<b>03</b> The arms are convex → each side bowed out 10% into a petal',
+         '<b>04</b> The missing rosette, marked in red → ogee lobes; the stars are the gaps',
+         '<b>05</b> Panel axis midway between star columns → 180° rotational symmetry']
+page('Parametric objects · mashrabiya rounds',
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 36px">'
+    '<div style="display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 40px; align-items: end">'
+    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('03 · MASHRABIYA') + h2('One note, one new drawing, five times') + '</div>'
+    '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">THE SPLIT</div>' % MONO
+    + '<div>The eye stayed mine: every decision was made by looking at a render against the photo. The AI did the maths: symmetry, offsets, spacing, and the DXF the CNC shop could cut.</div></div></div>'
+    + row(*[crop(S5, 'Stage %d of the lattice motif' % (k + 1), CW, CH, 5, k, steps[k]) for k in range(5)], gap=24, align='flex-start')
+    + '</div>', '07')
+
+# 08 mashrabiya, fabrication
+page('Parametric objects · mashrabiya fabrication', cols(
+    tape('03 · MASHRABIYA') + h2('Cut as framed panels, read as one screen')
+    + ol(['The supplier had no 3m sheets, so framed panels were cut from one continuous field, with the seams on solid strips',
+          'Glide symmetry: the panel pitch is 3.5 times the pattern unit (315.71mm), and the orientation alternates, so the stars read as one field',
+          'Three joint positions scored side by side; I chose 20mm joints to match the reveal'], start=6)
+    + mono('19mm white PVC, CNC · installed 1 Nov 2026', rule=False),
+    row(fig('b0d059bf0cb489b537117a937f7b8b3c', 'Final cutting file: five panels stacked in a tall niche', 78, 552, 'DXF'),
+        fig('74497b74491d143ea155761bbb13ca66', 'Stack of freshly cut white PVC lattice panels', 311, 552, 'Cut, 18 Oct'),
+        fig('1a13b58771446b62f5eafb3862beb4e4', 'Close-up of the joint between two panels, the pattern continuing across', 280, 207, 'Joint: strip · reveal · strip, 20mm each'),
+        gap=20), lw=280), '08')
+
+# 09 mashrabiya, installed
+page('Parametric objects · mashrabiya installed', cols(
+    tape('03 · MASHRABIYA') + h2('Installed')
+    + p('Museum for Islamic Art, Jerusalem. The screens fill the gallery’s window niches, from the floor to the balcony.')
+    + mono('1 Nov 2026'),
+    row(fig('91f6e09dfa291dba0c72ede27fdca785', 'View down the gallery from above, lattice screens along the upper wall', 300, 533, 'Balcony, 17 Nov'),
+        colm(fig('61b7a5050c21044d4a6ce4c872b4416b', 'Gallery wall with tall white lattice screens filling the window niches', 400, 301, 'Installed, 1 Nov'),
+             fig('8441d5b93624847715058d8b4dc0ba3a', 'Full-height white lattice screen beside the blue Infinity wall', 400, 225, 'Beside the Infinity wall, 17 Nov'), gap=16),
+        gap=16)), '09')
+
+# 10 G-code muddler, the object
+page('Parametric objects · G-code muddler', cols(
+    tape('04 · G-CODE MUDDLER') + h2('Rewriting G-code until a bowl becomes a nest')
+    + p('A script reads the G-code, shifts the X and Y of each G1 move by a variable amount, and jitters the print order within each layer. The printer follows the new file faithfully, and a clean bowl comes out as a nest.')
+    + mono('corrupt gcode / gcode_gh'),
+    row(fig('302409876b79d2d00c438e099e3a8623', 'White 3D-printed bowl with a loose, tangled surface like a bird nest', 685, 540, 'The print'))), '10')
+
+# 11 G-code muddler, the process (G-code panels reused from the previous page 06, pencil tint in laser red)
+old = open(os.path.join(OLD, 'Parametric06.dc.html')).read()
+a = old.index('<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px">')
+b = old.index('<div style="font-family: \'IBM Plex Mono\'', old.index('MUDDLED'))
+# find end of the two-panel grid: it closes right before the "Red pencil" note
+c = old.index('Red pencil')
+gc = old[a:c]
+gc = gc[:gc.rindex('<div style=')]  # drop the opening tag of the note
+gc = gc.replace('rgba(180, 89, 58, 0.14)', 'rgba(229, 50, 43, 0.10)')
+SV = 172
+page('Parametric objects · G-code muddler process',
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
+    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('04 · G-CODE MUDDLER') + h2('Same lines, shifted and reordered') + '</div>'
+    + row(fig('109f07e6c6b71c73c5ffc718dd68ecb3', 'Toolpath of one layer', SV, SV, '01 Toolpath, one layer'),
+          fig('fd38bac3c8cd1611bf8bb55f572e14e3', 'The toolpath with shifted coordinates', SV, SV, '02 Shift coordinates'),
+          fig('74951e8f5e563899bfdc878ef9291ac3', 'The toolpath with jittered print order', SV, SV, '03 Jitter print order'),
+          fig('5b3a1f0a1480ed95b025b07de02eae19', 'Simulated print before: a clean bowl', SV, SV, '04 Before: clean bowl'),
+          fig('afc13e55b6a0c0d7112e1210c1514915', 'Simulated print after: the nest', SV, SV, '05 After: the nest'), gap=37, align='flex-start')
+    + '<div style="display: flex; flex-direction: column; gap: 8px">' + gc
+    + '<div style="%s">Highlighted: the lines that moved · illustrative, from the same simulation as the drawings</div></div>' % CAPS
+    + '</div>', '11', foot='studio@yardenamir.com · +972 52-425-1299 · @yardenamirstudio')
+
+for n, (title, html) in enumerate(pages, start=2):
+    open(os.path.join(OUT, 'Parametric%02d.dc.html' % n), 'w').write(html)
+print(len(pages), 'pages')

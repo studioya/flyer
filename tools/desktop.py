@@ -7,7 +7,7 @@ S = '/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/'
 SRC = os.environ.get('PDF_SRC', S + 'flyer/project/'); OUT = S + 'pdfm/out/'
 DOCS = {'lasers-ceramics': (['Ceramics%02d' % i for i in range(1, 11)], 1123, 794),
         'lasers-ceramics-he': (['CeramicsHe%02d' % i for i in range(1, 11)], 1123, 794),
-        'parametric-objects': (['Parametric%02d' % i for i in range(1, 7)], 1123, 794),
+        'parametric-objects': (['Parametric%02d' % i for i in range(1, 12)], 1123, 794),
         'aumbry-2.0': (['Aumbry%02d' % i for i in range(1, 7)], 1123, 794),
         'cv-yarden-amir': (['CV'], 794, 1123)}
 blob = {os.path.basename(p).split('.')[0]: p for p in glob.glob(S + 'pdfm/blob/*')}
