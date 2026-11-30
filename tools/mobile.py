@@ -15,6 +15,7 @@ OUT = S + 'pdfm/out/'
 os.makedirs(OUT, exist_ok=True)
 DOCS = {
     'lasers-ceramics': ['Ceramics%02d' % i for i in range(1, 11)],
+    'lasers-ceramics-he': ['CeramicsHe%02d' % i for i in range(1, 11)],
     'parametric-objects': ['Parametric%02d' % i for i in range(1, 7)],
     'aumbry-2.0': ['Aumbry%02d' % i for i in range(1, 7)],
     'cv-yarden-amir': ['CV'],
@@ -105,7 +106,7 @@ def page_html(fn):
 
 def build(doc, files):
     html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
-            '<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">'
+            '<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;700&family=David+Libre:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">'
             '<style>' + CSS + WRAP + '</style></head><body>' + ''.join(page_html(f) for f in files)
             + '<script>' + NO_ORPHANS + '</script><script>' + JS + '</script></body></html>')
     path = OUT + doc + '-mobile.html'
