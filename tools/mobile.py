@@ -8,7 +8,7 @@ type is bumped up, running page numbers are dropped. Chrome paginates the result
 import glob, os, re, subprocess, sys
 
 S = '/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/'
-SRC = S + 'flyer/project/'
+SRC = os.environ.get('PDF_SRC', S + 'flyer/project/')
 OUT = S + 'pdfm/out/'
 os.makedirs(OUT, exist_ok=True)
 DOCS = {
@@ -103,7 +103,7 @@ def page_html(fn):
 
 def build(doc, files):
     html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
-            '<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">'
+            '<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">'
             '<style>' + CSS + '</style></head><body>' + ''.join(page_html(f) for f in files)
             + '<script>' + JS + '</script></body></html>')
     path = OUT + doc + '-mobile.html'
