@@ -17,6 +17,8 @@ def rep(old, new, count=1):
 
 
 rep('job.yardenamir.com/v12/', 'job.yardenamir.com/v13/')
+# Bezalel: 2020–2026
+rep('· 2019–2026</span>', '· 2020–2026</span>')
 # the bar shows from the start of recording, so it redraws on every step
 rep("if (p !== this.storyPct) { this.storyPct = p; if (this.shareWanted) draw(); }", "if (p !== this.storyPct) { this.storyPct = p; draw(); }")
 rep('''    $('shareB').disabled = cutting;

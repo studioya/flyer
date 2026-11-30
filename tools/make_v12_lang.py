@@ -184,7 +184,7 @@ T = [
 for t in T:
     p.rep(*t)
 
-p.rep('· 2019–2026</span>', '· 2020–2026</span>')
+if '· 2019–2026</span>' in p.h: p.rep('· 2019–2026</span>', '· 2020–2026</span>')
 # year ranges read left to right inside Hebrew text
 i0 = p.h.index('<div id="app"'); i1 = p.h.index('<div id="dock"')
 p.h = p.h[:i0] + re.sub(r'(?<!\d)(\d{4}–\d{2,4})', r'<bdi dir="ltr">\1</bdi>', p.h[i0:i1]) + p.h[i1:]
