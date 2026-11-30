@@ -2,7 +2,8 @@
 """Link-preview images (1200×630) in the flyer's look: og-en.png and og-he.png.
 White ground with grain, the test-plate mark, the headline, the title line, a
 hand-ruled line, the call to action and the address; beside them an egg-shaped piece cut out of
-the flyer page itself (its real text), lying on the card with a lift shadow. Rendered with Playwright.
+the flyer page itself (the "Selected work" label, a project photo and titles), lying on the card with a
+lift shadow. OG_SHAPE (any tray shape) and OG_REGION (work | tags) choose other cuts. Rendered with Playwright.
 """
 import os, re, subprocess, json
 
@@ -10,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 page = open(os.path.join(ROOT, 'v13e', 'index.html')).read()
 SHAPES = {m.group(1): m.group(2) for m in re.finditer(r'data-shape="(\w+)"[^>]*><svg[^>]*><path d="([^"]*)"', page)}
 SHAPE = os.environ.get('OG_SHAPE', 'egg')
-REGION = os.environ.get('OG_REGION', 'tags')
+REGION = os.environ.get('OG_REGION', 'work')
 ROSETTE = SHAPES[SHAPE]
 
 
@@ -96,7 +97,7 @@ for (const k of ['en','he']){const p=await b.newPage({viewport:{width:390,height
 await p.goto(SRC[k],{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
 await p.addStyleTag({content:'#dock{display:none!important}'});await p.waitForTimeout(200);
 const r=await p.evaluate((reg)=>{const tapes=[...document.querySelectorAll('.sk-tape')];const sec=(reg==='work'?tapes[2]:tapes[0]).parentElement.getBoundingClientRect();
- const s=Math.min(sec.width,reg==='work'?205:230);const x=reg==='work'?sec.left+(document.documentElement.lang==='he'?sec.width-s:0):sec.left+(sec.width-s)*(document.documentElement.lang==='he'?1:0);return {x:Math.max(0,x-6),y:sec.top-8,width:s,height:s};},'%s');
+ const s=Math.min(sec.width,reg==='work'?215:230);const he=document.documentElement.lang==='he';const x=reg==='work'?(he?sec.right-s+22:sec.left-22):sec.left+(sec.width-s)*(document.documentElement.lang==='he'?1:0);return {x:Math.max(0,x-6),y:sec.top-8,width:s,height:s};},'%s');
 await p.screenshot({path:'%s/piece-'+k+'.png',clip:r,fullPage:true});await p.close();}
 for (const k of ['en','he']){const p=await b.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1});
 await p.goto('file://%s/'+k+'.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
