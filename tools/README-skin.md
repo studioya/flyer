@@ -64,3 +64,11 @@ The portfolio PDFs and the CV stay in English.
 ## v13, v13e, v13h (tools/make_v13.py)
 
 Reads `v12/index.html` and writes `v13/`; then `python3 tools/make_v12_lang.py 13` writes the English/Hebrew pair. Same as v12, except Share stays greyed out while the video records, filling like a progress bar ("RECORDING… 40%", "מקליט… 40%"; right to left in Hebrew), and becomes the Share button once the video is ready, so a single tap always shares.
+
+### No orphans (v13 on)
+
+No page may end a text block with one word alone on its last line, or a tag list with one tag alone on its last row. `make_v13.py` adds `text-wrap: pretty` (headings `balance`), keeps role lines from breaking except at their "·" separators, and adds a short script that joins the last two words of every text block with a no-break space and, when a tag list leaves one tag alone, moves the nearest tag that fixes it to the end (again on resize). Check with:
+
+    node tools/check_orphans.js v13e v13h
+
+It loads each page at ten widths from 320 to 1440 and prints `ok` or each orphan it finds. The page server must be running (`python3 -m http.server 8765`).

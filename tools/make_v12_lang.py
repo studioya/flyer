@@ -58,7 +58,9 @@ p.h = re.sub(r"'IBM Plex Mono',(\s*)ui-monospace", r"'IBM Plex Sans Hebrew',\1'I
 # --- the flyer ---
 T = [
     ('>Yarden Amir is looking for the next thing.</h1>', '>ירדן עמיר מחפש את הדבר הבא.</h1>'),
-    ('>Designer · Making &amp; Fabrication Instructor · Craft Researcher</div>', '>מעצב רב תחומי · מדריך מייקינג ופבריקציה · חוקר תהליכי מלאכה</div>'),
+    (('>Designer · Making &amp; Fabrication Instructor · Craft Researcher</div>', '>מעצב רב תחומי · מדריך מייקינג ופבריקציה · חוקר תהליכי מלאכה</div>') if VER == '12' else
+     ('><span class="nw">Designer</span>&nbsp;· <span class="nw">Making &amp; Fabrication Instructor</span>&nbsp;· <span class="nw">Craft Researcher</span></div>',
+      '><span class="nw">מעצב רב תחומי</span>&nbsp;· <span class="nw">מדריך מייקינג ופבריקציה</span>&nbsp;· <span class="nw">חוקר תהליכי מלאכה</span></div>')),
     ('>I design and make handmade objects in a digital way, working in a hybrid space of traditional, industrial, and modern technologies. I observe and research workshop culture, and instruct others in both old and new practices.</p>',
      '>אני מעצב ומייצר חפצים בעבודת יד באופן דיגיטלי, במרחב היברידי של טכנולוגיות מסורתיות, תעשייתיות ומודרניות. אני מתבונן בתרבות הסדנה וחוקר אותה, ומלמד אחרים פרקטיקות ישנות וחדשות כאחד.</p>'),
     ('01&nbsp;&nbsp;What I bring', '01&nbsp;&nbsp;מה אני מביא'),
@@ -217,6 +219,7 @@ HE_CSS = '''
 .btn{font-size:15px}
 #status,#shareMsg{font-size:12.5px}
 '''
+if VER != '12': HE_CSS += '#app .sk-primary{font-size:min(22px,5.6vw) !important}\n'
 p.rep('</style>\n</head>', HE_CSS + '</style>\n</head>')
 add_switch(p, 'v'+VER+'e', 'en', 'English')
 
