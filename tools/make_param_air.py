@@ -185,7 +185,42 @@ page('Parametric objects · G-code muddler process',
           fig('afc13e55b6a0c0d7112e1210c1514915', 'Simulated print after: the nest', SV, SV, '05 After: the nest'), gap=37, align='flex-start')
     + '<div style="display: flex; flex-direction: column; gap: 8px">' + gc
     + '<div style="%s">Highlighted: the lines that moved · illustrative, from the same simulation as the drawings</div></div>' % CAPS
-    + '</div>', '11', foot='studio@yardenamir.com · +972 52-425-1299 · @yardenamirstudio')
+    + '</div>', '11')
+
+# 12 clay candelabra, the object
+page('Parametric objects · clay candelabra', cols(
+    tape('05 · CLAY CANDELABRA') + h2('A coral in clay, printed line by line')
+    + p('I designed this candelabra parametrically in Grasshopper: nine branching tubes meant to evoke coral. It was printed in clay on our workshop’s 3D Potterbot 10 XL, from G-code made by a slicer built to my method, and then fired.')
+    + mono('Grasshopper → Python slicer → G-code → 3D Potterbot 10 XL · Bezalel, Nov 2026'),
+    row(fig('050f87cc9e1eeab41b9c218087a5edea', 'Clay candelabra on the print plate: nine coral-like tubes rising from one rounded body', 330, 438,
+            '<b><i>Clay candelabra</i></b> (2026; clay, 3D printed)', serif=True),
+        fig('51bf02f0b679cd22d49bccdc34e164e7', 'The candelabra at 130%, with double walls and a rough fuzzy-skin surface', 330, 438,
+            'At 130%: double walls, fuzzy skin'))), '12')
+
+# 13 clay candelabra, the tests
+CT = 228
+page('Parametric objects · clay candelabra tests', cols(
+    tape('05 · CLAY CANDELABRA') + h2('Cura left strings. Test prints set the numbers.')
+    + ol(['A ram pushes clay that compresses and answers late, so the Cura print strung and blobbed between the tubes',
+          'A 5 × 5 first-layer matrix (Z1.5–3.5mm × 90–150% clay) set the first layer at Z3.5mm',
+          'Four pairs of cylinders tested retraction at 1500, 2000, 3000, and 4000 units; 2500 sits between the two best',
+          'A double-wall ring in flow bands of 100, 92, 85, and 78%: 100% squashed, 78% delaminated, so 88%']),
+    row(fig('91682f6823b541c22b64cb4068c9e4b6', 'The first clay print sliced in Cura, strung with loose clay between the tubes', CT, 303, 'The Cura attempt'),
+        fig('45c64aa2240a0c4d38034020f5f54f1d', 'Twenty-five spiral first-layer pads on the print plate, five heights by five clay amounts', CT, 303, 'First-layer matrix'),
+        fig('f1c427ce6ba9577c1ec772f33b5a4f7a', 'Double-wall clay ring beside a steel ruler, the lower-flow bands delaminated', CT, 303, 'Flow bands'), gap=18)), '13')
+
+# 14 clay candelabra, the slicer and the split
+page('Parametric objects · clay candelabra slicer',
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
+    '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
+    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('05 · CLAY CANDELABRA') + h2('My method, Claude’s code') + '</div>'
+    '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">THE SPLIT</div>' % MONO
+    + '<div>Claude wrote the slicer, and I told it how. Claude is not a design or a fabrication expert, so the method came from me: one continuous line per layer, hidden corbels under the crotches, retracting while still wiping along the wall, and a test print behind every number.</div></div></div>'
+    + row(fig('1fa3f7ef0c483bb716756dc57f8fa72c', 'Section drawn from the G-code: walls in ink, support cylinders as open beads, hatched corbels at the crotches', 502, 385,
+            'Section through the G-code: support cylinders and hatched corbels'),
+          fig('772fefe59e3633d666826fd83cd0993c', 'Layer 30 from above: double outer wall with fuzzy skin, support cylinders, and corbels joined into one line', 486, 385,
+            'Layer 30, one continuous line · 2.5mm lines, 1.8mm layers, 88% flow'), gap=22)
+    + '</div>', '14', foot='studio@yardenamir.com · +972 52-425-1299 · @yardenamirstudio')
 
 for n, (title, html) in enumerate(pages, start=2):
     open(os.path.join(OUT, 'Parametric%02d.dc.html' % n), 'w').write(html)
