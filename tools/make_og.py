@@ -67,10 +67,10 @@ def cut(mirror):
 
 TEXT = {
     'en': dict(dir='ltr', lang='en', tape='Laser-cut flyer', h=('Yarden Amir', 'is on a job hunt.'),
-               title='Designer · Making &amp; Fabrication Instructor · Craft Researcher', cta='Give it a go →', url='job.yardenamir.com',
+               title='Designer · Making &amp; Fabrication Instructor · Craft Researcher', cta='Laser-cut a piece of his resume →', url='job.yardenamir.com',
                serif="'EB Garamond', serif", mono="'IBM Plex Mono', monospace", size=(84, 22, 36)),
     'he': dict(dir='rtl', lang='he', tape='פלייר לחיתוך בלייזר', h=('ירדן עמיר', 'מחפש עבודה.'),
-               title='מעצב רב תחומי · מדריך מייקינג ופבריקציה · חוקר תהליכי מלאכה', cta='נסו בעצמכם.ן', url='job.yardenamir.com/he',
+               title='מעצב רב תחומי · מדריך מייקינג ופבריקציה · חוקר תהליכי מלאכה', cta='חתכו בלייזר חלק מקורות החיים שלו ←', url='job.yardenamir.com/he',
                serif="'David Libre', 'EB Garamond', serif", mono="'IBM Plex Sans Hebrew', 'IBM Plex Mono', monospace", size=(90, 24, 40)),
 }
 

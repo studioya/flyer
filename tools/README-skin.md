@@ -77,4 +77,4 @@ It loads each page at ten widths from 320 to 1440 and prints `ok` or each orphan
 
 `python3 tools/make_live.py` publishes v13: `v13e` becomes `index.html` (job.yardenamir.com) and `v13h` becomes `he/index.html` (job.yardenamir.com/he). Both are indexable, link to each other, and share, copy, and print their own address (the Hebrew video and messages say job.yardenamir.com/he). The previous front page is kept at `v3/`.
 
-`python3 tools/make_og.py` renders the link previews `og-en.png` and `og-he.png` (1200×630): white ground with grain, the mark, the headline and title line, "Give it a go →" / "נסו בעצמכם.ן" with the address, and a freshly cut rosette: the piece barely lifted from its hole, the paper singed along the kerf, a few embers still on the contour.
+`python3 tools/make_og.py` renders the link previews `og-en.png` and `og-he.png` (1200×630): white ground with grain, the mark, the headline and title line, "Laser-cut a piece of his resume →" / "חתכו בלייזר חלק מקורות החיים שלו ←" with the address, and a freshly cut rosette: the piece barely lifted from its hole, the paper singed along the kerf, a few embers still on the contour.
