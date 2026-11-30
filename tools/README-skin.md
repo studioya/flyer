@@ -60,3 +60,7 @@ Reads `v12/index.html` and writes an English/Hebrew pair, each with a link to th
 - `v12h/`: everything in Hebrew and right to left: the flyer, the warning card, the panel and buttons, the status line, the share messages, and the video's text. David Libre for the serif and IBM Plex Sans Hebrew where the English uses Plex Mono, one size larger, with no letter-spacing. Year ranges are isolated so they read left to right.
 
 The portfolio PDFs and the CV stay in English.
+
+## v13, v13e, v13h (tools/make_v13.py)
+
+Reads `v12/index.html` and writes `v13/`; then `python3 tools/make_v12_lang.py 13` writes the English/Hebrew pair. Same as v12, except Share stays greyed out while the video records, filling like a progress bar ("RECORDING… 40%", "מקליט… 40%"; right to left in Hebrew), and becomes the Share button once the video is ready, so a single tap always shares.

@@ -5,17 +5,18 @@ Hebrew follows the skill: David Libre for the serif, one size larger; IBM Plex S
 English uses Plex Mono; no letter-spacing on Hebrew. The game, the share messages, and the video are
 translated too; the video's text is set right to left.
 
-Reads v12/index.html (built by make_v12.py).
+Reads vNN/index.html (built by make_v12.py or make_v13.py). Usage: make_v12_lang.py [12|13]
 """
-import os, re
+import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = open(os.path.join(ROOT, 'v12', 'index.html')).read()
+VER = sys.argv[1] if len(sys.argv) > 1 else '12'
+SRC = open(os.path.join(ROOT, 'v' + VER, 'index.html')).read()
 LOGO_ROW = '<div style="display: flex; align-items: center; gap: 11px">'
 SWITCH = ('<a href="../{href}/" lang="{lang}" hreflang="{lang}" style="margin-inline-start: auto; font-family: \'IBM Plex Sans Hebrew\', \'IBM Plex Mono\', ui-monospace, monospace; '
           'font-size: 15px; color: #262422; text-decoration: underline; text-underline-offset: 3px">{label}</a>')
-ALT = ('<link rel="alternate" hreflang="en" href="https://job.yardenamir.com/v12e/">\n'
-       '<link rel="alternate" hreflang="he" href="https://job.yardenamir.com/v12h/">\n')
+ALT = ('<link rel="alternate" hreflang="en" href="https://job.yardenamir.com/v' + VER + 'e/">\n'
+       '<link rel="alternate" hreflang="he" href="https://job.yardenamir.com/v' + VER + 'h/">\n')
 
 
 class Page:
@@ -34,13 +35,13 @@ def add_switch(p, href, lang, label):
 
 # ---------------- English ----------------
 e = Page(SRC)
-e.rep('job.yardenamir.com/v12/', 'job.yardenamir.com/v12e/')
+e.rep('job.yardenamir.com/v'+VER+'/', 'job.yardenamir.com/v'+VER+'e/')
 e.rep('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">\n' + ALT.rstrip('\n'))
-add_switch(e, 'v12h', 'he', 'עברית')
+add_switch(e, 'v'+VER+'h', 'he', 'עברית')
 
 # ---------------- Hebrew ----------------
 p = Page(SRC)
-p.rep('job.yardenamir.com/v12/', 'job.yardenamir.com/v12h/')
+p.rep('job.yardenamir.com/v'+VER+'/', 'job.yardenamir.com/v'+VER+'h/')
 p.rep('<html lang="en">', '<html lang="he">')
 p.rep('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">\n' + ALT + '<meta property="og:locale" content="he_IL">')
 p.rep('<title>Yarden Amir — Designer · Making &amp; Fabrication Instructor · Craft Researcher</title>',
@@ -136,8 +137,9 @@ T = [
     ("'draw on the flyer · close a shape · press Cut' : 'pick a shape · tap the flyer to place it'", "'ציירו על הפלייר · סגרו צורה · לחצו חיתוך' : 'בחרו צורה · הקישו על הפלייר כדי להניח אותה'"),
     ("(laserOn ? 'LASER ON' : (cutting ? 'MOVING' : 'ARMED'))", "(laserOn ? 'לייזר פעיל' : (cutting ? 'בתנועה' : 'דרוך'))"),
     ("armB.querySelector('.t small').textContent = 'cut a piece out of this flyer';", "armB.querySelector('.t small').textContent = 'חתכו חלק מהפלייר הזה';"),
-    ("'FILMING… ' + (g.storyPct || 0) + '%' : 'SHARE YOUR CUT \\u2197'", "'מקליט… ' + (g.storyPct || 0) + '%' : 'שתפו את החיתוך \\u2196'"),
-    ("'Making your video · it shares the moment it’s done'", "'מכין את הסרטון · הוא ישותף ברגע שיהיה מוכן'"),
+    (("'FILMING… '" if VER == '12' else "'RECORDING… '") + " + (g.storyPct || 0) + '%' : 'SHARE YOUR CUT \\u2197'", "'מקליט… ' + (g.storyPct || 0) + '%' : 'שתפו את החיתוך \\u2196'"),
+    (("'Making your video · it shares the moment it’s done'" if VER == '12' else "'Recording your cut · Share opens when the video is ready'"),
+     ("'מכין את הסרטון · הוא ישותף ברגע שיהיה מוכן'" if VER == '12' else "'מקליט את החיתוך · השיתוף ייפתח כשהסרטון יהיה מוכן'")),
     ("'Shares a picture of your piece · the link is copied for a Link sticker'", "'משתף תמונה של החלק שלכם · הקישור מועתק לסטיקר קישור'"),
     ("'Shares a video of your cut · the link is copied for a Link sticker'", "'משתף סרטון של החיתוך שלכם · הקישור מועתק לסטיקר קישור'"),
     ("'Could not film the cut; the link will still be copied'", "'לא הצלחנו להקליט את החיתוך; הקישור עדיין יועתק'"),
@@ -216,9 +218,9 @@ HE_CSS = '''
 #status,#shareMsg{font-size:12.5px}
 '''
 p.rep('</style>\n</head>', HE_CSS + '</style>\n</head>')
-add_switch(p, 'v12e', 'en', 'English')
+add_switch(p, 'v'+VER+'e', 'en', 'English')
 
-for folder, page in (('v12e', e), ('v12h', p)):
+for folder, page in (('v'+VER+'e', e), ('v'+VER+'h', p)):
     os.makedirs(os.path.join(ROOT, folder), exist_ok=True)
     open(os.path.join(ROOT, folder, 'index.html'), 'w').write(page.h)
     print(folder, 'written')
