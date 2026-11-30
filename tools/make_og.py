@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Link-preview images (1200×630) in the flyer's look: og-en.png and og-he.png.
 White ground with grain, the test-plate mark, the headline, the title line, a
-hand-ruled line, the call to action and the address; beside them a rosette-shaped piece cut out of
+hand-ruled line, the call to action and the address; beside them an egg-shaped piece cut out of
 the flyer page itself (its real text), lying on the card with a lift shadow. Rendered with Playwright.
 """
 import os, re, subprocess, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 page = open(os.path.join(ROOT, 'v13e', 'index.html')).read()
-ROSETTE = re.search(r'data-shape="rosette"[^>]*><svg[^>]*><path d="([^"]*)"', page).group(1)
+SHAPES = {m.group(1): m.group(2) for m in re.finditer(r'data-shape="(\w+)"[^>]*><svg[^>]*><path d="([^"]*)"', page)}
+SHAPE = os.environ.get('OG_SHAPE', 'egg')
+REGION = os.environ.get('OG_REGION', 'tags')
+ROSETTE = SHAPES[SHAPE]
 
 
 def plate(r=13):
@@ -33,8 +36,8 @@ GRAIN = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 def cut(mirror, k):
     # a piece cut out of the flyer itself (its own text, captured from the live page), lying on the card
     d = ROSETTE
-    rot = -8 if mirror else 8
-    return """<svg class="cut" viewBox="0 0 24 24" width="300" height="300" overflow="visible">
+    rot = -6 if mirror else 6
+    return """<svg class="cut" viewBox="0 0 24 24" width="480" height="480" overflow="visible">
 <defs><clipPath id="pc"><path d="%(d)s"/></clipPath>
 <filter id="lift" x="-30%%" y="-30%%" width="160%%" height="170%%"><feDropShadow dx="0" dy=".55" stdDeviation=".7" flood-color="#262422" flood-opacity=".42"/></filter></defs>
 <g transform="rotate(%(rot)g 12 12)">
@@ -47,10 +50,10 @@ def cut(mirror, k):
 
 TEXT = {
     'en': dict(dir='ltr', lang='en', tape='Laser-cut flyer', h=('Yarden Amir', 'is on a job hunt.'),
-               title='Designer · Making &amp; Fabrication Instructor · Craft Researcher', cta='Cut up his resume →', url='job.yardenamir.com',
+               title='<span class=nw>Designer</span>&nbsp;· <span class=nw>Making &amp; Fabrication Instructor</span>&nbsp;· <span class=nw>Craft Researcher</span>', cta='Cut up his resume →', url='job.yardenamir.com',
                serif="'EB Garamond', serif", mono="'IBM Plex Mono', monospace", size=(84, 22, 36)),
     'he': dict(dir='rtl', lang='he', tape='פלייר לחיתוך בלייזר', h=('ירדן עמיר', 'מחפש עבודה.'),
-               title='מעצב רב תחומי · מדריך מייקינג ופבריקציה · חוקר תהליכי מלאכה', cta='תצרבו את קורות החיים שלו ←', url='job.yardenamir.com/he',
+               title='<span class=nw>מעצב רב תחומי</span>&nbsp;· <span class=nw>מדריך מייקינג ופבריקציה</span>&nbsp;· <span class=nw>חוקר תהליכי מלאכה</span>', cta='תצרבו את קורות החיים שלו ←', url='job.yardenamir.com/he',
                serif="'David Libre', 'EB Garamond', serif", mono="'IBM Plex Sans Hebrew', 'IBM Plex Mono', monospace", size=(90, 24, 40)),
 }
 
@@ -63,14 +66,16 @@ def html(k):
 html,body{margin:0;width:1200px;height:630px;overflow:hidden}
 body{background:#FFFFFF %(grain)s;color:#262422;font-family:%(serif)s;position:relative;font-variant-numeric:oldstyle-nums}
 .wrap{position:absolute;inset:64px 72px 56px 72px;display:flex;flex-direction:column}
-.mark{position:absolute;top:0;inset-inline-end:0}
+.mark{margin-bottom:26px}
+.mark svg{width:62px;height:62px}
 .tape{align-self:flex-start;background:#262422;color:#fff;font:700 20px/1 %(mono)s;text-transform:uppercase;letter-spacing:%(ls)s;padding:9px 13px 8px;transform:rotate(-.6deg)}
-h1{margin:6px 0 0;font-weight:500;font-size:%(H)spx;line-height:1.02;letter-spacing:-.005em}
-.title{margin-top:22px;font:400 %(T)spx/1.4 %(mono)s;color:#5F5A52}
+h1{margin:0;font-weight:500;font-size:%(H)spx;line-height:1.02;letter-spacing:-.005em}
+.title{margin-top:20px;max-width:640px;font:400 %(T)spx/1.4 %(mono)s;color:#5F5A52}
 .foot{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:baseline;background:%(rule)s left top/100%% 4px no-repeat}
 .cta{font-size:%(C)spx;font-weight:500}
 .url{font:500 22px %(mono_latin)s;color:#262422}
-.cut{position:absolute;top:244px;inset-inline-end:58px}
+.cut{position:absolute;top:44px;inset-inline-end:30px}
+.nw{white-space:nowrap}
 </style></head><body><div class="wrap">
 <div class="mark">%(plate)s</div>
 <h1>%(h0)s<br>%(h1)s</h1>
@@ -90,11 +95,12 @@ const SRC={en:'file://%s/index.html',he:'file://%s/he/index.html'};
 for (const k of ['en','he']){const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:3});
 await p.goto(SRC[k],{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
 await p.addStyleTag({content:'#dock{display:none!important}'});await p.waitForTimeout(200);
-const r=await p.evaluate(()=>{const e=document.querySelector('#app p').getBoundingClientRect();const s=Math.min(e.width,210);return {x:e.left+(e.width-s)/2,y:e.top+e.height/2-s/2,width:s,height:s};});
-await p.screenshot({path:'%s/piece-'+k+'.png',clip:r});await p.close();}
+const r=await p.evaluate((reg)=>{const tapes=[...document.querySelectorAll('.sk-tape')];const sec=(reg==='work'?tapes[2]:tapes[0]).parentElement.getBoundingClientRect();
+ const s=Math.min(sec.width,reg==='work'?205:230);const x=reg==='work'?sec.left+(document.documentElement.lang==='he'?sec.width-s:0):sec.left+(sec.width-s)*(document.documentElement.lang==='he'?1:0);return {x:Math.max(0,x-6),y:sec.top-8,width:s,height:s};},'%s');
+await p.screenshot({path:'%s/piece-'+k+'.png',clip:r,fullPage:true});await p.close();}
 for (const k of ['en','he']){const p=await b.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1});
 await p.goto('file://%s/'+k+'.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
-await p.screenshot({path:'%s/og-'+k+'.png'});}await b.close()})()""" % (ROOT, ROOT, tmp, tmp, ROOT)
+await p.screenshot({path:'%s/og-'+k+(process.env.OG_OUT||'')+'.png'});}await b.close()})()""" % (ROOT, ROOT, REGION, tmp, tmp, ROOT)
     open(os.path.join(tmp, 'shot.js'), 'w').write(js)
     subprocess.run(['node', os.path.join(tmp, 'shot.js')], check=True)
     for k in TEXT: os.remove(os.path.join(tmp, k + '.html'))
