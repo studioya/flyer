@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Export the canvas pages as desktop PDFs (A4 landscape boards, A4 portrait CV), exactly as laid out."""
 import glob, os, re, subprocess, sys, json
+NO_ORPHANS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'no-orphans.js')).read().replace("'#app *'", "'section.pg *'").replace(',#dock,#warn', '')
+WRAP = 'section.pg :is(p,li,div,span,figcaption,td){text-wrap:pretty}section.pg :is(h1,h2,h3){text-wrap:balance}'
 S = '/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/'
 SRC = os.environ.get('PDF_SRC', S + 'flyer/project/'); OUT = S + 'pdfm/out/'
 DOCS = {'lasers-ceramics': (['Ceramics%02d' % i for i in range(1, 11)], 1123, 794),
@@ -17,8 +19,8 @@ jobs = {}
 for d in only:
     files, W, H = DOCS[d]
     html = ('<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">'
-            '<style>@page{size:%dpx %dpx;margin:0}html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}section.pg{width:%dpx;height:%dpx;overflow:hidden;break-after:page}a{color:#262422;text-decoration:underline;text-underline-offset:2px}</style></head><body>' % (W, H, W, H)
-            + ''.join(page(f) for f in files) + '</body></html>')
+            '<style>@page{size:%dpx %dpx;margin:0}html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}section.pg{width:%dpx;height:%dpx;overflow:hidden;break-after:page}a{color:#262422;text-decoration:underline;text-underline-offset:2px}' % (W, H, W, H) + WRAP + '</style></head><body>'
+            + ''.join(page(f) for f in files) + '<script>' + NO_ORPHANS + '</script></body></html>')
     p = OUT + d + '-desktop.html'; open(p, 'w').write(html); jobs[d] = [p, W, H]
 js = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
 for (const [d,[p,W,H]] of Object.entries(%s)) { const pg=await b.newPage({viewport:{width:W,height:H}});

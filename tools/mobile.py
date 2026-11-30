@@ -6,6 +6,8 @@ column (image galleries to two), images go full width at their natural shape, sm
 type is bumped up, running page numbers are dropped. Chrome paginates the result.
 """
 import glob, os, re, subprocess, sys
+NO_ORPHANS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'no-orphans.js')).read().replace("'#app *'", "'section.pg *'").replace(',#dock,#warn', '')
+WRAP = 'section.pg :is(p,li,div,span,figcaption,td){text-wrap:pretty}section.pg :is(h1,h2,h3){text-wrap:balance}'
 
 S = '/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/'
 SRC = os.environ.get('PDF_SRC', S + 'flyer/project/')
@@ -104,8 +106,8 @@ def page_html(fn):
 def build(doc, files):
     html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">'
-            '<style>' + CSS + '</style></head><body>' + ''.join(page_html(f) for f in files)
-            + '<script>' + JS + '</script></body></html>')
+            '<style>' + CSS + WRAP + '</style></head><body>' + ''.join(page_html(f) for f in files)
+            + '<script>' + NO_ORPHANS + '</script><script>' + JS + '</script></body></html>')
     path = OUT + doc + '-mobile.html'
     open(path, 'w').write(html)
     return path

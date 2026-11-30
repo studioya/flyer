@@ -1,11 +1,12 @@
-// Orphan check: node check_orphans.js <url|folder> [...]
+// Orphan check: node check_orphans.js [--widths=1123] <url|file://|folder> [...]
 // A folder name is served from http://localhost:8765/<folder>/. Loads each page at ten widths
 // (320–1440px) and prints "ok" or every orphan: a text block whose last line is one word, or a
 // tag list (.sk-tag) whose last row is one tag. Needs Playwright (require('playwright')).
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();let bad=0;
-for (const a of process.argv.slice(2)){const url=/^https?:/.test(a)?a:'http://localhost:8765/'+a+'/';
- for (const w of [320,360,375,390,414,430,600,768,1024,1440]){const p=await b.newPage({viewport:{width:w,height:900}});
+const args=process.argv.slice(2);const wArg=args.find(x=>x.startsWith('--widths='));const WIDTHS=wArg?wArg.slice(9).split(',').map(Number):[320,360,375,390,414,430,600,768,1024,1440];
+for (const a of args.filter(x=>!x.startsWith('--'))){const url=/^(https?|file):/.test(a)?a:'http://localhost:8765/'+a+'/';
+ for (const w of WIDTHS){const p=await b.newPage({viewport:{width:w,height:900}});
   await p.goto(url,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
   const r=await p.evaluate(()=>{const out=[];const root=document.querySelector('main')||document.getElementById('app')||document.body;
    const blocks=[...root.querySelectorAll('h1,h2,h3,p,li,div,span,a,figcaption,button')].filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>1)&&!e.closest('.sk-tag,.sk-tape,svg')&&getComputedStyle(e).display!=='inline'&&e.getClientRects().length);
