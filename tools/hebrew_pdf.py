@@ -6,7 +6,7 @@ Usage: hebrew_pdf.py <folder holding project/*.dc.html>
 """
 import os, re, sys
 
-B = lambda s: '<bdi dir="ltr">%s</bdi>' % s
+B = lambda s: '<bdi dir="ltr" style="white-space: nowrap">%s</bdi>' % s
 T = {  # English text node -> Hebrew
  'PORTFOLIO 01 / 03&nbsp;·': 'תיק עבודות %s&nbsp;·' % B('01 / 03'),
  'MATERIAL RESEARCH → DESIGNED OBJECTS': 'מחקר חומרים ← חפצים מעוצבים',
