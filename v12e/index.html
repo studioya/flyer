@@ -1640,7 +1640,7 @@ function draw() {
     const showAfter = g.state.strokes.some((s) => s.cut) && mode !== 'intro';
     $('afterRow').style.display = showAfter ? 'grid' : 'none';
     $('shareB').disabled = cutting;
-    const filming = g.shareWanted && g.storyBusy;
+    const filming = !!(g.shareWanted && g.storyBusy);
     $('shareB').classList.toggle('filming', filming);
     $('shareB').style.setProperty('--p', (g.storyPct || 0) + '%');
     $('shareB').textContent = filming ? 'FILMING… ' + (g.storyPct || 0) + '%' : 'SHARE YOUR CUT \u2197';

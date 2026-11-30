@@ -44,9 +44,9 @@ p.rep('job.yardenamir.com/v12/', 'job.yardenamir.com/v12h/')
 p.rep('<html lang="en">', '<html lang="he">')
 p.rep('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">\n' + ALT + '<meta property="og:locale" content="he_IL">')
 p.rep('<title>Yarden Amir — Designer · Making &amp; Fabrication Instructor · Craft Researcher</title>',
-      '<title>ירדן אמיר — מעצב · מדריך עשייה ופבריקציה · חוקר מלאכה</title>')
-p.rep('content="Yarden Amir is on a job hunt. Arm the laser and cut a piece out of his flyer."', 'content="ירדן אמיר מחפש עבודה. הפעילו את הלייזר וחתכו חלק מהפלייר שלו."')
-p.rep('<meta property="og:title" content="Yarden Amir is on a job hunt">', '<meta property="og:title" content="ירדן אמיר מחפש עבודה">')
+      '<title>ירדן עמיר — מעצב רב תחומי · מדריך מייקינג ופבריקציה · חוקר תהליכי מלאכה</title>')
+p.rep('content="Yarden Amir is on a job hunt. Arm the laser and cut a piece out of his flyer."', 'content="ירדן עמיר מחפש עבודה. הפעילו את הלייזר וחתכו חלק מהפלייר שלו."')
+p.rep('<meta property="og:title" content="Yarden Amir is on a job hunt">', '<meta property="og:title" content="ירדן עמיר מחפש עבודה">')
 p.rep('<meta property="og:description" content="Cut something with a laser on his resume.">', '<meta property="og:description" content="חתכו משהו בלייזר מקורות החיים שלו.">')
 p.rep('IBM+Plex+Mono:wght@400;500;700&amp;display=swap', 'IBM+Plex+Mono:wght@400;500;700&amp;family=David+Libre:wght@400;500;700&amp;family=IBM+Plex+Sans+Hebrew:wght@400;500;700&amp;display=swap')
 
@@ -56,24 +56,24 @@ p.h = re.sub(r"'IBM Plex Mono',(\s*)ui-monospace", r"'IBM Plex Sans Hebrew',\1'I
 
 # --- the flyer ---
 T = [
-    ('>Yarden Amir is looking for the next thing.</h1>', '>ירדן אמיר מחפש את הדבר הבא.</h1>'),
-    ('>Designer · Making &amp; Fabrication Instructor · Craft Researcher</div>', '>מעצב · מדריך עשייה ופבריקציה · חוקר מלאכה</div>'),
+    ('>Yarden Amir is looking for the next thing.</h1>', '>ירדן עמיר מחפש את הדבר הבא.</h1>'),
+    ('>Designer · Making &amp; Fabrication Instructor · Craft Researcher</div>', '>מעצב רב תחומי · מדריך מייקינג ופבריקציה · חוקר תהליכי מלאכה</div>'),
     ('>I design and make handmade objects in a digital way, working in a hybrid space of traditional, industrial, and modern technologies. I observe and research workshop culture, and instruct others in both old and new practices.</p>',
-     '>אני מעצב ומייצר חפצים בעבודת יד בדרך דיגיטלית, במרחב היברידי של טכנולוגיות מסורתיות, תעשייתיות ומודרניות. אני מתבונן בתרבות הסדנה וחוקר אותה, ומלמד אחרים פרקטיקות ישנות וחדשות כאחד.</p>'),
+     '>אני מעצב ומייצר חפצים בעבודת יד באופן דיגיטלי, במרחב היברידי של טכנולוגיות מסורתיות, תעשייתיות ומודרניות. אני מתבונן בתרבות הסדנה וחוקר אותה, ומלמד אחרים פרקטיקות ישנות וחדשות כאחד.</p>'),
     ('01&nbsp;&nbsp;What I bring', '01&nbsp;&nbsp;מה אני מביא'),
     ('>3D printing</span>', '>הדפסת תלת־ממד</span>'),
     ('>Laser cutting</span>', '>חיתוך לייזר</span>'),
     ('>CNC milling</span>', '>כרסום CNC</span>'),
-    ('>AI fluency</span>', '>עבודה שוטפת עם AI</span>'),
+    ('>AI fluency</span>', '>אוריינות AI</span>'),
     ('>Parametric thinking</span>', '>חשיבה פרמטרית</span>'),
-    ('>Craft research</span>', '>מחקר מלאכה</span>'),
+    ('>Craft research</span>', '>מחקר תהליכים</span>'),
     ('>Workshop culture</span>', '>תרבות סדנה</span>'),
     ('>Craft instruction</span>', '>הוראת מלאכה</span>'),
     ('>Workshop design</span>', '>תכנון סדנאות</span>'),
     ('02&nbsp;&nbsp;Background', '02&nbsp;&nbsp;רקע'),
     ('>Workshop Supervisor</span>, Bezalel Academy, Jerusalem: running digital fabrication for design, architecture, and art students <span',
      '>אחראי סדנה</span>, בצלאל, ירושלים: מוביל את הייצור הדיגיטלי של הסטודנטים לעיצוב, אדריכלות ואמנות <span'),
-    ('>Own practice</span>: designing and fabricating under my own name <span', '>פרקטיקה עצמאית</span>: עיצוב וייצור תחת שמי <span'),
+    ('>Own practice</span>: designing and fabricating under my own name <span', '>סטודיו עצמאי</span>: עיצוב וייצור תחת שמי <span'),
     ('· 2017–now</span>', '· 2017 עד היום</span>'),
     ('>MDes Industrial Design</span>, Bezalel Academy <span', '>תואר שני בעיצוב תעשייתי</span>, בצלאל <span'),
     ('>Before design</span>: fine woodworker, art printer and framer, high-school history teacher</li>', '>לפני העיצוב</span>: נגר רהיטים, מדפיס אמנות וממסגר, מורה להיסטוריה בתיכון</li>'),
@@ -90,11 +90,11 @@ T = [
     ('2024–25 ↗', '2024–25 ↖'),
     ('04&nbsp;&nbsp;What’s next', '04&nbsp;&nbsp;מה הלאה'),
     ('>Looking for a full-time or near-full-time role, or projects in design and fabrication · Tel Aviv, on site or remote.</p>',
-     '>מחפש משרה מלאה או כמעט מלאה, או פרויקטים בעיצוב ובייצור · תל אביב, במקום או מרחוק.</p>'),
+     '>מחפש משרה מלאה או כמעט מלאה, או פרויקטים בעיצוב ובייצור · תל אביב, בסטודיו או מרחוק.</p>'),
     ('>Write to studio@yardenamir.com</a>', '>כתבו לי:&nbsp;<bdi dir="ltr">studio@yardenamir.com</bdi></a>'),
     ('text-decoration: none; font-size: 18px">CV</a>', 'text-decoration: none; font-size: 18px">קורות חיים</a>'),
     ('>Share this flyer ↗</button>', '>שתפו את הפלייר ↖</button>'),
-    ('margin-top: 1px">Yarden Amir</div>', 'margin-top: 1px">ירדן אמיר</div>'),
+    ('margin-top: 1px">Yarden Amir</div>', 'margin-top: 1px">ירדן עמיר</div>'),
     ('>yardenamir.com · hand-coded, view source welcome</div>', '><bdi dir="ltr">yardenamir.com</bdi> · נכתב ביד, מוזמנים לקרוא את הקוד</div>'),
     # --- the warning card ---
     ('aria-label="Warning: laser cutters are not a game. Press to play. Pick a shape, tap the flyer to place it, and press Cut; that piece of the flyer lifts out."',
@@ -141,14 +141,14 @@ T = [
     ("'Shares a picture of your piece · the link is copied for a Link sticker'", "'משתף תמונה של החלק שלכם · הקישור מועתק לסטיקר קישור'"),
     ("'Shares a video of your cut · the link is copied for a Link sticker'", "'משתף סרטון של החיתוך שלכם · הקישור מועתק לסטיקר קישור'"),
     ("'Could not film the cut; the link will still be copied'", "'לא הצלחנו לצלם את החיתוך; הקישור עדיין יועתק'"),
-    ("'Yarden Amir is on a job hunt. He wants you to cut up his resume. '", "'ירדן אמיר מחפש עבודה. הוא רוצה שתחתכו לו את קורות החיים. '"),
+    ("'Yarden Amir is on a job hunt. He wants you to cut up his resume. '", "'ירדן עמיר מחפש עבודה. הוא רוצה שתצרבו לו את קורות החיים. '"),
     ("'Shared · the link is copied: add it with a Link sticker'", "'שותף · הקישור הועתק: הוסיפו אותו עם סטיקר קישור'"),
     ("'Your video is ready · tap Share'", "'הסרטון מוכן · הקישו על שיתוף'"),
     ("'Link copied: job.yardenamir.com · add it with a Link sticker'", "'הקישור הועתק: job.yardenamir.com · הוסיפו אותו עם סטיקר קישור'"),
     ("this.shareMsg = (f.type === 'video/mp4' ? 'Video' : 'Image') + ' saved and link copied · post it to your story with a Link sticker';",
      "this.shareMsg = (f.type === 'video/mp4' ? 'הסרטון נשמר' : 'התמונה נשמרה') + ' והקישור הועתק · העלו לסטורי עם סטיקר קישור';"),
     ("'Link copied: job.yardenamir.com'", "'הקישור הועתק: job.yardenamir.com'", 2),
-    ("{ title: 'Yarden Amir is on a job hunt', text: 'Cut something with a laser on his resume.', url: this.SITE }", "{ title: 'ירדן אמיר מחפש עבודה', text: 'חתכו משהו בלייזר מקורות החיים שלו.', url: this.SITE }"),
+    ("{ title: 'Yarden Amir is on a job hunt', text: 'Cut something with a laser on his resume.', url: this.SITE }", "{ title: 'ירדן עמיר מחפש עבודה', text: 'חתכו משהו בלייזר מקורות החיים שלו.', url: this.SITE }"),
     # --- the video, set right to left ---
     ("['500 70px \"EB Garamond\"', '500 46px \"EB Garamond\"', '500 26px \"IBM Plex Mono\"', '400 30px \"IBM Plex Mono\"']",
      "['500 76px \"David Libre\"', '500 48px \"David Libre\"', '500 70px \"David Libre\"', '500 30px \"IBM Plex Sans Hebrew\"', '400 20px \"IBM Plex Sans Hebrew\"', '500 26px \"IBM Plex Mono\"', '400 25px \"IBM Plex Mono\"']"),
@@ -162,7 +162,7 @@ T = [
      """        ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.font = '500 30px ' + mono;
         ctx.fillText('חתכתי לו את האתר בלייזר', 970, 278);
         ctx.fillStyle = '#262422'; ctx.font = '500 76px ' + serif;
-        ['ירדן אמיר מחפש עבודה.', 'הוא רוצה שתחתכו לו', 'את קורות החיים.'].forEach((l, i) => ctx.fillText(l, 970, 374 + i * 82));"""),
+        ['ירדן עמיר מחפש עבודה.', 'הוא רוצה שתצרבו לו', 'את קורות החיים.'].forEach((l, i) => ctx.fillText(l, 970, 374 + i * 82));"""),
     ("""        ctx.font = '400 25px ' + mono; ctx.fillStyle = '#262422'; ctx.textBaseline = 'middle';""",
      """        ctx.font = '400 25px ' + latin; ctx.fillStyle = '#262422'; ctx.textBaseline = 'middle';"""),
     ("""        ctx.drawImage(plateImg, 110, 1664, 91, 91);
@@ -170,16 +170,17 @@ T = [
         ctx.fillStyle = '#5F5A52'; ctx.font = '400 19px ' + mono; ctx.fillText('Designer · Making & Fabrication Instructor · Craft Researcher', 223, 1742);""",
      """        ctx.drawImage(plateImg, 879, 1664, 91, 91);
         ctx.direction = 'rtl'; ctx.textAlign = 'right';
-        ctx.fillStyle = '#262422'; ctx.font = '500 48px ' + serif; ctx.fillText('ירדן אמיר', 857, 1706);
-        ctx.fillStyle = '#5F5A52'; ctx.font = '400 20px ' + mono; ctx.fillText('מעצב \\u00b7 מדריך עשייה ופבריקציה \\u00b7 חוקר מלאכה', 857, 1744);"""),
+        ctx.fillStyle = '#262422'; ctx.font = '500 48px ' + serif; ctx.fillText('ירדן עמיר', 857, 1706);
+        ctx.fillStyle = '#5F5A52'; ctx.font = '400 20px ' + mono; ctx.fillText('מעצב רב תחומי \\u00b7 מדריך מייקינג ופבריקציה \\u00b7 חוקר תהליכי מלאכה', 857, 1744);"""),
     ("""            ctx.fillStyle = '#FFFFFF'; ctx.font = '500 66px ' + serif; ctx.fillText('Give it a go →', 146, 1583);
             ctx.font = '500 26px ' + mono; ctx.textAlign = 'right'; ctx.fillText('job.yardenamir.com', 934, 1577); ctx.textAlign = 'left';""",
-     """            ctx.fillStyle = '#FFFFFF'; ctx.font = '500 70px ' + serif; ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillText('נסו בעצמכם \\u2190', 934, 1585);
+     """            ctx.fillStyle = '#FFFFFF'; ctx.font = '500 70px ' + serif; ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillText('נסו בעצמכם.', 934, 1585);
             ctx.font = '500 26px ' + latin; ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.fillText('job.yardenamir.com', 146, 1577);"""),
 ]
 for t in T:
     p.rep(*t)
 
+p.rep('· 2019–2026</span>', '· 2020–2026</span>')
 # year ranges read left to right inside Hebrew text
 i0 = p.h.index('<div id="app"'); i1 = p.h.index('<div id="dock"')
 p.h = p.h[:i0] + re.sub(r'(?<!\d)(\d{4}–\d{2,4})', r'<bdi dir="ltr">\1</bdi>', p.h[i0:i1]) + p.h[i1:]
@@ -203,7 +204,7 @@ HE_CSS = '''
 #warn{text-align:right}
 #warn .w1{font-size:27px;line-height:1.2}
 #warn .w2{font-size:19px}
-#warn .w3{padding:12px 20px 0 0;font-size:14px}
+#warn .w3{padding:12px 20px 0 0;font-size:14px;text-align:right}
 #warn .wh b{font-size:22px}
 #warn .wh small{font-size:12px}
 #dock .arm .t{padding:0 18px 0 0}

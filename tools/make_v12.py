@@ -148,7 +148,7 @@ rep("        if (c.idx.length === 2 && parts[c.idx[0]].lift && parts[c.idx[1]].l
 
 # ---------- share: live after the animation; progress only once tapped ----------
 rep("$('shareB').disabled = cutting || g.storyBusy;", '''$('shareB').disabled = cutting;
-    const filming = g.shareWanted && g.storyBusy;
+    const filming = !!(g.shareWanted && g.storyBusy);
     $('shareB').classList.toggle('filming', filming);
     $('shareB').style.setProperty('--p', (g.storyPct || 0) + '%');
     $('shareB').textContent = filming ? 'FILMING… ' + (g.storyPct || 0) + '%' : 'SHARE YOUR CUT \\u2197';''')
