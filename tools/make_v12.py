@@ -173,13 +173,13 @@ rep("ctx.fillText('Your turn \u2192', 146, 1583)", "ctx.fillText('Give it a go \
 rep('// "Your turn" runs out like tape', '// "Give it a go" runs out like tape')
 
 
-# ---------- video: kept at 1080×1920 (720p measured slower: scaling each frame costs more than it saves); shorter end hold ----------
+# ---------- video: kept at 1080×1920 (720p measured slower: scaling each frame costs more than it saves) ----------
 rep("const c = { codec, width: W, height: H, bitrate: 6e6, framerate: fps, avc: { format: 'avc' } };",
     "const c = { codec, width: W, height: H, bitrate: 6e6, framerate: fps, avc: { format: 'avc' } };")
 rep("        ctx.setTransform(1, 0, 0, 1, 0, 0);\n        ctx.drawImage(base, 0, 0);", "        ctx.setTransform(OS, 0, 0, OS, 0, 0);\n        ctx.drawImage(base, 0, 0);")
 rep("ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bed, 0, 0); ctx.restore();", "ctx.setTransform(OS, 0, 0, OS, 0, 0); ctx.drawImage(bed, 0, 0); ctx.restore();")
 rep("      return { CW, CH, D, frame };", "      const OS = 1;\n      return { CW, CH, D, frame };")
-rep("TA = TL1 + 0.2, D = TA + 2.8;", "TA = TL1 + 0.2, D = TA + 2.4;")
+# (end hold kept at 2.8s: 2.4s looped too quickly)
 
 # ---------- one flash per share, however many taps it takes ----------
 rep('''  onShare(auto) {
