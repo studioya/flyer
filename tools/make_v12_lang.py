@@ -136,11 +136,11 @@ T = [
     ("'draw on the flyer · close a shape · press Cut' : 'pick a shape · tap the flyer to place it'", "'ציירו על הפלייר · סגרו צורה · לחצו חיתוך' : 'בחרו צורה · הקישו על הפלייר כדי להניח אותה'"),
     ("(laserOn ? 'LASER ON' : (cutting ? 'MOVING' : 'ARMED'))", "(laserOn ? 'לייזר פעיל' : (cutting ? 'בתנועה' : 'דרוך'))"),
     ("armB.querySelector('.t small').textContent = 'cut a piece out of this flyer';", "armB.querySelector('.t small').textContent = 'חתכו חלק מהפלייר הזה';"),
-    ("'FILMING… ' + (g.storyPct || 0) + '%' : 'SHARE YOUR CUT \\u2197'", "'מצלם… ' + (g.storyPct || 0) + '%' : 'שתפו את החיתוך \\u2196'"),
+    ("'FILMING… ' + (g.storyPct || 0) + '%' : 'SHARE YOUR CUT \\u2197'", "'מקליט… ' + (g.storyPct || 0) + '%' : 'שתפו את החיתוך \\u2196'"),
     ("'Making your video · it shares the moment it’s done'", "'מכין את הסרטון · הוא ישותף ברגע שיהיה מוכן'"),
     ("'Shares a picture of your piece · the link is copied for a Link sticker'", "'משתף תמונה של החלק שלכם · הקישור מועתק לסטיקר קישור'"),
     ("'Shares a video of your cut · the link is copied for a Link sticker'", "'משתף סרטון של החיתוך שלכם · הקישור מועתק לסטיקר קישור'"),
-    ("'Could not film the cut; the link will still be copied'", "'לא הצלחנו לצלם את החיתוך; הקישור עדיין יועתק'"),
+    ("'Could not film the cut; the link will still be copied'", "'לא הצלחנו להקליט את החיתוך; הקישור עדיין יועתק'"),
     ("'Yarden Amir is on a job hunt. He wants you to cut up his resume. '", "'ירדן עמיר מחפש עבודה. הוא רוצה שתצרבו לו את קורות החיים. '"),
     ("'Shared · the link is copied: add it with a Link sticker'", "'שותף · הקישור הועתק: הוסיפו אותו עם סטיקר קישור'"),
     ("'Your video is ready · tap Share'", "'הסרטון מוכן · הקישו על שיתוף'"),
@@ -174,7 +174,7 @@ T = [
         ctx.fillStyle = '#5F5A52'; ctx.font = '400 20px ' + mono; ctx.fillText('מעצב רב תחומי \\u00b7 מדריך מייקינג ופבריקציה \\u00b7 חוקר תהליכי מלאכה', 857, 1744);"""),
     ("""            ctx.fillStyle = '#FFFFFF'; ctx.font = '500 66px ' + serif; ctx.fillText('Give it a go →', 146, 1583);
             ctx.font = '500 26px ' + mono; ctx.textAlign = 'right'; ctx.fillText('job.yardenamir.com', 934, 1577); ctx.textAlign = 'left';""",
-     """            ctx.fillStyle = '#FFFFFF'; ctx.font = '500 70px ' + serif; ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillText('נסו בעצמכם.', 934, 1585);
+     """            ctx.fillStyle = '#FFFFFF'; ctx.font = '500 70px ' + serif; ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillText('נסו בעצמכם.ן', 934, 1585);
             ctx.font = '500 26px ' + latin; ctx.direction = 'ltr'; ctx.textAlign = 'left'; ctx.fillText('job.yardenamir.com', 146, 1577);"""),
 ]
 for t in T:

@@ -172,6 +172,27 @@ rep('#flash{position:fixed;inset:0;z-index:30;background:#FFFFFF;opacity:0;point
 rep("ctx.fillText('Your turn \u2192', 146, 1583)", "ctx.fillText('Give it a go \u2192', 146, 1583)")
 rep('// "Your turn" runs out like tape', '// "Give it a go" runs out like tape')
 
+
+# ---------- video: kept at 1080×1920 (720p measured slower: scaling each frame costs more than it saves); shorter end hold ----------
+rep("const c = { codec, width: W, height: H, bitrate: 6e6, framerate: fps, avc: { format: 'avc' } };",
+    "const c = { codec, width: W, height: H, bitrate: 6e6, framerate: fps, avc: { format: 'avc' } };")
+rep("        ctx.setTransform(1, 0, 0, 1, 0, 0);\n        ctx.drawImage(base, 0, 0);", "        ctx.setTransform(OS, 0, 0, OS, 0, 0);\n        ctx.drawImage(base, 0, 0);")
+rep("ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bed, 0, 0); ctx.restore();", "ctx.setTransform(OS, 0, 0, OS, 0, 0); ctx.drawImage(bed, 0, 0); ctx.restore();")
+rep("      return { CW, CH, D, frame };", "      const OS = 1;\n      return { CW, CH, D, frame };")
+rep("TA = TL1 + 0.2, D = TA + 2.8;", "TA = TL1 + 0.2, D = TA + 2.4;")
+
+# ---------- one flash per share, however many taps it takes ----------
+rep('''  onShare(auto) {
+    if (this.storyBusy) { this.shareWanted = true; this.copyLink(); draw(); return; }
+    this.flash();
+    this.copyLink();''', '''  onShare(auto) {
+    // the flash is the camera going off: once, when they first press Share, not again when it actually shares
+    if (this.storyBusy) { if (!this.flashed) this.flash(); this.flashed = true; this.shareWanted = true; this.copyLink(); draw(); return; }
+    const skip = this.flashed;
+    if (!auto) this.flashed = false;
+    if (!skip) this.flash();
+    this.copyLink();''')
+
 os.makedirs(os.path.join(ROOT, 'v12'), exist_ok=True)
 open(os.path.join(ROOT, 'v12', 'index.html'), 'w').write(h)
 print('v12 written')
