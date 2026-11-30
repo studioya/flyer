@@ -51,3 +51,12 @@ Reads `v11/index.html` and writes `v12/`. Run `python3 tools/skin.py && python3 
 - The video starts filming the moment Cut is pressed, while the laser animation runs (the encoder yields after every frame so the animation stays smooth).
 - Share is live once the animation ends. If the video isn't done yet, tapping Share turns the button into a progress bar ("FILMING… 65%") and the video shares as soon as it's ready; if the phone refuses a share without a fresh tap, it says "Your video is ready · tap Share".
 - The panel's first jitter comes about 4s after it lands, then every 4.6s.
+
+## v12e and v12h (tools/make_v12_lang.py)
+
+Reads `v12/index.html` and writes an English/Hebrew pair, each with a link to the other beside the logo.
+
+- `v12e/`: v12 as it is, plus the "עברית" link.
+- `v12h/`: everything in Hebrew and right to left: the flyer, the warning card, the panel and buttons, the status line, the share messages, and the video's text. David Libre for the serif and IBM Plex Sans Hebrew where the English uses Plex Mono, one size larger, with no letter-spacing. Year ranges are isolated so they read left to right.
+
+The portfolio PDFs and the CV stay in English.
