@@ -1,0 +1,332 @@
+{
+ "slug": "lasers-ceramics",
+ "running": "LASERS × CERAMICS",
+ "pages": [
+  {
+   "cover": true,
+   "label": "Portfolio 01 / 03",
+   "title": "Lasers ×<br>Ceramics",
+   "body": "Glazing clay with a laser, using nothing but the clay itself, then carrying the method into wall pieces, tableware, and a retail series.",
+   "toc": [
+    [
+     "01–04",
+     "Research · question, calibration matrix, clay bodies"
+    ],
+    [
+     "05–09",
+     "Objects · azulejo, tableware, exhibition, Passover sale"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/eccb84eb79c9abdf3abbe1850363e982.jpg",
+     "alt": "Square ceramic test tile etched with a radial pattern of tones",
+     "caption": {
+      "title": "Radial tone test",
+      "year": "[year]",
+      "materials": "SM0.5 clay, CO₂ laser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "01 · Question",
+   "title": "What happens when you use a laser to apply localized heat to clay?",
+   "rows": [
+    [
+     "Mapped variable",
+     "Unit"
+    ],
+    [
+     "Speed",
+     "mm/s"
+    ],
+    [
+     "Power",
+     "%"
+    ],
+    [
+     "Focus",
+     "mm"
+    ],
+    [
+     "Hatch interval",
+     "mm"
+    ],
+    [
+     "Firing stage",
+     "before / after bisque"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/8f1beab80cba7962f66233e6926027c8.jpg",
+     "alt": "Six porcelain test discs pinned to handwritten tags",
+     "caption": {
+      "title": "First trials",
+      "note": "porcelain fired at 1000° and 1200° · 20–60mm/s at 30–32% power"
+     }
+    }
+   ]
+  },
+  {
+   "label": "02 · Matrix",
+   "title": "Speed × power × focus",
+   "notes": [
+    "One matrix per tile",
+    "Hatch density varies tile to tile",
+    "Same settings, etched before and after firing",
+    "Clay body: SM0.5"
+   ],
+   "matrix": {
+    "rows": [
+     "Before firing",
+     "After bisque"
+    ],
+    "cols": [
+     "Three tiles, three hatch densities"
+    ]
+   },
+   "images": [
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/0c635c5ea7f4a6d814874c89c89d0a5f.jpg",
+     "alt": "Three test tiles before firing"
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/fc52bc54d8fb4187ab4647b21ebf16b6.jpg",
+     "alt": "The same three tiles after bisque"
+    }
+   ]
+  },
+  {
+   "label": "03 · White earthenware",
+   "title": "Same method, a second clay body, for a pop-up exhibition.",
+   "body": "We did not get to choose the ceramic material for this project. I asked for a test plate to carry out my research before committing to the final design. The final piece was co-designed with Shira Silverstone.",
+   "images": [
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/669f310e57accbec5bd54425083bc267.jpg",
+     "alt": "Round white earthenware test piece with a grid of etched circles",
+     "caption": {
+      "title": "Test plate",
+      "year": "[year]",
+      "materials": "white earthenware"
+     }
+    }
+   ]
+  },
+  {
+   "label": "04 · Calibration",
+   "title": "One clay body. A palette of tones for SM0.5. No glaze added.",
+   "rows": [
+    [
+     "Tone",
+     "Speed",
+     "Power",
+     "Focus",
+     "Hatch",
+     "Etched"
+    ],
+    [
+     "1",
+     "100mm/s",
+     "40–42%",
+     "in focus",
+     "3mm",
+     "before firing"
+    ],
+    [
+     "2",
+     "60mm/s",
+     "30–32%",
+     "+15mm",
+     "0.1mm",
+     "after firing"
+    ],
+    [
+     "3",
+     "100mm/s",
+     "20–22%",
+     "+15mm",
+     "0.5mm",
+     "before firing"
+    ],
+    [
+     "4",
+     "60mm/s",
+     "20–22%",
+     "+15mm",
+     "0.2mm",
+     "before firing"
+    ],
+    [
+     "5",
+     "80mm/s",
+     "20–22%",
+     "in focus",
+     "0.1mm",
+     "after firing"
+    ]
+   ],
+   "images": [
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/ed4701bf4c445dd580da7a2ae43b773b.jpg",
+     "alt": "Three calibration tiles"
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/552fdfbf354741eb879ac8dd858e2cb6.jpg",
+     "alt": "Three more calibration tiles"
+    }
+   ]
+  },
+  {
+   "label": "05 · Azulejo",
+   "title": "Application: wall tiles that portray digital craft",
+   "body": "Azulejo format. Scenes of digital labour, imagined with AI. Every tone comes from the clay itself, with no glaze.",
+   "images": [
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/3a7359c07f4c4b5a1fb0a9b27d863535.jpg",
+     "alt": "Tile wall: a young adult soldering",
+     "caption": {
+      "title": "Young adult operating a soldering iron",
+      "year": "2023",
+      "materials": "SM0.5 clay, laser-etched",
+      "note": "64 × 64cm"
+     }
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/4a00d3befc02e2388717775e26951902.jpg",
+     "alt": "Tile wall: a woman at a 3D printer",
+     "caption": {
+      "title": "A woman operating a 3D printer",
+      "year": "2023",
+      "materials": "SM0.2 clay, laser-etched",
+      "note": "64 × 64cm"
+     }
+    }
+   ]
+  },
+  {
+   "label": "06 · Tableware",
+   "title": "Porcelain: etched, not glazed",
+   "body": "For porcelain I chose not to glaze. I etched the motif into the clay before firing, so the grooves could take the cobalt.",
+   "images": [
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/84965bd0f9461200a1a8da9c308bbd50.jpg",
+     "alt": "Porcelain soup dish etched with wheat, cobalt",
+     "caption": {
+      "title": "Soup dish",
+      "year": "2023",
+      "materials": "porcelain, cobalt"
+     }
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/eac1676660ede4d105174b613404f54f.jpg",
+     "alt": "Two porcelain cups etched in cobalt",
+     "caption": {
+      "title": "Cups",
+      "year": "2023",
+      "materials": "porcelain, cobalt"
+     }
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/dc771fb06e1a88fe53b2b286b78a85a5.jpg",
+     "alt": "Porcelain plate etched with a blue grid",
+     "caption": {
+      "title": "Plate",
+      "year": "2023",
+      "materials": "porcelain, cobalt"
+     }
+    }
+   ]
+  },
+  {
+   "label": "07 · Up close",
+   "title": "Digital patterns that read as handmade",
+   "images": [
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/0db31effc771fe271bad56893cbf286b.jpg",
+     "alt": "Wheat stalks etched in unglazed porcelain",
+     "caption": {
+      "title": "Plate, detail",
+      "year": "2023",
+      "materials": "porcelain, unglazed"
+     }
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/f42be302de447aca02f7e6379a9031b6.jpg",
+     "alt": "Wheat stalks etched in porcelain with cobalt",
+     "caption": {
+      "title": "Soup dish, detail",
+      "year": "2023",
+      "materials": "porcelain, cobalt"
+     }
+    }
+   ]
+  },
+  {
+   "label": "08 · Exhibition",
+   "title": "Shown together, MDes graduate show",
+   "body": "Bezalel Academy, Jerusalem, 2023.",
+   "images": [
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/d788473d9e195faf778bf7d0788c2fd5.jpg",
+     "alt": "Gallery with etched terracotta pots, tile walls, and porcelain",
+     "credit": "Photo: Dor Kedmi",
+     "caption": {
+      "title": "The Craft of Crafting",
+      "year": "2023",
+      "materials": "terracotta, earthenware, & porcelain"
+     }
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/461d8b97601c95e4f8017fa87dd9279e.jpg",
+     "alt": "Table of cobalt-etched porcelain",
+     "credit": "Photo: Dor Kedmi"
+    }
+   ]
+  },
+  {
+   "label": "09 · Passover 2024",
+   "title": "A limited series of pot holders, inspired by the Haggadah",
+   "notes": [
+    "Material testing",
+    "Laser process development",
+    "Process to product",
+    "Small-batch production",
+    "Pattern design",
+    "Retail"
+   ],
+   "images": [
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/7d0f773b59eb44af681d4c8ef0b954fd.jpg",
+     "alt": "Framed laser-etched pot holder with a Passover motif"
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/78547d513cc9345b930a03f151f9ac40.jpg",
+     "alt": "Framed laser-etched pot holder with a Passover motif"
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/8152d9cf98f4369246251e848c1ee74f.jpg",
+     "alt": "Framed laser-etched pot holder with a Passover motif"
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/0f4e09e9a9a542ec3a68cf88e176ad38.jpg",
+     "alt": "Framed laser-etched pot holder with a Passover motif"
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/5354a3bdcbd770c620144e41adaeddcd.jpg",
+     "alt": "Framed laser-etched pot holder with a Passover motif"
+    },
+    {
+     "src": "/tmp/claude-0/-home-user/de665114-9855-5d3e-a296-c68bfd085cac/scratchpad/pdfm/blob/6270edf9d8980847dad27dcf5801ba04.jpg",
+     "alt": "Framed laser-etched pot holder with a Passover motif"
+    }
+   ],
+   "caption": {
+    "title": "Passover pot holders",
+    "year": "2024",
+    "materials": "laser-etched ceramic, framed"
+   }
+  }
+ ]
+}
