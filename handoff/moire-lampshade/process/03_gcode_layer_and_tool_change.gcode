@@ -1,0 +1,30 @@
+; moire_inner_four_arcs_50mm.gcode, layer 121 of 200. Yellow PLA (T3) starts the layer: one stripe's 3 lines, each shorter than the last (the ramp).
+; Later in the same layer the printer swaps to clear PLA (T1); the generator counts layers from 0 in its comments. Lines copied unchanged; "; …" marks the cut.
+;LAYER_CHANGE
+;Z:30.250
+G1 Z30.250 F600
+SET_PRINT_STATS_INFO TOTAL_LAYER=200 CURRENT_LAYER=121
+G1 Z30.650 F600
+G1 X181.951 Y146.978 F18000
+G1 Z30.250 F600
+G1 E1.50000 F1800
+;TYPE:Inner wall
+G1 X180.963 Y147.895 E0.05438 F3600
+G1 X179.958 Y148.791 E0.05438
+G1 X178.935 Y149.667 E0.05438
+G1 X177.894 Y150.522 E0.05438
+G1 X178.282 Y149.625 E0.03949
+G1 X179.253 Y148.806 E0.05127
+G1 X180.208 Y147.969 E0.05127
+G1 X181.148 Y147.114 E0.05127
+G1 X180.346 Y147.239 E0.03274
+G1 X179.507 Y147.990 E0.04546
+G1 X178.654 Y148.726 E0.04546
+; …
+; Change Tool3 -> Tool1 (layer 120)
+G91
+G1 Z1.5 F600
+G90
+M109 S225 T1
+M400
+T1
