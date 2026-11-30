@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Link-preview images (1200×630) in the flyer's look: og-en.png and og-he.png.
 White ground with grain, the test-plate mark, the headline, the title line, a
-hand-ruled line, the call to action and the address; beside them a freshly cut rosette (singed
-kerf, faint embers, the piece barely lifted). Rendered with Playwright.
+hand-ruled line, the call to action and the address; beside them a rosette-shaped piece cut out of
+the flyer page itself (its real text), lying on the card with a lift shadow. Rendered with Playwright.
 """
 import os, re, subprocess, json
 
@@ -30,47 +30,27 @@ GRAIN = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
          "%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .14 0 0 0 0 .13 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E\")")
 
 
-def cut(mirror):
-    # a fresh cut: the piece barely lifted out of its hole, a crescent of laser bed showing,
-    # the paper singed brown along both edges, and a few embers still glowing on the contour
+def cut(mirror, k):
+    # a piece cut out of the flyer itself (its own text, captured from the live page), lying on the card
     d = ROSETTE
-    dx, dy, rot = (-0.55, -0.45, -3) if mirror else (0.55, -0.45, 3)
+    rot = -8 if mirror else 8
     return """<svg class="cut" viewBox="0 0 24 24" width="300" height="300" overflow="visible">
-<defs>
-<pattern id="hex" patternUnits="userSpaceOnUse" width="1.212" height="2.1" patternTransform="scale(.55)">
-<rect width="1.212" height="2.1" fill="#3F3E3C"/><path d="M0.606 0 L1.212 0.35 L1.212 1.05 L0.606 1.4 L0 1.05 L0 0.35 Z M0.606 1.4 L0.606 2.1" fill="none" stroke="#575551" stroke-width=".07"/></pattern>
-<filter id="singe" x="-20%%" y="-20%%" width="140%%" height="140%%"><feGaussianBlur stdDeviation=".16" result="b"/>
-<feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="%(seed)d" result="n"/>
-<feDisplacementMap in="b" in2="n" scale=".26" xChannelSelector="R" yChannelSelector="G" result="d"/>
-<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="%(seed2)d" result="n2"/>
-<feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.6 -0.75" result="m"/>
-<feComposite in="d" in2="m" operator="in"/></filter>
-<filter id="ember" x="-50%%" y="-50%%" width="200%%" height="200%%"><feGaussianBlur stdDeviation=".22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="lift" x="-30%%" y="-30%%" width="160%%" height="170%%"><feDropShadow dx="0" dy=".35" stdDeviation=".45" flood-color="#262422" flood-opacity=".38"/></filter>
-<clipPath id="pc"><path d="%(d)s"/></clipPath>
-</defs>
-<!-- the hole, its singed rim on the paper, the kerf -->
-<path d="%(d)s" fill="none" stroke="rgba(100,50,14,.7)" stroke-width=".42" filter="url(#singe)"/>
-<path d="%(d)s" fill="url(#hex)"/>
-<path d="%(d)s" fill="none" stroke="#2B1B10" stroke-width=".09" stroke-linejoin="round"/>
-<g filter="url(#ember)"><path d="%(d)s" pathLength="100" fill="none" stroke="#FF5A12" stroke-opacity=".95" stroke-width=".16" stroke-linecap="round" stroke-dasharray="1.4 17 0.7 22 2.0 15 0.5 19 1.1 21.3" stroke-dashoffset="6"/>
-<path d="%(d)s" pathLength="100" fill="none" stroke="#FFE2B8" stroke-width=".06" stroke-linecap="round" stroke-dasharray="1.4 17 0.7 22 2.0 15 0.5 19 1.1 21.3" stroke-dashoffset="6"/></g>
-<!-- the piece, just lifted, singed inside its edge -->
-<g transform="translate(%(dx)g,%(dy)g) rotate(%(rot)g 12 12)">
+<defs><clipPath id="pc"><path d="%(d)s"/></clipPath>
+<filter id="lift" x="-30%%" y="-30%%" width="160%%" height="170%%"><feDropShadow dx="0" dy=".55" stdDeviation=".7" flood-color="#262422" flood-opacity=".42"/></filter></defs>
+<g transform="rotate(%(rot)g 12 12)">
 <g filter="url(#lift)"><path d="%(d)s" fill="#FFFFFF"/></g>
-<g clip-path="url(#pc)"><path d="%(d)s" fill="none" stroke="rgba(100,50,14,.6)" stroke-width=".46" filter="url(#singe)"/></g>
-<path d="%(d)s" fill="none" stroke="#3A2416" stroke-width=".08" stroke-linejoin="round"/>
-<g filter="url(#ember)"><path d="%(d)s" pathLength="100" fill="none" stroke="#FF6420" stroke-opacity=".85" stroke-width=".12" stroke-linecap="round" stroke-dasharray="1.1 33 0.6 40 1.4 23.9" stroke-dashoffset="44"/></g>
-</g>
-</svg>""" % dict(d=d, dx=dx, dy=dy, rot=rot, seed=7 if mirror else 3, seed2=11 if mirror else 5)
+<image href="piece-%(k)s.png" x="2.5" y="2.5" width="19" height="19" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)"/>
+<path d="%(d)s" fill="none" stroke="rgba(92,52,20,.5)" stroke-width=".26" stroke-linejoin="round"/>
+<path d="%(d)s" fill="none" stroke="#262422" stroke-width=".09" stroke-linejoin="round"/>
+</g></svg>""" % dict(d=d, rot=rot, k=k)
 
 
 TEXT = {
     'en': dict(dir='ltr', lang='en', tape='Laser-cut flyer', h=('Yarden Amir', 'is on a job hunt.'),
-               title='Designer · Making &amp; Fabrication Instructor · Craft Researcher', cta='Laser-cut a piece of his resume →', url='job.yardenamir.com',
+               title='Designer · Making &amp; Fabrication Instructor · Craft Researcher', cta='Cut up his resume →', url='job.yardenamir.com',
                serif="'EB Garamond', serif", mono="'IBM Plex Mono', monospace", size=(84, 22, 36)),
     'he': dict(dir='rtl', lang='he', tape='פלייר לחיתוך בלייזר', h=('ירדן עמיר', 'מחפש עבודה.'),
-               title='מעצב רב תחומי · מדריך מייקינג ופבריקציה · חוקר תהליכי מלאכה', cta='חתכו בלייזר חלק מקורות החיים שלו ←', url='job.yardenamir.com/he',
+               title='מעצב רב תחומי · מדריך מייקינג ופבריקציה · חוקר תהליכי מלאכה', cta='תצרבו את קורות החיים שלו ←', url='job.yardenamir.com/he',
                serif="'David Libre', 'EB Garamond', serif", mono="'IBM Plex Sans Hebrew', 'IBM Plex Mono', monospace", size=(90, 24, 40)),
 }
 
@@ -90,14 +70,14 @@ h1{margin:6px 0 0;font-weight:500;font-size:%(H)spx;line-height:1.02;letter-spac
 .foot{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:baseline;background:%(rule)s left top/100%% 4px no-repeat}
 .cta{font-size:%(C)spx;font-weight:500}
 .url{font:500 22px %(mono_latin)s;color:#262422}
-.cut{position:absolute;top:232px;inset-inline-end:50px}
+.cut{position:absolute;top:244px;inset-inline-end:58px}
 </style></head><body><div class="wrap">
 <div class="mark">%(plate)s</div>
 <h1>%(h0)s<br>%(h1)s</h1>
 <div class="title">%(title)s</div>
 <div class="foot"><span class="cta">%(cta)s</span><span class="url" dir="ltr">%(url)s</span></div>
 </div>%(cut)s</body></html>''' % dict(t, H=H, T=T, C=C, grain=GRAIN, rule=RULE, plate=plate(13), h0=t['h'][0], h1=t['h'][1],
-                                      cut=cut(k == 'he'), ls='.01em' if k == 'en' else '0', mono_latin="'IBM Plex Mono', monospace")
+                                      cut=cut(k == 'he', k), ls='.01em' if k == 'en' else '0', mono_latin="'IBM Plex Mono', monospace")
 
 
 if __name__ == '__main__':
@@ -106,11 +86,18 @@ if __name__ == '__main__':
     for k in TEXT:
         open(os.path.join(tmp, k + '.html'), 'w').write(html(k))
     js = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+const SRC={en:'file://%s/index.html',he:'file://%s/he/index.html'};
+for (const k of ['en','he']){const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:3});
+await p.goto(SRC[k],{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
+await p.addStyleTag({content:'#dock{display:none!important}'});await p.waitForTimeout(200);
+const r=await p.evaluate(()=>{const e=document.querySelector('#app p').getBoundingClientRect();const s=Math.min(e.width,210);return {x:e.left+(e.width-s)/2,y:e.top+e.height/2-s/2,width:s,height:s};});
+await p.screenshot({path:'%s/piece-'+k+'.png',clip:r});await p.close();}
 for (const k of ['en','he']){const p=await b.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1});
 await p.goto('file://%s/'+k+'.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
-await p.screenshot({path:'%s/og-'+k+'.png'});}await b.close()})()""" % (tmp, ROOT)
+await p.screenshot({path:'%s/og-'+k+'.png'});}await b.close()})()""" % (ROOT, ROOT, tmp, tmp, ROOT)
     open(os.path.join(tmp, 'shot.js'), 'w').write(js)
     subprocess.run(['node', os.path.join(tmp, 'shot.js')], check=True)
     for k in TEXT: os.remove(os.path.join(tmp, k + '.html'))
-    os.remove(os.path.join(tmp, 'shot.js')); os.rmdir(tmp)
+    for f in ('shot.js', 'piece-en.png', 'piece-he.png'): os.remove(os.path.join(tmp, f))
+    os.rmdir(tmp)
     print('og-en.png and og-he.png written')
