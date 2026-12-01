@@ -122,11 +122,11 @@ page('Parametric objects · mashrabiya brief', cols(
 
 # 07 mashrabiya, the design rounds
 S5 = 'ff2fd716f86b4297d74221e88f897536'; CW, CH = 183, 247
-steps = ['<b>01</b> Missed: the underlying symmetry.<br>I asked: rebuild from it, not by tracing → p6m grid, every crossing checked for CNC',
-         '<b>02</b> Missed: each star sits inside a circle.<br>I asked: a circle centred on every star',
-         '<b>03</b> Missed: the arms are convex, which gives the floral reading.<br>I asked: bow each side out 10% into a petal',
-         '<b>04</b> Missed: the rosette. I marked it in red.<br>I asked: more curvature, a sharper tip → ogee lobes; the stars are the gaps',
-         '<b>05</b> Missed: each panel’s axis falls midway between two star columns.<br>I asked: shift the field → 180° rotational symmetry']
+steps = ['<b>01</b> Missed: the underlying symmetry.<br>I asked it to rebuild the pattern from that symmetry instead of tracing it.<br>→ p6m grid, every crossing checked for CNC',
+         '<b>02</b> Missed: each star sits inside a circle.<br>I asked it to centre a circle on every star.',
+         '<b>03</b> Missed: the arms are convex, which makes the star read as a flower.<br>I asked it to bow each side out 10% into a petal.',
+         '<b>04</b> Missed: the rosette.<br>I marked it in red and asked for more curvature and a sharper tip.<br>→ ogee lobes; the stars are the gaps',
+         '<b>05</b> Missed: each panel’s axis falls midway between two star columns.<br>I asked it to shift the field onto that axis.<br>→ 180° rotational symmetry']
 page('Parametric objects · mashrabiya rounds',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 36px">'
     '<div style="display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 40px; align-items: end">'
@@ -143,9 +143,9 @@ page('Parametric objects · mashrabiya fabrication', cols(
           'Glide symmetry: the panel pitch is 3.5 times the pattern unit (315.71mm), and the orientation alternates, so the stars read as one field',
           'Three joint positions scored side by side; I chose 20mm joints to match the reveal'], start=6)
     + mono('19mm white PVC, CNC · installed 1 Nov 2026', rule=False),
-    row(fig('b0d059bf0cb489b537117a937f7b8b3c', 'Final cutting file: five panels stacked in a tall niche', 78, 552, 'DXF'),
+    row(fig('b0d059bf0cb489b537117a937f7b8b3c', 'Final cutting file: five panels stacked in a tall niche', 78, 552, '<b>06–07</b> DXF'),
         fig('74497b74491d143ea155761bbb13ca66', 'Stack of freshly cut white PVC lattice panels', 311, 552, 'Cut, 18 Oct'),
-        fig('1a13b58771446b62f5eafb3862beb4e4', 'Close-up of the joint between two panels, the pattern continuing across', 280, 207, 'Joint: strip · reveal · strip, 20mm each'),
+        fig('1a13b58771446b62f5eafb3862beb4e4', 'Close-up of the joint between two panels, the pattern continuing across', 280, 207, '<b>08</b> Joint: strip · reveal · strip, 20mm each'),
         gap=20), lw=280), '08')
 
 # 09 mashrabiya, installed
