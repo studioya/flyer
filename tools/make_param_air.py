@@ -165,11 +165,16 @@ page('Parametric objects · mashrabiya installed', cols(
         gap=16)), '09')
 
 # 10 G-code muddler, the object
-page('Parametric objects · G-code muddler', cols(
-    tape('04A · G-CODE MUDDLER') + h2('Rewriting G-code until a bowl becomes a nest')
+# text column and photo the same height (361px, measured), centred as one group on the page
+page('Parametric objects · G-code muddler',
+    '<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center">'
+    '<div style="display: flex; gap: 40px; align-items: flex-start">'
+    '<div style="width: 250px; display: flex; flex-direction: column; gap: 14px">'
+    + tape('04A · G-CODE MUDDLER') + h2('Rewriting G-code until a bowl becomes a nest')
     + p('A script reads the G-code, shifts the X and Y of each G1 move by a variable amount, and jitters the print order within each layer. The printer follows the new file faithfully, and a clean bowl comes out as a nest.')
-    + mono('corrupt gcode / gcode_gh · 2022'),
-    row(fig('3db00a7212eb9981448d5d7b7a4fde84', 'Two white 3D-printed bowls on dark felt: a clean bowl with smooth rings, and its muddled twin, tangled like a nest', 685, 414, '<b><i>G-code muddler</i></b> (2022; 3D printed) · the clean bowl and the same file, muddled', serif=True))), '10')
+    + mono('corrupt gcode / gcode_gh · 2022')
+    + '</div>' + fig('3db00a7212eb9981448d5d7b7a4fde84', 'Two white 3D-printed bowls on dark felt: a clean bowl with smooth rings, and its muddled twin, tangled like a nest', 597, 361, '<b><i>G-code muddler</i></b> (2022; 3D printed) · the clean bowl and the same file, muddled', serif=True)
+    + '</div></div>', '10')
 
 # 11 G-code muddler, the process (G-code panels reused from the previous page 06, pencil tint in laser red)
 old = open(os.path.join(OLD, 'Parametric06.dc.html')).read()
@@ -187,8 +192,8 @@ page('Parametric objects · G-code muddler process',
     + row(fig('109f07e6c6b71c73c5ffc718dd68ecb3', 'Toolpath of one layer', SV, SV, '01 Toolpath, one layer'),
           fig('fd38bac3c8cd1611bf8bb55f572e14e3', 'The toolpath with shifted coordinates', SV, SV, '02 Shift coordinates'),
           fig('74951e8f5e563899bfdc878ef9291ac3', 'The toolpath with jittered print order', SV, SV, '03 Jitter print order'),
-          fig('276df20cf45e46b62d3e7fcae981d32a', 'The clean 3D-printed bowl from above, its rings smooth and even', SV, SV, '04 Before: the clean bowl'),
-          fig('a370489a223a9b7a84ca30b9f682a30c', 'The muddled bowl from above, its lines tangled into a nest', SV, SV, '05 After: the nest'), gap=37, align='flex-start')
+          fig('5b3a1f0a1480ed95b025b07de02eae19', 'Simulated print before: a clean bowl', SV, SV, '04 Before: clean bowl'),
+          fig('afc13e55b6a0c0d7112e1210c1514915', 'Simulated print after: the nest', SV, SV, '05 After: the nest'), gap=37, align='flex-start')
     + '<div style="display: flex; flex-direction: column; gap: 8px">' + gc
     + '<div style="%s">Highlighted: the lines that moved · illustrative, from the same simulation as the drawings</div></div>' % CAPS
     + '</div>', '11')
