@@ -122,11 +122,11 @@ page('Parametric objects · mashrabiya brief', cols(
 
 # 07 mashrabiya, the design rounds
 S5 = 'ff2fd716f86b4297d74221e88f897536'; CW, CH = 183, 247
-steps = ['<b>01</b> Rebuilt from its symmetry, not traced → p6m grid, every crossing checked for CNC',
-         '<b>02</b> Each star sits in a circle → a circle centred on every star',
-         '<b>03</b> The arms are convex → each side bowed out 10% into a petal',
-         '<b>04</b> The missing rosette, marked in red → ogee lobes; the stars are the gaps',
-         '<b>05</b> Panel axis midway between star columns → 180° rotational symmetry']
+steps = ['<b>01</b> Missed: the underlying symmetry.<br>I asked: rebuild from it, not by tracing → p6m grid, every crossing checked for CNC',
+         '<b>02</b> Missed: each star sits inside a circle.<br>I asked: a circle centred on every star',
+         '<b>03</b> Missed: the arms are convex, which gives the floral reading.<br>I asked: bow each side out 10% into a petal',
+         '<b>04</b> Missed: the rosette. I marked it in red.<br>I asked: more curvature, a sharper tip → ogee lobes; the stars are the gaps',
+         '<b>05</b> Missed: each panel’s axis falls midway between two star columns.<br>I asked: shift the field → 180° rotational symmetry']
 page('Parametric objects · mashrabiya rounds',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 36px">'
     '<div style="display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 40px; align-items: end">'
