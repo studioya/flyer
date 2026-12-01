@@ -162,8 +162,8 @@ page('Parametric objects · mashrabiya installed', cols(
 page('Parametric objects · G-code muddler', cols(
     tape('04 · G-CODE MUDDLER') + h2('Rewriting G-code until a bowl becomes a nest')
     + p('A script reads the G-code, shifts the X and Y of each G1 move by a variable amount, and jitters the print order within each layer. The printer follows the new file faithfully, and a clean bowl comes out as a nest.')
-    + mono('corrupt gcode / gcode_gh'),
-    row(fig('302409876b79d2d00c438e099e3a8623', 'White 3D-printed bowl with a loose, tangled surface like a bird nest', 685, 540, 'The print'))), '10')
+    + mono('corrupt gcode / gcode_gh · 2022'),
+    row(fig('b03f3039176a789b4f83f3f1d1029465', 'Two white 3D-printed bowls on dark felt: a clean bowl with smooth rings, and its muddled twin, tangled like a nest', 685, 489, '<b><i>G-code muddler</i></b> (2022; 3D printed) · the clean bowl and the same file, muddled', serif=True))), '10')
 
 # 11 G-code muddler, the process (G-code panels reused from the previous page 06, pencil tint in laser red)
 old = open(os.path.join(OLD, 'Parametric06.dc.html')).read()
@@ -181,8 +181,8 @@ page('Parametric objects · G-code muddler process',
     + row(fig('109f07e6c6b71c73c5ffc718dd68ecb3', 'Toolpath of one layer', SV, SV, '01 Toolpath, one layer'),
           fig('fd38bac3c8cd1611bf8bb55f572e14e3', 'The toolpath with shifted coordinates', SV, SV, '02 Shift coordinates'),
           fig('74951e8f5e563899bfdc878ef9291ac3', 'The toolpath with jittered print order', SV, SV, '03 Jitter print order'),
-          fig('5b3a1f0a1480ed95b025b07de02eae19', 'Simulated print before: a clean bowl', SV, SV, '04 Before: clean bowl'),
-          fig('afc13e55b6a0c0d7112e1210c1514915', 'Simulated print after: the nest', SV, SV, '05 After: the nest'), gap=37, align='flex-start')
+          fig('276df20cf45e46b62d3e7fcae981d32a', 'The clean 3D-printed bowl from above, its rings smooth and even', SV, SV, '04 Before: the clean bowl'),
+          fig('a370489a223a9b7a84ca30b9f682a30c', 'The muddled bowl from above, its lines tangled into a nest', SV, SV, '05 After: the nest'), gap=37, align='flex-start')
     + '<div style="display: flex; flex-direction: column; gap: 8px">' + gc
     + '<div style="%s">Highlighted: the lines that moved · illustrative, from the same simulation as the drawings</div></div>' % CAPS
     + '</div>', '11')
@@ -192,10 +192,10 @@ page('Parametric objects · clay candelabra', cols(
     tape('05 · CLAY CANDELABRA') + h2('A coral in clay, printed line by line')
     + p('I designed this candelabra parametrically in Grasshopper: nine branching tubes meant to evoke coral. It was printed in clay on our workshop’s 3D Potterbot 10 XL, from G-code made by a slicer built to my method, and then fired.')
     + mono('Grasshopper → Python slicer → G-code → 3D Potterbot 10 XL · Bezalel, Nov 2026'),
-    row(fig('50ecbbd42dad4c70708b274957871fc0', 'The fired clay candelabra on a black dish, a yellow and a red candle burning in two of its coral-like tubes', 390, 518,
+    row(fig('007fc04bdae6fd62f5003289b63bde29', 'The fired clay candelabra on a plain backdrop: nine coral-like tubes branching from one rounded body', 390, 518,
             '<b><i>Clay candelabra</i></b> (2026; fired clay, 3D printed)', serif=True),
-        fig('fb527ae46d5c123370cb2066f8445b0a', 'Two fired clay candelabras on a workshop table, their tubes branching like coral', 300, 398,
-            'Two prints, fired'))), '12')
+        fig('628fef4e43bff1a206e03303b4e0d5d4', 'The candelabra on a black dish, a yellow and a red candle burning in two of its tubes', 300, 398,
+            'In use'))), '12')
 
 # 13 clay candelabra, the tests
 CT = 228
@@ -227,8 +227,10 @@ page('Parametric objects · moiré lampshade', cols(
     tape('06 · MOIRÉ LAMPSHADE') + h2('A moiré you turn by hand')
     + p('Two printed cylinders sit on an IKEA FADO lamp base, one inside the other. The inner one is clear PLA with coloured stripes on its inside face; the outer one has fine ribs on its outside. Turn the outer cylinder and the two sets of lines interfere, so a moiré moves through the light.')
     + mono('In development · Snapmaker U1, four heads · Python → G-code, no slicer · Nov 2026'),
-    row(fig('4eb21ad35f1303d074966fe5cf307455', 'Toolpaths of a test arc: red and yellow stripes on clear PLA, each stripe ending in stepped ramps', 690, 529,
-            '<b><i>Moiré lampshade, test arcs</i></b> (2026; red, yellow, and clear PLA) · toolpaths in my U1 G-code Viewer', serif=True))), '15')
+    row(fig('778bcec44b0f285a1bb3b1ea5cbd5d29', 'A printed test arc held against a lit lamp, its diagonal stripes glowing through the clear wall', 400, 531,
+            '<b><i>Moiré lampshade, test arc</i></b> (2026; PLA) · against a lamp', serif=True),
+        fig('4eb21ad35f1303d074966fe5cf307455', 'Toolpaths of a test arc: red and yellow stripes on clear PLA, each stripe ending in stepped ramps', 300, 230,
+            'Toolpaths in my U1 G-code Viewer'))), '15')
 
 # 16 moire lampshade, the pattern and the split
 page('Parametric objects · moiré lampshade pattern',
