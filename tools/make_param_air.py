@@ -90,6 +90,7 @@ def keep_dates(html):
     html = re.sub(r'(\d{1,2}) (' + MONTHS + r')\b', r'\1&nbsp;\2', html)
     html = re.sub(r'(' + MONTHS + r') (\d{4})', r'\1&nbsp;\2', html)
     html = html.replace('G-code', 'G&#8209;code')  # never split G-code at its hyphen
+    html = re.sub(r'(\d)–(\d)', '\\1\u2060–\u2060\\2', html)  # a number range (0.8–2.8mm) never splits at its dash
     return html
 def page(title, body, num, foot='yardenamir.com'):
     pages.append((title, HEAD % (title, MONO) + keep_dates(body) + '\n' + FOOT % (MONO, foot, num)))
@@ -300,13 +301,13 @@ page('Parametric objects · moiré lampshade pattern',
     + '</div>', '16')
 
 # 17 moire lampshade, the ramps
-def ramp_chart(w=540, h=262):
+def ramp_chart(w=460, h=246, gap=16):
     """A 30 × 28mm patch of the outer part seen from outside: ribs 4.4mm wide at a 7.45mm pitch, leaning 31°, each three lines
     deep (inner light, middle grey, outer ink). Before: every rib edge steps down by a fixed amount. After: each edge's
     ramp length drifts with height (smooth noise, 0.8-2.8mm, one swing about every 22mm). Illustrative, drawn to the
     generator's dimensions, range and drift; not plotted from its output."""
     import math, random
-    k_mm = 8.0                      # px per mm
+    k_mm = (w - gap) / 2 / 30.0     # px per mm: two 30mm panels side by side, gap apart
     PW, PH = 30.0, 28.0             # patch, mm
     pitch, rib = 7.45, 4.4
     lean = math.tan(math.radians(31))
@@ -340,22 +341,27 @@ def ramp_chart(w=540, h=262):
         return ''.join(out)
     g = ['<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="A patch of the shade before and after: on the left every rib edge steps down by the same amount; on the right each edge softens by a different, drifting amount" style="display: block; background: #FFFFFF">' % (w, h, w, h)]
     g.append(panel(0, False, 'before: fixed 45° ends'))
-    g.append(panel(w - int(PW * k_mm), True, 'after: ramps that drift with height'))
-    g.append('<text x="0" y="%d" style="%s">30 × 28mm of the outer part, seen from outside · inner, middle, outer line</text>' % (h - 4, mono))
+    g.append(panel(int(round(PW * k_mm + gap)), True, 'after: ramps that drift'))
+    g.append('<text x="0" y="%d" style="%s">30 × 28mm, seen from outside · inner, middle, outer line</text>' % (h - 4, mono))
     g.append('</svg>')
     return ''.join(g)
 
-page('Parametric objects · moiré lampshade ramps', cols(
+page('Parametric objects · moiré lampshade ramps',
+    '<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center">'
+    '<div style="display: flex; gap: 48px; align-items: center">'
+    '<div style="width: 300px; display: flex; flex-direction: column; gap: 14px">'
+    + 
     tape('06C · MOIRÉ LAMPSHADE') + h2('Ramps that drift, by rule')
     + ol(['Each stripe and rib is up to three lines deep. At its end every line stops a little short of the one beneath, so the end steps down as a ramp',
           'The first test rings used fixed 45° ends, one line width shorter per line. They read as hard steps',
           'So I coded the variance, with Claude: each ramp’s length follows smooth seeded noise, 0.8–2.8mm, swinging about every 22mm of height and changing at most 0.1mm per layer',
-          'One rule keeps neighbours apart: two ramps facing each other across a gap may meet at the skin, never overlap. Where they would, both shorten by the same factor. Across the shade that touches 6.2% of the stripe gaps and 0.6% of the rib gaps']),
-    colm(fig('741623bad7612caa64ca755fea821a25', 'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps, with the no-overlap rule worked through', 460, 240,
+          'One rule keeps neighbours apart: two ramps facing each other across a gap may meet at the skin, never overlap. Where they would, both shorten by the same factor. Across the shade that touches 6.2% of the stripe gaps and 0.6% of the rib gaps'])
+    + '</div>' + colm(fig('741623bad7612caa64ca755fea821a25', 'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps, with the no-overlap rule worked through', 460, 240,
              'One layer from above: fixed 45° ends, then soft ramps and the rule'),
-         '<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; width: 540px; max-width: 100%">' + ramp_chart()
-         + '<figcaption style="%s">The total effect, before and after · illustrative, drawn to the generator’s rib size, pitch, angle, range (0.8–2.8mm), and drift</figcaption></figure>' % CAPS,
-         gap=26), lw=300), '17', foot='studio@yardenamir.com · +972 52-425-1299 · @yardenamirstudio')
+         '<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; width: 460px; max-width: 100%">' + ramp_chart()
+         + '<figcaption style="%s">The total effect, before and after · illustrative, drawn to the generator’s dimensions, range, and drift</figcaption></figure>' % CAPS,
+         gap=22)
+    + '</div></div>', '17', foot='studio@yardenamir.com · +972 52-425-1299 · @yardenamirstudio')
 
 for n, (title, html) in enumerate(pages, start=2):
     open(os.path.join(OUT, 'Parametric%02d.dc.html' % n), 'w').write(html)
