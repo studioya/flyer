@@ -122,7 +122,7 @@ page('Parametric objects · mashrabiya brief', cols(
 
 # 07 mashrabiya, the design rounds
 S5 = 'ff2fd716f86b4297d74221e88f897536'; CW, CH = 183, 247
-steps = ['<b>01</b> Missed: the underlying symmetry.<br>I asked it to rebuild the pattern from that symmetry instead of tracing it.<br>→ p6m grid, every crossing checked for CNC',
+steps = ['<b>01</b> Missed: the underlying symmetry.<br>I asked it to rebuild the pattern from that symmetry instead of tracing it.<br>→ a six-fold hexagonal grid, every crossing checked for CNC',
          '<b>02</b> Missed: each star sits inside a circle.<br>I asked it to centre a circle on every star.',
          '<b>03</b> Missed: the arms are convex, which makes the star read as a flower.<br>I asked it to bow each side out 10% into a petal.',
          '<b>04</b> Missed: the rosette.<br>I marked it in red and asked for more curvature and a sharper tip.<br>→ ogee lobes; the stars are the gaps',
