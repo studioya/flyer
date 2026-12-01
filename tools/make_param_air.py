@@ -192,9 +192,9 @@ page('Parametric objects · clay candelabra', cols(
     tape('05 · CLAY CANDELABRA') + h2('A coral in clay, printed line by line')
     + p('I designed this candelabra parametrically in Grasshopper: nine branching tubes meant to evoke coral. It was printed in clay on our workshop’s 3D Potterbot 10 XL, from G-code made by a slicer built to my method, and then fired.')
     + mono('Grasshopper → Python slicer → G-code → 3D Potterbot 10 XL · Bezalel, Nov 2026'),
-    row(fig('0738e3f21404900759b62be55947c93d', 'The fired clay candelabra on a black dish, a yellow and a red candle burning in two of its coral-like tubes', 390, 518,
+    row(fig('50ecbbd42dad4c70708b274957871fc0', 'The fired clay candelabra on a black dish, a yellow and a red candle burning in two of its coral-like tubes', 390, 518,
             '<b><i>Clay candelabra</i></b> (2026; fired clay, 3D printed)', serif=True),
-        fig('220ab64cffbcc9d2706eaa6a313e0c14', 'Two fired clay candelabras on a workshop table, their tubes branching like coral', 300, 398,
+        fig('fb527ae46d5c123370cb2066f8445b0a', 'Two fired clay candelabras on a workshop table, their tubes branching like coral', 300, 398,
             'Two prints, fired'))), '12')
 
 # 13 clay candelabra, the tests
