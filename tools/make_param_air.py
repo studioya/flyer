@@ -43,7 +43,23 @@ def h2(t): return '<h2 style="margin: 0; font-size: 34px; line-height: 1.08; fon
 def p(t): return '<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.45">%s</p>' % t
 CAPS = "font-family: %s; font-size: 12px; line-height: 1.5; color: #5F5A52" % MONO
 RULE = "padding-top: 12px; border-top: 1px solid rgba(38, 36, 34, 0.18)"
-def mono(t, rule=True): return '<div style="%s%s">%s</div>' % (CAPS, '; ' + RULE if rule else '', t)
+def seps(t):
+    t = t.replace('G-code', 'G&#8209;code')  # never split G-code at its hyphen
+    # a line of items joined by ' · ' breaks only at the separators, and the dot stays with the item before it
+    if ' · ' not in t:
+        return t
+    parts = t.split(' · ')
+    # short items never split; a long chain (a → b → c) may still wrap after its arrows
+    out = []
+    for k, p in enumerate(parts):
+        dot = '&nbsp;·' if k < len(parts) - 1 else ''
+        if len(p) <= 28:
+            out.append('<span style="white-space: nowrap">%s%s</span>' % (p, dot))
+        else:
+            head, _, last = p.rpartition(' ')
+            out.append('%s <span style="white-space: nowrap">%s%s</span>' % (head, last, dot))
+    return ' '.join(out)
+def mono(t, rule=True): return '<div style="%s%s">%s</div>' % (CAPS, '; ' + RULE if rule else '', seps(t))
 def ol(items, start=1):
     return ('<ol start="%d" style="margin: 6px 0 0; padding: 12px 0 0 22px; %s; %s; color: #262422; display: flex; flex-direction: column; gap: 6px">%s</ol>'
             % (start, RULE, CAPS, ''.join('<li>%s</li>' % i for i in items)))
@@ -73,6 +89,7 @@ def keep_dates(html):
     # a date never breaks across lines: '1 Nov 2026', 'Nov 2026', '18 Oct'
     html = re.sub(r'(\d{1,2}) (' + MONTHS + r')\b', r'\1&nbsp;\2', html)
     html = re.sub(r'(' + MONTHS + r') (\d{4})', r'\1&nbsp;\2', html)
+    html = html.replace('G-code', 'G&#8209;code')  # never split G-code at its hyphen
     return html
 def page(title, body, num, foot='yardenamir.com'):
     pages.append((title, HEAD % (title, MONO) + keep_dates(body) + '\n' + FOOT % (MONO, foot, num)))
@@ -260,12 +277,16 @@ page('Parametric objects · clay candelabra slicer',
     + '</div>', '14')
 
 # 15 moire lampshade, the object
-page('Parametric objects · moiré lampshade', cols(
-    tape('06A · MOIRÉ LAMPSHADE') + h2('A moiré you turn by hand')
-    + p('Two printed cylinders sit on an IKEA FADO lamp base, one inside the other. The inner one is clear PLA with coloured stripes on its inside face; the outer one has fine ribs on its outside. Turn the outer cylinder and the two sets of lines interfere, so a moiré moves through the light.')
-    + mono('In development · Snapmaker U1, four heads · Python → G-code, no slicer · Nov 2026'),
-    row(fig('bc647944010997040162d798d156d32b', 'A printed test arc held against a lit lamp, its diagonal stripes glowing through the clear wall', 476, 560,
-            '<b><i>Moiré lampshade, test arc</i></b> (2026; PLA) · against a lamp', serif=True))), '15')
+# text column and photo centred together as one group, the text centred against the photo
+page('Parametric objects · moiré lampshade',
+    '<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center">'
+    '<div style="display: flex; gap: 48px; align-items: center">'
+    '<div style="width: 280px; display: flex; flex-direction: column; gap: 14px">'
+    + tape('06A · MOIRÉ LAMPSHADE') + h2('A moiré you turn by hand')
+    + p('Two printed cylinders sit one inside the other. The inner one is clear PLA with coloured stripes on its inside face; the outer one has fine ribs on its outside. Turn the outer cylinder and the two sets of lines interfere, so a moiré moves through the light.')
+    + mono('In development · Snapmaker U1, four heads · Python → G-code, no slicer · Nov 2026')
+    + '</div>' + fig('bc647944010997040162d798d156d32b', 'A printed test arc held against a lit lamp, its diagonal stripes glowing through the clear wall', 476, 560, '<b><i>Moiré lampshade, test arc</i></b> (2026; PLA) · against a lamp', serif=True)
+    + '</div></div>', '15')
 
 # 16 moire lampshade, the pattern and the split
 page('Parametric objects · moiré lampshade pattern',
@@ -278,17 +299,48 @@ page('Parametric objects · moiré lampshade pattern',
           'Inner stripes (64 lines at −23°), outer ribs (59 at −31°), and both nested: the moiré · seed 1340')
     + '</div>', '16')
 
-# 17 moire lampshade, fit and test
-page('Parametric objects · moiré lampshade fit and test', cols(
-    tape('06C · MOIRÉ LAMPSHADE') + h2('Fitting the base, softening the ends')
-    + ol(['I modelled the FADO channel in Rhino; the foot follows it with a 45° cone and a 1mm floor plate',
-          'The first 50mm test rings split at the foot and at the lid, so the foot got thicker and the lid got a 2.5mm fillet',
-          'Rib ends became ramps of 0.8–2.8mm, drifting with height, so the edges soften instead of stepping',
-          'Four 50mm colour-test arcs on one plate: 200 layers and 397 head swaps']),
-    colm(fig('9b7ae33eb6eee1fe5c0d700005b8f43e', 'Section through the seat: the FADO channel, the inner part’s foot, and the outer part standing flush on the rim', 540, 256,
-             'The seat, in section'),
-         fig('741623bad7612caa64ca755fea821a25', 'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps', 540, 282,
-             'Rib ends: first tests against soft ramps'), gap=26)), '17', foot='studio@yardenamir.com · +972 52-425-1299 · @yardenamirstudio')
+# 17 moire lampshade, the ramps
+def ramp_chart(w=540, h=210):
+    """Ramp length against height for two neighbouring rib ends: smooth seeded noise between 0.8 and 2.8mm,
+    one swing about every 22mm. Illustrative shape, drawn to the generator's range and drift."""
+    import math
+    L, R, T_, B = 46, 14, 14, 34
+    pw, ph = w - L - R, h - T_ - B
+    Z = 66.0
+    def X(z): return L + pw * z / Z
+    def Y(v): return T_ + ph * (1 - (v - 0.8) / 2.0)
+    def noise(z, ph1, ph2):
+        return 1.8 + 0.72 * math.sin(2 * math.pi * z / 22 + ph1) + 0.16 * math.sin(2 * math.pi * z / 13 + ph2)
+    def path(ph1, ph2):
+        return 'M' + ' L'.join('%.1f %.1f' % (X(z / 4), Y(noise(z / 4, ph1, ph2))) for z in range(int(Z * 4) + 1))
+    mono = "font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; fill: #5F5A52"
+    g = ['<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="Ramp length against height: two rib ends drift slowly between 0.8 and 2.8mm" style="display: block; background: #FFFFFF">' % (w, h, w, h)]
+    for v in (0.8, 2.8):
+        g.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#262422" stroke-opacity=".35" stroke-dasharray="3 3"/>' % (L, w - R, Y(v), Y(v)))
+        g.append('<text x="%d" y="%.1f" text-anchor="end" style="%s">%.1fmm</text>' % (L - 6, Y(v) + 3.5, mono, v))
+    g.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="#262422" stroke-width="1"/>' % (L, w - R, T_ + ph, T_ + ph))
+    for z in range(0, 67, 22):
+        g.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="#262422"/>' % (X(z), X(z), T_ + ph, T_ + ph + 4))
+        g.append('<text x="%.1f" y="%d" text-anchor="middle" style="%s">%dmm</text>' % (X(z), T_ + ph + 16, mono, z))
+    g.append('<text x="%d" y="%d" text-anchor="end" style="%s">height on the shade</text>' % (w - R, h - 2, mono))
+    g.append('<path d="%s" fill="none" stroke="#262422" stroke-width="1.6"/>' % path(0.3, 1.1))
+    g.append('<path d="%s" fill="none" stroke="#262422" stroke-width="1" stroke-dasharray="5 3"/>' % path(2.4, 4.0))
+    g.append('<text x="%.1f" y="%.1f" style="%s">rib end A</text>' % (X(4.5), Y(noise(4.5, 0.3, 1.1)) - 9, mono))
+    g.append('<text x="%.1f" y="%.1f" style="%s">rib end B</text>' % (X(48), Y(noise(48, 2.4, 4.0)) - 9, mono))
+    g.append('</svg>')
+    return ''.join(g)
+
+page('Parametric objects · moiré lampshade ramps', cols(
+    tape('06C · MOIRÉ LAMPSHADE') + h2('Ramps that drift, by rule')
+    + ol(['Each stripe and rib is up to three lines deep. At its end every line stops a little short of the one beneath, so the end steps down as a ramp',
+          'The first test rings used fixed 45° ends, one line width shorter per line. They read as hard steps',
+          'So each end got its own ramp length, from smooth seeded noise: 0.8–2.8mm, swinging about every 22mm of height and changing at most 0.1mm per layer',
+          'One rule keeps neighbours apart: two ramps facing each other across a gap may meet at the skin, never overlap. Where they would, both shorten by the same factor. Across the shade that touches 6.2% of the stripe gaps and 0.6% of the rib gaps']),
+    colm(fig('741623bad7612caa64ca755fea821a25', 'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps, with the no-overlap rule worked through', 540, 282,
+             'One layer from above: fixed 45° ends, then soft ramps and the rule'),
+         '<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; width: 540px; max-width: 100%">' + ramp_chart()
+         + '<figcaption style="%s">Ramp length against height, two neighbouring ends · illustrative curve, drawn to the generator’s range and drift</figcaption></figure>' % CAPS,
+         gap=26), lw=300), '17', foot='studio@yardenamir.com · +972 52-425-1299 · @yardenamirstudio')
 
 for n, (title, html) in enumerate(pages, start=2):
     open(os.path.join(OUT, 'Parametric%02d.dc.html' % n), 'w').write(html)
