@@ -82,10 +82,10 @@ page('Parametric objects · terracotta', cols(
 
 # 03 terracotta, the process
 page('Parametric objects · terracotta process', cols(
-    tape('01B · TERRACOTTA') + h2('From a pencil sketch to a script')
-    + ol(['Sketch: dense to sparse', 'The column, drawn', 'Random Reduce: each planter loses more cells than the one below', 'Fitted to the tapered planter in Rhino']),
+    tape('01B · TERRACOTTA') + h2('From a first draft to a script')
+    + ol(['First draft: dense to sparse', 'The column, drawn', 'Random Reduce: each planter loses more cells than the one below', 'Fitted to the tapered planter in Rhino']),
     colm(fig('61b36811c546844e7d159b12fde9502e', 'The etch pattern in steps, from dense to sparse, as Random Reduce removes more cells', 691, 235, '03 Random Reduce'),
-         row(fig('0d00e96f1a56ef21ea175dca0c845d02', 'Early pencil sketch of the gradient, dense to sparse', 143, 300, '01 Sketch'),
+         row(fig('0d00e96f1a56ef21ea175dca0c845d02', 'Early pencil sketch of the gradient, dense to sparse', 143, 300, '01 First draft'),
              fig('77ce168cfef3e96504405bf90be10f60', 'Concept drawing of the stacked planter column', 40, 300, '02'),
              fig('84522606cda3307b54ef78f845beb06d', 'Rhino screenshot of the pattern fitted to the tapered planter', 220, 300, '04 Fitted in Rhino')))), '03')
 
