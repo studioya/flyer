@@ -264,10 +264,8 @@ page('Parametric objects · moiré lampshade', cols(
     tape('06A · MOIRÉ LAMPSHADE') + h2('A moiré you turn by hand')
     + p('Two printed cylinders sit on an IKEA FADO lamp base, one inside the other. The inner one is clear PLA with coloured stripes on its inside face; the outer one has fine ribs on its outside. Turn the outer cylinder and the two sets of lines interfere, so a moiré moves through the light.')
     + mono('In development · Snapmaker U1, four heads · Python → G-code, no slicer · Nov 2026'),
-    row(fig('bc647944010997040162d798d156d32b', 'A printed test arc held against a lit lamp, its diagonal stripes glowing through the clear wall', 400, 471,
-            '<b><i>Moiré lampshade, test arc</i></b> (2026; PLA) · against a lamp', serif=True),
-        fig('4eb21ad35f1303d074966fe5cf307455', 'Toolpaths of a test arc: red and yellow stripes on clear PLA, each stripe ending in stepped ramps', 300, 230,
-            'Toolpaths in my U1 G-code Viewer'))), '15')
+    row(fig('bc647944010997040162d798d156d32b', 'A printed test arc held against a lit lamp, its diagonal stripes glowing through the clear wall', 476, 560,
+            '<b><i>Moiré lampshade, test arc</i></b> (2026; PLA) · against a lamp', serif=True))), '15')
 
 # 16 moire lampshade, the pattern and the split
 page('Parametric objects · moiré lampshade pattern',
