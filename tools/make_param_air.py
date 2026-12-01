@@ -273,7 +273,7 @@ page('Parametric objects · moiré lampshade pattern',
     '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('06B · MOIRÉ LAMPSHADE') + h2('Two patterns from one seed') + '</div>'
     '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">THE SPLIT</div>' % MONO
-    + '<div>Claude wrote the generator; the decisions were mine: both patterns drawn from one seed and written straight to G-code, the filament swapped inside each layer, and every stripe end softened into a ramp that never overlaps its neighbour.</div></div></div>'
+    + '<div>Claude wrote the generator per my instructions: both patterns drawn from one seed and written straight to G-code, the filament swapped inside each layer, and every stripe end softened into a ramp that never overlaps its neighbour.</div></div></div>'
     + fig('d9dd9684a5a663d592995da3fcaa23d5', 'Three panels: the inner stripes, the outer ribs, and both nested, where the moiré appears', 1011, 339,
           'Inner stripes (64 lines at −23°), outer ribs (59 at −31°), and both nested: the moiré · seed 1340')
     + '</div>', '16')
