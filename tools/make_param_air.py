@@ -114,7 +114,7 @@ page('Parametric objects · woven seat process', cols(
 
 # 06 mashrabiya, the brief
 page('Parametric objects · mashrabiya brief', cols(
-    tape('03A · MASHRABIYA') + h2('Designed in conversation with AI, from one photograph')
+    tape('03A · MASHRABIYA') + h2('Instructing AI how to design, from one photograph')
     + p('One photograph of a carved window from an 8th-century palace was the whole brief. I looked, compared against the photo, and named what was wrong; the AI rewrote the Python geometry and sent back a new drawing to judge. Eight rounds turned a generic star grid into the museum’s rosette, then into framed panels that read as one continuous screen.')
     + mono('Museum for Islamic Art, Jerusalem · Sept–Nov 2026 · Python (shapely + ezdxf) → DXF → CNC'),
     row(fig('dba5d49ce041cd0c8aec563ca7415e1b', 'Carved stucco window grille from Hisham’s Palace in a museum display', 373, 560,
