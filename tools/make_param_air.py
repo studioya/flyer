@@ -68,8 +68,14 @@ def colm(*items, gap=22, align='flex-start'):
     return '<div style="display: flex; flex-direction: column; gap: %dpx; align-items: %s">%s</div>' % (gap, align, ''.join(items))
 
 pages = []
+MONTHS = r'(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)'
+def keep_dates(html):
+    # a date never breaks across lines: '1 Nov 2026', 'Nov 2026', '18 Oct'
+    html = re.sub(r'(\d{1,2}) (' + MONTHS + r')\b', r'\1&nbsp;\2', html)
+    html = re.sub(r'(' + MONTHS + r') (\d{4})', r'\1&nbsp;\2', html)
+    return html
 def page(title, body, num, foot='yardenamir.com'):
-    pages.append((title, HEAD % (title, MONO) + body + '\n' + FOOT % (MONO, foot, num)))
+    pages.append((title, HEAD % (title, MONO) + keep_dates(body) + '\n' + FOOT % (MONO, foot, num)))
 
 # 02 terracotta, the object
 page('Parametric objects · terracotta', cols(
