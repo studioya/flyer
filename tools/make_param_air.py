@@ -95,15 +95,15 @@ page('Parametric objects · woven seat',
     '<div style="display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: end">'
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('02A · WOVEN SEAT') + h2('A weave drawn in code, imperfect on purpose') + '</div>'
     '<div style="display: flex; flex-direction: column; gap: 14px; max-width: 520px">'
-    + p('Warp and weft strips run over and under, then every crossing drifts slightly off true “to mimic the handmade”. A vector shape tells the weave where to skip, which is how a word hides in the pattern.')
+    + p('Warp and weft strips run over and under, then every crossing drifts slightly off true “to mimic the handmade”. A vector shape tells the weave where to skip, so the word HANDMADE reads clearly across the surface.')
     + mono('weave pattern v2.gh') + '</div></div>'
-    + fig('3f6ac3f4b589a886bd51a7735359b091', 'Render of the weave as a relief in pine, the word HANDMADE hidden in the pattern', 1011, 259,
+    + fig('3f6ac3f4b589a886bd51a7735359b091', 'Render of the weave as a relief in pine, the word HANDMADE woven into the pattern', 1011, 259,
           'Render: the word HANDMADE woven into the pattern') + '</div>', '04')
 
 # 05 woven seat, the process
 W = 262
 page('Parametric objects · woven seat process', cols(
-    tape('02B · WOVEN SEAT') + h2('Four steps from a grid to a hidden word')
+    tape('02B · WOVEN SEAT') + h2('Four steps from a grid to a woven word')
     + ol(['Warp and weft strips, laid flat', 'Over / under', 'Random deviation on every crossing', 'Inside a letter, the weft runs over every warp, so the letter shows as a skip']),
     '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, %dpx)); gap: 22px 28px">' % W
     + fig('69351890c0059276f5bdfb49b1b31129', 'Warp and weft strips, laid flat', W, W, '01 Strips, laid flat')
