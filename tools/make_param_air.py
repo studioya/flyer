@@ -300,33 +300,36 @@ page('Parametric objects · moiré lampshade pattern',
     + '</div>', '16')
 
 # 17 moire lampshade, the ramps
-def ramp_chart(w=540, h=210):
-    """Ramp length against height for two neighbouring rib ends: smooth seeded noise between 0.8 and 2.8mm,
-    one swing about every 22mm. Illustrative shape, drawn to the generator's range and drift."""
+def ramp_chart(w=540, h=236):
+    """One rib end seen from outside, over 30mm of height. The rib is three lines deep: inner (light), middle, outer (ink).
+    Left: the first tests' fixed end, each line one width shorter. Right: the coded ramp, whose length drifts with height
+    (smooth noise, 0.8-2.8mm, one swing about every 22mm). Illustrative curve drawn to the generator's range and drift."""
     import math
-    L, R, T_, B = 46, 14, 14, 34
-    pw, ph = w - L - R, h - T_ - B
-    Z = 66.0
-    def X(z): return L + pw * z / Z
-    def Y(v): return T_ + ph * (1 - (v - 0.8) / 2.0)
-    def noise(z, ph1, ph2):
-        return 1.8 + 0.72 * math.sin(2 * math.pi * z / 22 + ph1) + 0.16 * math.sin(2 * math.pi * z / 13 + ph2)
-    def path(ph1, ph2):
-        return 'M' + ' L'.join('%.1f %.1f' % (X(z / 4), Y(noise(z / 4, ph1, ph2))) for z in range(int(Z * 4) + 1))
+    mm, zmm = 36.0, 6.0            # px per mm along the shade; px per mm of height
+    H = 30.0
+    top, ph = 22, H * zmm
     mono = "font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; fill: #5F5A52"
-    g = ['<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="Ramp length against height: two rib ends drift slowly between 0.8 and 2.8mm" style="display: block; background: #FFFFFF">' % (w, h, w, h)]
-    for v in (0.8, 2.8):
-        g.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#262422" stroke-opacity=".35" stroke-dasharray="3 3"/>' % (L, w - R, Y(v), Y(v)))
-        g.append('<text x="%d" y="%.1f" text-anchor="end" style="%s">%.1fmm</text>' % (L - 6, Y(v) + 3.5, mono, v))
-    g.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="#262422" stroke-width="1"/>' % (L, w - R, T_ + ph, T_ + ph))
-    for z in range(0, 67, 22):
-        g.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="#262422"/>' % (X(z), X(z), T_ + ph, T_ + ph + 4))
-        g.append('<text x="%.1f" y="%d" text-anchor="middle" style="%s">%dmm</text>' % (X(z), T_ + ph + 16, mono, z))
-    g.append('<text x="%d" y="%d" text-anchor="end" style="%s">height on the shade</text>' % (w - R, h - 2, mono))
-    g.append('<path d="%s" fill="none" stroke="#262422" stroke-width="1.6"/>' % path(0.3, 1.1))
-    g.append('<path d="%s" fill="none" stroke="#262422" stroke-width="1" stroke-dasharray="5 3"/>' % path(2.4, 4.0))
-    g.append('<text x="%.1f" y="%.1f" style="%s">rib end A</text>' % (X(4.5), Y(noise(4.5, 0.3, 1.1)) - 9, mono))
-    g.append('<text x="%.1f" y="%.1f" style="%s">rib end B</text>' % (X(48), Y(noise(48, 2.4, 4.0)) - 9, mono))
+    def panel(x0, ramp, title):
+        e = x0 + 200               # where the inner line ends
+        def edge(k):               # k = 0 inner, 1 middle, 2 outer; outer stops first
+            pts = []
+            for i in range(int(H * 4) + 1):
+                z = i / 4
+                pts.append((e - ramp(z) * k / 2 * mm, top + ph - z * zmm))
+            return pts
+        out = []
+        for k, fill in ((0, '#D9D4CC'), (1, '#9A938A'), (2, '#262422')):
+            pts = edge(k)
+            d = 'M%.1f %.1f ' % (x0, top + ph) + ' '.join('L%.1f %.1f' % p for p in pts) + ' L%.1f %.1f Z' % (x0, top)
+            out.append('<path d="%s" fill="%s"/>' % (d, fill))
+        out.append('<text x="%.1f" y="%d" style="%s">%s</text>' % (x0, 12, mono, title))
+        return ''.join(out)
+    fixed = lambda z: 0.9
+    drift = lambda z: 1.8 + 0.78 * math.sin(2 * math.pi * z / 22 + 0.6) + 0.14 * math.sin(2 * math.pi * z / 13 + 2.0)
+    g = ['<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="One rib end seen from outside over 30mm of height: on the left a fixed stepped end, on the right a ramp whose length drifts with height" style="display: block; background: #FFFFFF">' % (w, h, w, h)]
+    g.append(panel(0, fixed, 'first tests: fixed 45° end'))
+    g.append(panel(290, drift, 'coded: ramp length drifts with height'))
+    g.append('<text x="0" y="%d" style="%s">↑ 30mm of height · inner, middle, outer line</text>' % (h - 4, mono))
     g.append('</svg>')
     return ''.join(g)
 
@@ -339,7 +342,7 @@ page('Parametric objects · moiré lampshade ramps', cols(
     colm(fig('741623bad7612caa64ca755fea821a25', 'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps, with the no-overlap rule worked through', 540, 282,
              'One layer from above: fixed 45° ends, then soft ramps and the rule'),
          '<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; width: 540px; max-width: 100%">' + ramp_chart()
-         + '<figcaption style="%s">Ramp length against height, two neighbouring ends · illustrative curve, drawn to the generator’s range and drift</figcaption></figure>' % CAPS,
+         + '<figcaption style="%s">One rib end seen from outside, over 30mm of height · the coded ramp is an illustrative curve, drawn to the generator’s range (0.8–2.8mm) and drift</figcaption></figure>' % CAPS,
          gap=26), lw=300), '17', foot='studio@yardenamir.com · +972 52-425-1299 · @yardenamirstudio')
 
 for n, (title, html) in enumerate(pages, start=2):
