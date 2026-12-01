@@ -2,6 +2,16 @@
 Writes Parametric02-11.dc.html into the folder given as argv[1]. Page 01 (cover) is untouched."""
 import re, sys, os
 OUT = sys.argv[1]
+LANG = sys.argv[3] if len(sys.argv) > 3 else 'en'
+import param_he
+MISSING = []
+def L(s):
+    # Hebrew string for an English one; unchanged in English
+    if LANG != 'he':
+        return s
+    if s not in param_he.HE:
+        MISSING.append(s)
+    return param_he.HE.get(s, s)
 OLD = sys.argv[2]  # folder with the previous Parametric06 (for the G-code panels)
 MONO = "'IBM Plex Mono', ui-monospace, Menlo, monospace"
 HEAD = '''<!doctype html>
@@ -38,9 +48,9 @@ _tape_n = [0]
 def tape(t):
     _tape_n[0] += 1
     rot = '-0.6deg' if _tape_n[0] % 2 else '0.5deg'
-    return ('<div style="align-self: flex-start; display: inline-block; background: #262422; color: #FFFFFF; font-family: %s; font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; padding: 6px 9px 5px; white-space: nowrap; transform: rotate(%s)">%s</div>' % (MONO, rot, t))
-def h2(t): return '<h2 style="margin: 0; font-size: 34px; line-height: 1.08; font-weight: 500; letter-spacing: -0.005em">%s</h2>' % t
-def p(t): return '<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.45">%s</p>' % t
+    return ('<div style="align-self: flex-start; display: inline-block; background: #262422; color: #FFFFFF; font-family: %s; font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; padding: 6px 9px 5px; white-space: nowrap; transform: rotate(%s)">%s</div>' % (MONO, rot, L(t)))
+def h2(t): return '<h2 style="margin: 0; font-size: 34px; line-height: 1.08; font-weight: 500; letter-spacing: -0.005em">%s</h2>' % L(t)
+def p(t): return '<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.45">%s</p>' % L(t)
 CAPS = "font-family: %s; font-size: 12px; line-height: 1.5; color: #5F5A52" % MONO
 RULE = "padding-top: 12px; border-top: 1px solid rgba(38, 36, 34, 0.18)"
 def seps(t):
@@ -59,18 +69,21 @@ def seps(t):
             head, _, last = p.rpartition(' ')
             out.append('%s <span style="white-space: nowrap">%s%s</span>' % (head, last, dot))
     return ' '.join(out)
-def mono(t, rule=True): return '<div style="%s%s">%s</div>' % (CAPS, '; ' + RULE if rule else '', seps(t))
+def mono(t, rule=True): return '<div style="%s%s">%s</div>' % (CAPS, '; ' + RULE if rule else '', seps(L(t)))
 def ol(items, start=1):
     return ('<ol start="%d" style="margin: 6px 0 0; padding: 12px 0 0 22px; %s; %s; color: #262422; display: flex; flex-direction: column; gap: 6px">%s</ol>'
-            % (start, RULE, CAPS, ''.join('<li>%s</li>' % i for i in items)))
+            % (start, RULE, CAPS, ''.join('<li>%s</li>' % L(i) for i in items)))
 def img(i, alt, w, h, extra=''):
     return '<img src="/_blob/%s" alt="%s" style="display: block; width: %dpx; height: %dpx; object-fit: contain; border-radius: 0%s">' % (i, alt, w, h, extra)
 def fig(i, alt, w, h, cap, serif=False, credit=None):
+    alt, cap = re.sub(r'<[^>]+>', '', L(alt)), L(cap)  # alt text is plain text, no markup
+    credit = L(credit) if credit else credit
     cs = "font-family: 'EB Garamond', Garamond, 'Times New Roman', serif; font-size: 14px; line-height: 1.35; color: #262422" if serif else CAPS
     cr = ('<span style="position: absolute; left: 0; top: 0; background: #FFFFFF; color: #262422; font-family: %s; font-size: 10px; line-height: 1; padding: 4px 6px 3px">%s</span>' % (MONO, credit)) if credit else ''
     return ('<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; position: relative; width: %dpx; max-width: 100%%">%s%s<figcaption style="%s">%s</figcaption></figure>'
             % (w, cr, img(i, alt, w, h), cs, cap))
 def crop(i, alt, w, h, n, idx, cap):
+    cap = L(cap)
     # one panel of a horizontal strip of n equal panels, chosen with object-position so it survives the phone reflow
     pos = 100.0 * idx / (n - 1)
     return ('<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; width: %dpx; max-width: 100%%"><img src="/_blob/%s" alt="%s" style="display: block; width: %dpx; height: %dpx; aspect-ratio: %d / %d; object-fit: cover; object-position: %.2f%% 50%%; border-radius: 0"><figcaption style="%s">%s</figcaption></figure>'
@@ -93,7 +106,7 @@ def keep_dates(html):
     html = re.sub(r'(\d)–(\d)', '\\1\u2060–\u2060\\2', html)  # a number range (0.8–2.8mm) never splits at its dash
     return html
 def page(title, body, num, foot='yardenamir.com'):
-    pages.append((title, HEAD % (title, MONO) + keep_dates(body) + '\n' + FOOT % (MONO, foot, num)))
+    pages.append((title, HEAD % (title, MONO) + keep_dates(body) + '\n' + FOOT % (MONO, (param_he.COVER.get(foot, foot) if LANG == 'he' else foot), num)))
 
 # 02 terracotta, the object
 page('Parametric objects · terracotta', cols(
@@ -155,9 +168,9 @@ page('Parametric objects · mashrabiya rounds',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 36px">'
     '<div style="display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 40px; align-items: end">'
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('03B · MASHRABIYA') + h2('One note, one new drawing, five times') + '</div>'
-    '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">THE SPLIT</div>' % MONO
-    + '<div>The eye stayed mine: every decision was made by looking at a render against the photo. The AI did the maths: symmetry, offsets, spacing, and the DXF the CNC shop could cut.</div></div></div>'
-    + row(*[crop(S5, 'Stage %d of the lattice motif' % (k + 1), CW, CH, 5, k, steps[k]) for k in range(5)], gap=24, align='flex-start')
+    '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">%s</div>' % (MONO, L('THE SPLIT'))
+    + '<div>' + L("The eye stayed mine: every decision was made by looking at a render against the photo. The AI did the maths: symmetry, offsets, spacing, and the DXF the CNC shop could cut.") + '</div></div></div>'
+    + row(*[crop(S5, L('Stage %d of the lattice motif') % (k + 1), CW, CH, 5, k, steps[k]) for k in range(5)], gap=24, align='flex-start')
     + '</div>', '07')
 
 # 08 mashrabiya, fabrication
@@ -203,6 +216,8 @@ c = old.index('Red pencil')
 gc = old[a:c]
 gc = gc[:gc.rindex('<div style=')]  # drop the opening tag of the note
 gc = gc.replace('rgba(180, 89, 58, 0.14)', 'rgba(229, 50, 43, 0.10)')
+for _lab in ('ORIGINAL · LAYER 30', 'MUDDLED · SAME LINES, SHIFTED + REORDERED'):
+    gc = gc.replace('>%s<' % _lab, '>%s<' % L(_lab))
 # red pencil: in the gap between the two panels, a hand-drawn line joins each original line to where it landed
 # (row centres measured from the rendered page: first row 38.9px below the grid top, 17.81px apart; gap from x=482.5 to 528.5)
 import random
@@ -228,7 +243,7 @@ svg = ('<svg class="pencil" viewBox="0 0 1011 200" width="1011" height="200" ari
        + ''.join(pencil(i, j) for i, j in moves) + '</g></svg>')
 g_open = '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px">'
 assert gc.startswith(g_open)
-gc = '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px; position: relative">' + svg + gc[len(g_open):]
+gc = '<div dir="ltr" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px; position: relative">' + svg + gc[len(g_open):]
 SV = 172
 page('Parametric objects · G-code muddler process',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
@@ -239,7 +254,7 @@ page('Parametric objects · G-code muddler process',
           fig('5b3a1f0a1480ed95b025b07de02eae19', 'Simulated print before: a clean bowl', SV, SV, '04 Before: clean bowl'),
           fig('afc13e55b6a0c0d7112e1210c1514915', 'Simulated print after: the nest', SV, SV, '05 After: the nest'), gap=37, align='flex-start')
     + '<div style="display: flex; flex-direction: column; gap: 8px">' + gc
-    + '<div style="%s">Red pencil: the lines that moved · illustrative, from the same simulation as the drawings</div></div>' % CAPS
+    + '<div style="%s">%s</div></div>' % (CAPS, L('Red pencil: the lines that moved · illustrative, from the same simulation as the drawings'))
     + '</div>', '11')
 
 # 12 clay candelabra, the object
@@ -269,8 +284,8 @@ page('Parametric objects · clay candelabra slicer',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
     '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('05C · CLAY CANDELABRA') + h2('My method, Claude’s code') + '</div>'
-    '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">THE SPLIT</div>' % MONO
-    + '<div>Claude wrote the slicer, and I told it how. Claude is not a design or a fabrication expert, so the method came from me: one continuous line per layer, hidden corbels under the crotches, retracting while still wiping along the wall, and a test print behind every number.</div></div></div>'
+    '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">%s</div>' % (MONO, L('THE SPLIT'))
+    + '<div>' + L("Claude wrote the slicer, and I told it how. Claude is not a design or a fabrication expert, so the method came from me: one continuous line per layer, hidden corbels under the crotches, retracting while still wiping along the wall, and a test print behind every number.") + '</div></div></div>'
     + row(fig('1fa3f7ef0c483bb716756dc57f8fa72c', 'Section drawn from the G-code: walls in ink, support cylinders as open beads, hatched corbels at the crotches', 502, 385,
             'Section through the G-code: support cylinders and hatched corbels'),
           fig('772fefe59e3633d666826fd83cd0993c', 'Layer 30 from above: double outer wall with fuzzy skin, support cylinders, and corbels joined into one line', 486, 385,
@@ -294,8 +309,8 @@ page('Parametric objects · moiré lampshade pattern',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
     '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('06B · MOIRÉ LAMPSHADE') + h2('Two patterns from one seed') + '</div>'
-    '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">THE SPLIT</div>' % MONO
-    + '<div>Claude wrote the generator per my instructions: both patterns drawn from one seed and written straight to G-code, the filament swapped inside each layer, and every stripe end softened into a ramp that never overlaps its neighbour.</div></div></div>'
+    '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">%s</div>' % (MONO, L('THE SPLIT'))
+    + '<div>' + L("Claude wrote the generator per my instructions: both patterns drawn from one seed and written straight to G-code, the filament swapped inside each layer, and every stripe end softened into a ramp that never overlaps its neighbour.") + '</div></div></div>'
     + fig('d9dd9684a5a663d592995da3fcaa23d5', 'Three panels: the inner stripes, the outer ribs, and both nested, where the moiré appears', 1011, 339,
           'Inner stripes (64 lines at −23°), outer ribs (59 at −31°), and both nested: the moiré · seed 1340')
     + '</div>', '16')
@@ -337,12 +352,12 @@ def ramp_chart(w=460, h=246, gap=16):
                 pts = left + right[::-1]
                 out.append('<path d="M%s Z" fill="%s"/>' % (' L'.join('%.1f %.1f' % p for p in pts), fill))
         out.append('</svg>')
-        out.append('<text x="%d" y="12" style="%s">%s</text>' % (x0, mono, title))
+        out.append('<text x="%d" y="12" style="%s">%s</text>' % (x0 + (int(PW * k_mm) if LANG == 'he' else 0), mono, title))
         return ''.join(out)
-    g = ['<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="A patch of the shade before and after: on the left every rib edge steps down by the same amount; on the right each edge softens by a different, drifting amount" style="display: block; background: #FFFFFF">' % (w, h, w, h)]
-    g.append(panel(0, False, 'before: fixed 45° ends'))
-    g.append(panel(int(round(PW * k_mm + gap)), True, 'after: ramps that drift'))
-    g.append('<text x="0" y="%d" style="%s">30 × 28mm, seen from outside · inner, middle, outer line</text>' % (h - 4, mono))
+    g = ['<svg%s viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="A patch of the shade before and after: on the left every rib edge steps down by the same amount; on the right each edge softens by a different, drifting amount" style="display: block; background: #FFFFFF">' % (' direction="rtl"' if LANG == 'he' else '', w, h, w, h)]
+    g.append(panel(0, False, L('before: fixed 45° ends')))
+    g.append(panel(int(round(PW * k_mm + gap)), True, L('after: ramps that drift')))
+    g.append('<text x="%d" y="%d" style="%s">%s</text>' % (w if LANG == 'he' else 0, h - 4, mono, L('30 × 28mm, seen from outside · inner, middle, outer line')))
     g.append('</svg>')
     return ''.join(g)
 
@@ -356,13 +371,27 @@ page('Parametric objects · moiré lampshade ramps',
           'The first test rings used fixed 45° ends, one line width shorter per line. They read as hard steps',
           'So I coded the variance, with Claude: each ramp’s length follows smooth seeded noise, 0.8–2.8mm, swinging about every 22mm of height and changing at most 0.1mm per layer',
           'One rule keeps neighbours apart: two ramps facing each other across a gap may meet at the skin, never overlap. Where they would, both shorten by the same factor. Across the shade that touches 6.2% of the stripe gaps and 0.6% of the rib gaps'])
-    + '</div>' + colm(fig('f712aac31186eeb399091e7121f393c0', 'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps, with the no-overlap rule worked through', 460, 213,
+    + '</div>' + colm(fig('31ff3c2d832ca74fff6f633731efaf5d' if LANG == 'he' else 'f712aac31186eeb399091e7121f393c0', 'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps, with the no-overlap rule worked through', 460, 213,
              'One layer from above: fixed 45° ends, then soft ramps and the rule'),
          '<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; width: 460px; max-width: 100%">' + ramp_chart()
-         + '<figcaption style="%s">The total effect, before and after · illustrative, drawn to the generator’s dimensions, range, and drift</figcaption></figure>' % CAPS,
+         + '<figcaption style="%s">%s</figcaption></figure>' % (CAPS, L('The total effect, before and after · illustrative, drawn to the generator’s dimensions, range, and drift')),
          gap=22)
     + '</div></div>', '17', foot='studio@yardenamir.com · +972 52-425-1299 · @yardenamirstudio')
 
+if LANG == 'he':
+    import hebrew_pdf
+    hebrew_pdf.T.update(param_he.COVER)
+    hebrew_pdf.ALT.update(param_he.COVER)
+    cover, miss = hebrew_pdf.hebrew(open(os.path.join(OUT, 'Parametric01.dc.html')).read(), 1)
+    cover = cover.replace('Code as a<br>craft tool', 'קוד<br>ככלי מלאכה')
+    open(os.path.join(OUT, 'ParametricHe01.dc.html'), 'w').write(cover)
+    print('cover untranslated:', miss)
 for n, (title, html) in enumerate(pages, start=2):
-    open(os.path.join(OUT, 'Parametric%02d.dc.html' % n), 'w').write(html)
+    if LANG == 'he':
+        html, miss = hebrew_pdf.hebrew(html, n)
+        open(os.path.join(OUT, 'ParametricHe%02d.dc.html' % n), 'w').write(html)
+    else:
+        open(os.path.join(OUT, 'Parametric%02d.dc.html' % n), 'w').write(html)
 print(len(pages), 'pages')
+if MISSING:
+    print('no Hebrew for:', sorted(set(MISSING)))
