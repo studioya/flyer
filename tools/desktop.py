@@ -10,6 +10,7 @@ DOCS = {'lasers-ceramics': (['Ceramics%02d' % i for i in range(1, 11)], 1123, 79
         'parametric-objects': (['Parametric%02d' % i for i in range(1, 18)], 1123, 794),
         'parametric-objects-he': (['ParametricHe%02d' % i for i in range(1, 18)], 1123, 794),
         'aumbry-2.0': (['Aumbry%02d' % i for i in (1, 2, 3, 4, 6)], 1123, 794),
+        'aumbry-2.0-he': (['AumbryHe%02d' % i for i in (1, 2, 3, 4, 6)], 1123, 794),
         'cv-yarden-amir': (['CV'], 794, 1123)}
 blob = {os.path.basename(p).split('.')[0]: p for p in glob.glob(S + 'pdfm/blob/*')}
 def page(fn):
