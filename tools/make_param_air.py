@@ -185,6 +185,32 @@ c = old.index('Red pencil')
 gc = old[a:c]
 gc = gc[:gc.rindex('<div style=')]  # drop the opening tag of the note
 gc = gc.replace('rgba(180, 89, 58, 0.14)', 'rgba(229, 50, 43, 0.10)')
+# red pencil: in the gap between the two panels, a hand-drawn line joins each original line to where it landed
+# (row centres measured from the rendered page: first row 38.9px below the grid top, 17.81px apart; gap from x=482.5 to 528.5)
+import random
+random.seed(4)
+ROW0, STEP, XL, XR = 38.9, 17.81, 482.5, 528.5
+def pencil(i, j):
+    y1, y2 = ROW0 + i * STEP, ROW0 + j * STEP
+    pts = []
+    for k in range(9):
+        t = k / 8
+        x = XL - 2 + (XR - XL + 4) * t
+        y = y1 + (y2 - y1) * (3 * t * t - 2 * t * t * t) + random.uniform(-0.35, 0.35)
+        pts.append('%.1f %.1f' % (x, y))
+    d = 'M' + ' L'.join(pts)
+    return ('<path d="%s" stroke-width="1.5" opacity=".85"/><path d="%s" stroke-width="0.7" opacity=".45" transform="translate(0.6 0.5)"/>'
+            '<circle cx="%.1f" cy="%.1f" r="1.7" fill="#C2342A" stroke="none"/><circle cx="%.1f" cy="%.1f" r="1.7" fill="#C2342A" stroke="none"/>'
+            % (d, d, XL - 2, y1, XR + 2, y2))
+moves = [(1, 2), (2, 1), (4, 5), (5, 4), (7, 8), (8, 7)]
+svg = ('<svg class="pencil" viewBox="0 0 1011 200" width="1011" height="200" aria-hidden="true" style="position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible">'
+       '<defs><filter id="pencil11" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="n"/>'
+       '<feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/></filter></defs>'
+       '<g fill="none" stroke="#C2342A" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil11)">'
+       + ''.join(pencil(i, j) for i, j in moves) + '</g></svg>')
+g_open = '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px">'
+assert gc.startswith(g_open)
+gc = '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px; position: relative">' + svg + gc[len(g_open):]
 SV = 172
 page('Parametric objects · G-code muddler process',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
@@ -195,7 +221,7 @@ page('Parametric objects · G-code muddler process',
           fig('5b3a1f0a1480ed95b025b07de02eae19', 'Simulated print before: a clean bowl', SV, SV, '04 Before: clean bowl'),
           fig('afc13e55b6a0c0d7112e1210c1514915', 'Simulated print after: the nest', SV, SV, '05 After: the nest'), gap=37, align='flex-start')
     + '<div style="display: flex; flex-direction: column; gap: 8px">' + gc
-    + '<div style="%s">Highlighted: the lines that moved · illustrative, from the same simulation as the drawings</div></div>' % CAPS
+    + '<div style="%s">Red pencil: the lines that moved · illustrative, from the same simulation as the drawings</div></div>' % CAPS
     + '</div>', '11')
 
 # 12 clay candelabra, the object
@@ -203,9 +229,9 @@ page('Parametric objects · clay candelabra', cols(
     tape('05A · CLAY CANDELABRA') + h2('A coral in clay, printed line by line')
     + p('I designed this candelabra parametrically in Grasshopper: nine branching tubes meant to evoke coral. It was printed in clay on our workshop’s 3D Potterbot 10 XL, from G-code made by a slicer built to my method, and then fired.')
     + mono('Grasshopper → Python slicer → G-code → 3D Potterbot 10 XL · Bezalel, Nov 2026'),
-    row(fig('1720f2c8fd0281e9701cab5ff5709f16', 'The fired clay candelabra on a plain backdrop: nine coral-like tubes branching from one rounded body', 390, 518,
+    row(fig('464bca60f4014eb3b7c5193cdd108bca', 'The fired clay candelabra on a plain backdrop: nine coral-like tubes branching from one rounded body', 337, 500,
             '<b><i>Clay candelabra</i></b> (2026; fired clay, 3D printed)', serif=True),
-        fig('ec47a7711a0f3301985553a5fa7cb266', 'The candelabra on a black dish, a yellow and a red candle burning in two of its tubes', 300, 453,
+        fig('ec47a7711a0f3301985553a5fa7cb266', 'The candelabra on a black dish, a yellow and a red candle burning in two of its tubes', 331, 500,
             'In use'))), '12')
 
 # 13 clay candelabra, the tests
@@ -213,11 +239,11 @@ CT = 228
 page('Parametric objects · clay candelabra tests', cols(
     tape('05B · CLAY CANDELABRA') + h2('Cura left strings. Test prints set the numbers.')
     + ol(['A ram pushes clay that compresses and answers late, so the Cura print strung and blobbed between the tubes',
-          'A 5 × 5 first-layer matrix (Z1.5–3.5mm × 90–150% clay) set the first layer at Z3.5mm',
-          'Four pairs of cylinders tested retraction at 1500, 2000, 3000, and 4000 units; 2500 sits between the two best',
+          'A 5x5 first-layer matrix (Z1.5–3.5mm × 90–150% clay) set the first layer at Z3.5mm',
+          'Four pairs of cylinders tested retraction at 1500, 2000, 3000, and 4000 units; 2500 sits between the two best outcomes',
           'A double-wall ring in flow bands of 100, 92, 85, and 78%: 100% squashed, 78% delaminated, so 88%']),
     row(fig('91682f6823b541c22b64cb4068c9e4b6', 'The first clay print sliced in Cura, strung with loose clay between the tubes', CT, 303, 'The Cura attempt'),
-        fig('45c64aa2240a0c4d38034020f5f54f1d', 'Twenty-five spiral first-layer pads on the print plate, five heights by five clay amounts', CT, 303, 'First-layer matrix'),
+        fig('0e0ccdbcce4fcd83fc0a228efc479d37', 'Twenty-five spiral first-layer pads on the print plate, five heights by five clay amounts', CT, 303, 'First-layer matrix'),
         fig('f1c427ce6ba9577c1ec772f33b5a4f7a', 'Double-wall clay ring beside a steel ruler, the lower-flow bands delaminated', CT, 303, 'Flow bands'), gap=18)), '13')
 
 # 14 clay candelabra, the slicer and the split
