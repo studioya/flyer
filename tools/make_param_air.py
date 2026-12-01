@@ -229,7 +229,7 @@ page('Parametric objects · clay candelabra', cols(
     tape('05A · CLAY CANDELABRA') + h2('A coral in clay, printed line by line')
     + p('I designed this candelabra parametrically in Grasshopper: nine branching tubes meant to evoke coral. It was printed in clay on our workshop’s 3D Potterbot 10 XL, from G-code made by a slicer built to my method, and then fired.')
     + mono('Grasshopper → Python slicer → G-code → 3D Potterbot 10 XL · Bezalel, Nov 2026'),
-    row(fig('ac5019c3284488a3f5a0e56de05eeb92', 'The fired clay candelabra on a plain backdrop: nine coral-like tubes branching from one rounded body', 337, 500,
+    row(fig('150fc7eabd7e47ca405e69eab63c9627', 'The fired clay candelabra on a plain backdrop: nine coral-like tubes branching from one rounded body', 337, 500,
             '<b><i>Clay candelabra</i></b> (2026; fired clay, 3D printed)', serif=True),
         fig('ec47a7711a0f3301985553a5fa7cb266', 'The candelabra on a black dish, a yellow and a red candle burning in two of its tubes', 331, 500,
             'In use'))), '12')
@@ -243,7 +243,7 @@ page('Parametric objects · clay candelabra tests', cols(
           'Four pairs of cylinders tested retraction at 1500, 2000, 3000, and 4000 units; 2500 sits between the two best outcomes',
           'A double-wall ring in flow bands of 100, 92, 85, and 78%: 100% squashed, 78% delaminated, so 88%']),
     row(fig('91682f6823b541c22b64cb4068c9e4b6', 'The first clay print sliced in Cura, strung with loose clay between the tubes', CT, 303, 'The Cura attempt'),
-        fig('0e0ccdbcce4fcd83fc0a228efc479d37', 'Twenty-five spiral first-layer pads on the print plate, five heights by five clay amounts', CT, 303, 'First-layer matrix'),
+        fig('d11914fe1b7c1ebbcb519c59fe381b17', 'Twenty-five spiral first-layer pads on the print plate, five heights by five clay amounts', CT, 303, 'First-layer matrix'),
         fig('f1c427ce6ba9577c1ec772f33b5a4f7a', 'Double-wall clay ring beside a steel ruler, the lower-flow bands delaminated', CT, 303, 'Flow bands'), gap=18)), '13')
 
 # 14 clay candelabra, the slicer and the split
