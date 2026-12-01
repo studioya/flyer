@@ -73,7 +73,7 @@ def page(title, body, num, foot='yardenamir.com'):
 
 # 02 terracotta, the object
 page('Parametric objects · terracotta', cols(
-    tape('01 · TERRACOTTA') + h2('A gradient planned in code, etched pot by pot')
+    tape('01A · TERRACOTTA') + h2('A gradient planned in code, etched pot by pot')
     + p('A rectangular grid loses more cells on each planter, so the column darkens toward its base.')
     + mono('random gradient etch.gh → Rhino → laser'),
     row(fig('abafa0ce6fde50fc6d9c13d1f4bf7242', 'Tall column of stacked terracotta planters, etched darker toward the base', 333, 500,
@@ -82,7 +82,7 @@ page('Parametric objects · terracotta', cols(
 
 # 03 terracotta, the process
 page('Parametric objects · terracotta process', cols(
-    tape('01 · TERRACOTTA') + h2('From a pencil sketch to a script')
+    tape('01B · TERRACOTTA') + h2('From a pencil sketch to a script')
     + ol(['Sketch: dense to sparse', 'The column, drawn', 'Random Reduce: each planter loses more cells than the one below', 'Fitted to the tapered planter in Rhino']),
     colm(fig('61b36811c546844e7d159b12fde9502e', 'The etch pattern in steps, from dense to sparse, as Random Reduce removes more cells', 691, 235, '03 Random Reduce'),
          row(fig('0d00e96f1a56ef21ea175dca0c845d02', 'Early pencil sketch of the gradient, dense to sparse', 143, 300, '01 Sketch'),
@@ -93,7 +93,7 @@ page('Parametric objects · terracotta process', cols(
 page('Parametric objects · woven seat',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 40px">'
     '<div style="display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: end">'
-    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('02 · WOVEN SEAT') + h2('A weave drawn in code, imperfect on purpose') + '</div>'
+    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('02A · WOVEN SEAT') + h2('A weave drawn in code, imperfect on purpose') + '</div>'
     '<div style="display: flex; flex-direction: column; gap: 14px; max-width: 520px">'
     + p('Warp and weft strips run over and under, then every crossing drifts slightly off true “to mimic the handmade”. A vector shape tells the weave where to skip, which is how a word hides in the pattern.')
     + mono('weave pattern v2.gh') + '</div></div>'
@@ -103,7 +103,7 @@ page('Parametric objects · woven seat',
 # 05 woven seat, the process
 W = 262
 page('Parametric objects · woven seat process', cols(
-    tape('02 · WOVEN SEAT') + h2('Four steps from a grid to a hidden word')
+    tape('02B · WOVEN SEAT') + h2('Four steps from a grid to a hidden word')
     + ol(['Warp and weft strips, laid flat', 'Over / under', 'Random deviation on every crossing', 'Inside a letter, the weft runs over every warp, so the letter shows as a skip']),
     '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, %dpx)); gap: 22px 28px">' % W
     + fig('69351890c0059276f5bdfb49b1b31129', 'Warp and weft strips, laid flat', W, W, '01 Strips, laid flat')
@@ -114,7 +114,7 @@ page('Parametric objects · woven seat process', cols(
 
 # 06 mashrabiya, the brief
 page('Parametric objects · mashrabiya brief', cols(
-    tape('03 · MASHRABIYA') + h2('Designed in conversation with AI, from one photograph')
+    tape('03A · MASHRABIYA') + h2('Designed in conversation with AI, from one photograph')
     + p('One photograph of a carved window from an 8th-century palace was the whole brief. I looked, compared against the photo, and named what was wrong; the AI rewrote the Python geometry and sent back a new drawing to judge. Eight rounds turned a generic star grid into the museum’s rosette, then into framed panels that read as one continuous screen.')
     + mono('Museum for Islamic Art, Jerusalem · Sept–Nov 2026 · Python (shapely + ezdxf) → DXF → CNC'),
     row(fig('dba5d49ce041cd0c8aec563ca7415e1b', 'Carved stucco window grille from Hisham’s Palace in a museum display', 373, 560,
@@ -130,7 +130,7 @@ steps = ['<b>01</b> Rebuilt from its symmetry, not traced → p6m grid, every cr
 page('Parametric objects · mashrabiya rounds',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 36px">'
     '<div style="display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 40px; align-items: end">'
-    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('03 · MASHRABIYA') + h2('One note, one new drawing, five times') + '</div>'
+    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('03B · MASHRABIYA') + h2('One note, one new drawing, five times') + '</div>'
     '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">THE SPLIT</div>' % MONO
     + '<div>The eye stayed mine: every decision was made by looking at a render against the photo. The AI did the maths: symmetry, offsets, spacing, and the DXF the CNC shop could cut.</div></div></div>'
     + row(*[crop(S5, 'Stage %d of the lattice motif' % (k + 1), CW, CH, 5, k, steps[k]) for k in range(5)], gap=24, align='flex-start')
@@ -138,7 +138,7 @@ page('Parametric objects · mashrabiya rounds',
 
 # 08 mashrabiya, fabrication
 page('Parametric objects · mashrabiya fabrication', cols(
-    tape('03 · MASHRABIYA') + h2('Cut as framed panels, read as one screen')
+    tape('03C · MASHRABIYA') + h2('Cut as framed panels, read as one screen')
     + ol(['The supplier had no 3m sheets, so framed panels were cut from one continuous field, with the seams on solid strips',
           'Glide symmetry: the panel pitch is 3.5 times the pattern unit (315.71mm), and the orientation alternates, so the stars read as one field',
           'Three joint positions scored side by side; I chose 20mm joints to match the reveal'], start=6)
@@ -150,7 +150,7 @@ page('Parametric objects · mashrabiya fabrication', cols(
 
 # 09 mashrabiya, installed
 page('Parametric objects · mashrabiya installed', cols(
-    tape('03 · MASHRABIYA') + h2('Installed')
+    tape('03D · MASHRABIYA') + h2('Installed')
     + p('Museum for Islamic Art, Jerusalem. The screens fill the gallery’s window niches, from the floor to the balcony.')
     + mono('1 Nov 2026'),
     row(fig('91f6e09dfa291dba0c72ede27fdca785', 'View down the gallery from above, lattice screens along the upper wall', 300, 533, 'Balcony, 17 Nov'),
@@ -160,7 +160,7 @@ page('Parametric objects · mashrabiya installed', cols(
 
 # 10 G-code muddler, the object
 page('Parametric objects · G-code muddler', cols(
-    tape('04 · G-CODE MUDDLER') + h2('Rewriting G-code until a bowl becomes a nest')
+    tape('04A · G-CODE MUDDLER') + h2('Rewriting G-code until a bowl becomes a nest')
     + p('A script reads the G-code, shifts the X and Y of each G1 move by a variable amount, and jitters the print order within each layer. The printer follows the new file faithfully, and a clean bowl comes out as a nest.')
     + mono('corrupt gcode / gcode_gh · 2022'),
     row(fig('3db00a7212eb9981448d5d7b7a4fde84', 'Two white 3D-printed bowls on dark felt: a clean bowl with smooth rings, and its muddled twin, tangled like a nest', 685, 414, '<b><i>G-code muddler</i></b> (2022; 3D printed) · the clean bowl and the same file, muddled', serif=True))), '10')
@@ -177,7 +177,7 @@ gc = gc.replace('rgba(180, 89, 58, 0.14)', 'rgba(229, 50, 43, 0.10)')
 SV = 172
 page('Parametric objects · G-code muddler process',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
-    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('04 · G-CODE MUDDLER') + h2('Same lines, shifted and reordered') + '</div>'
+    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('04B · G-CODE MUDDLER') + h2('Same lines, shifted and reordered') + '</div>'
     + row(fig('109f07e6c6b71c73c5ffc718dd68ecb3', 'Toolpath of one layer', SV, SV, '01 Toolpath, one layer'),
           fig('fd38bac3c8cd1611bf8bb55f572e14e3', 'The toolpath with shifted coordinates', SV, SV, '02 Shift coordinates'),
           fig('74951e8f5e563899bfdc878ef9291ac3', 'The toolpath with jittered print order', SV, SV, '03 Jitter print order'),
@@ -189,7 +189,7 @@ page('Parametric objects · G-code muddler process',
 
 # 12 clay candelabra, the object
 page('Parametric objects · clay candelabra', cols(
-    tape('05 · CLAY CANDELABRA') + h2('A coral in clay, printed line by line')
+    tape('05A · CLAY CANDELABRA') + h2('A coral in clay, printed line by line')
     + p('I designed this candelabra parametrically in Grasshopper: nine branching tubes meant to evoke coral. It was printed in clay on our workshop’s 3D Potterbot 10 XL, from G-code made by a slicer built to my method, and then fired.')
     + mono('Grasshopper → Python slicer → G-code → 3D Potterbot 10 XL · Bezalel, Nov 2026'),
     row(fig('1720f2c8fd0281e9701cab5ff5709f16', 'The fired clay candelabra on a plain backdrop: nine coral-like tubes branching from one rounded body', 390, 518,
@@ -200,7 +200,7 @@ page('Parametric objects · clay candelabra', cols(
 # 13 clay candelabra, the tests
 CT = 228
 page('Parametric objects · clay candelabra tests', cols(
-    tape('05 · CLAY CANDELABRA') + h2('Cura left strings. Test prints set the numbers.')
+    tape('05B · CLAY CANDELABRA') + h2('Cura left strings. Test prints set the numbers.')
     + ol(['A ram pushes clay that compresses and answers late, so the Cura print strung and blobbed between the tubes',
           'A 5 × 5 first-layer matrix (Z1.5–3.5mm × 90–150% clay) set the first layer at Z3.5mm',
           'Four pairs of cylinders tested retraction at 1500, 2000, 3000, and 4000 units; 2500 sits between the two best',
@@ -213,7 +213,7 @@ page('Parametric objects · clay candelabra tests', cols(
 page('Parametric objects · clay candelabra slicer',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
     '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
-    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('05 · CLAY CANDELABRA') + h2('My method, Claude’s code') + '</div>'
+    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('05C · CLAY CANDELABRA') + h2('My method, Claude’s code') + '</div>'
     '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">THE SPLIT</div>' % MONO
     + '<div>Claude wrote the slicer, and I told it how. Claude is not a design or a fabrication expert, so the method came from me: one continuous line per layer, hidden corbels under the crotches, retracting while still wiping along the wall, and a test print behind every number.</div></div></div>'
     + row(fig('1fa3f7ef0c483bb716756dc57f8fa72c', 'Section drawn from the G-code: walls in ink, support cylinders as open beads, hatched corbels at the crotches', 502, 385,
@@ -224,7 +224,7 @@ page('Parametric objects · clay candelabra slicer',
 
 # 15 moire lampshade, the object
 page('Parametric objects · moiré lampshade', cols(
-    tape('06 · MOIRÉ LAMPSHADE') + h2('A moiré you turn by hand')
+    tape('06A · MOIRÉ LAMPSHADE') + h2('A moiré you turn by hand')
     + p('Two printed cylinders sit on an IKEA FADO lamp base, one inside the other. The inner one is clear PLA with coloured stripes on its inside face; the outer one has fine ribs on its outside. Turn the outer cylinder and the two sets of lines interfere, so a moiré moves through the light.')
     + mono('In development · Snapmaker U1, four heads · Python → G-code, no slicer · Nov 2026'),
     row(fig('bc647944010997040162d798d156d32b', 'A printed test arc held against a lit lamp, its diagonal stripes glowing through the clear wall', 400, 471,
@@ -236,7 +236,7 @@ page('Parametric objects · moiré lampshade', cols(
 page('Parametric objects · moiré lampshade pattern',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
     '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
-    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('06 · MOIRÉ LAMPSHADE') + h2('Two patterns from one seed') + '</div>'
+    '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('06B · MOIRÉ LAMPSHADE') + h2('Two patterns from one seed') + '</div>'
     '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">THE SPLIT</div>' % MONO
     + '<div>Claude wrote the generator, and I told it how. Claude is not a design or a fabrication expert, so the method came from me: both patterns drawn from one seed and written straight to G-code, the filament swapped inside each layer, and every stripe end softened into a ramp that never overlaps its neighbour.</div></div></div>'
     + fig('d9dd9684a5a663d592995da3fcaa23d5', 'Three panels: the inner stripes, the outer ribs, and both nested, where the moiré appears', 1011, 339,
@@ -245,7 +245,7 @@ page('Parametric objects · moiré lampshade pattern',
 
 # 17 moire lampshade, fit and test
 page('Parametric objects · moiré lampshade fit and test', cols(
-    tape('06 · MOIRÉ LAMPSHADE') + h2('Fitting the base, softening the ends')
+    tape('06C · MOIRÉ LAMPSHADE') + h2('Fitting the base, softening the ends')
     + ol(['I modelled the FADO channel in Rhino; the foot follows it with a 45° cone and a 1mm floor plate',
           'The first 50mm test rings split at the foot and at the lid, so the foot got thicker and the lid got a 2.5mm fillet',
           'Rib ends became ramps of 0.8–2.8mm, drifting with height, so the edges soften instead of stepping',
