@@ -140,7 +140,7 @@ page('Parametric objects · mashrabiya rounds',
 page('Parametric objects · mashrabiya fabrication', cols(
     tape('03C · MASHRABIYA') + h2('Cut as framed panels, read as one screen')
     + ol(['The screen was taller than any sheet, so it was divided into framed panels cut from one continuous field, with the seams on solid strips',
-          'Glide symmetry: the panel pitch is 3.5 times the pattern unit (315.71mm), and the orientation alternates, so the stars read as one field',
+          'At first every panel showed its stars the same way, so the seams broke the pattern. Each panel is three and a half pattern repeats tall (one repeat is 315.71mm), so flipping every other panel lines the stars up across the seams, and the screen reads as one field',
           'Three joint positions scored side by side; I chose 20mm joints to match the reveal'], start=6)
     + mono('19mm white PVC, CNC · installed 1 Nov 2026', rule=False),
     row(fig('b0d059bf0cb489b537117a937f7b8b3c', 'Final cutting file: five panels stacked in a tall niche', 78, 552, '<b>06–07</b> DXF'),
