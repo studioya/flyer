@@ -135,9 +135,9 @@ HE = {
  'A 5x5 first-layer matrix (Z1.5–3.5mm × 90–150% clay) set the first layer at Z3.5mm':
    'מטריצת שכבה ראשונה של %s (%s) קבעה את השכבה הראשונה ב־%s' % (B('5x5'), B('Z1.5–3.5mm × 90–150%'), B('Z3.5mm')),
  'Four pairs of cylinders tested retraction at 1500, 2000, 3000, and 4000 units; 2500 sits between the two best outcomes':
-   'בארבעה זוגות גלילים נבדקה נסיגה של 1500, 2000, 3000 ו־4000 יחידות; 2500 נמצא בין שתי התוצאות הטובות ביותר',
+   'בארבעה זוגות גלילים נבדקה נסיגה של 1500, 2000, 3000, ו־4000 יחידות; 2500 נמצא בין שתי התוצאות הטובות ביותר',
  'A double-wall ring in flow bands of 100, 92, 85, and 78%: 100% squashed, 78% delaminated, so 88%':
-   'טבעת בדופן כפולה ברצועות זרימה של 100, 92, 85 ו־%s: %s נמעך, %s התפרק לשכבות, ולכן %s' % (B('78%'), B('100%'), B('78%'), B('88%')),
+   'טבעת בדופן כפולה ברצועות זרימה של 100, 92, 85, ו־%s: %s נמעך, %s התפרק לשכבות, ולכן %s' % (B('78%'), B('100%'), B('78%'), B('88%')),
  'The first clay print sliced in Cura, strung with loose clay between the tubes': 'הדפסת החימר הראשונה, שהוכנה ב־Cura, עם חוטי חימר רופפים בין הצינורות',
  'Twenty-five spiral first-layer pads on the print plate, five heights by five clay amounts': 'עשרים וחמש רפידות ספירליות של שכבה ראשונה על משטח ההדפסה, חמישה גבהים על חמש כמויות חימר',
  'Double-wall clay ring beside a steel ruler, the lower-flow bands delaminated': 'טבעת חימר בדופן כפולה ליד סרגל פלדה, הרצועות בזרימה נמוכה התפרקו לשכבות',
@@ -148,7 +148,7 @@ HE = {
    'את הסלייסר כתב Claude, ואני אמרתי לו איך. הוא אינו מומחה לעיצוב או לייצור, ולכן השיטה באה ממני: קו רציף אחד לכל שכבה, זיזים נסתרים מתחת להסתעפויות, נסיגה תוך כדי ניגוב לאורך הדופן, והדפסת ניסוי מאחורי כל מספר.',
  'Section drawn from the G-code: walls in ink, support cylinders as open beads, hatched corbels at the crotches': 'חתך ששורטט מתוך ה־%s: דפנות בדיו, גלילי תמיכה כחרוזים פתוחים, זיזים מקווקווים בהסתעפויות' % GC,
  'Section through the G-code: support cylinders and hatched corbels': 'חתך דרך ה־%s: גלילי תמיכה וזיזים מקווקווים' % GC,
- 'Layer 30 from above: double outer wall with fuzzy skin, support cylinders, and corbels joined into one line': 'שכבה 30 מלמעלה: דופן חיצונית כפולה עם מעטפת מחוספסת, גלילי תמיכה וזיזים שמחוברים לקו אחד',
+ 'Layer 30 from above: double outer wall with fuzzy skin, support cylinders, and corbels joined into one line': 'שכבה 30 מלמעלה: דופן חיצונית כפולה עם מעטפת מחוספסת, גלילי תמיכה, וזיזים שמחוברים לקו אחד',
  'Layer 30, one continuous line · 2.5mm lines, 1.8mm layers, 88% flow': 'שכבה 30, קו רציף אחד · קווים של %s, שכבות של %s, זרימה של %s' % (B('2.5mm'), B('1.8mm'), B('88%')),
  # 15 moire
  'A moiré you turn by hand': 'מוארה שמסובבים ביד',
@@ -178,7 +178,7 @@ HE = {
  'One layer from above: fixed 45° ends, then soft ramps and the rule': 'שכבה אחת מלמעלה: קצוות קבועים של %s, ואחר כך שיפועים רכים והכלל' % B('45°'),
  'before: fixed 45° ends': 'לפני: קצוות קבועים של \u200e45°\u200e', 'after: ramps that drift': 'אחרי: שיפועים שנודדים',
  '30 × 28mm, seen from outside · inner, middle, outer line': '\u200e30 × 28mm\u200e, מבט מבחוץ · קו פנימי, אמצעי, חיצוני',
- 'The total effect, before and after · illustrative, drawn to the generator’s dimensions, range, and drift': 'האפקט הכולל, לפני ואחרי · להמחשה, משורטט לפי המידות, הטווח והנדידה של המחולל',
+ 'The total effect, before and after · illustrative, drawn to the generator’s dimensions, range, and drift': 'האפקט הכולל, לפני ואחרי · להמחשה, משורטט לפי המידות, הטווח, והנדידה של המחולל',
  # footer
  'yardenamir.com': 'yardenamir.com',
 }
@@ -187,7 +187,7 @@ HE = {
 COVER = {
  'PORTFOLIO 02 / 03 · PARAMETRIC OBJECTS': 'תיק עבודות %s · חפצים פרמטריים' % B('02 / 03'),
  'Grasshopper and Python scripts that encode pattern, randomness, and meaning into made things, shown step by step.':
-   'סקריפטים ב־Grasshopper וב־Python שמקודדים דוגמה, אקראיות ומשמעות בחפצים, שלב אחר שלב.',
+   'סקריפטים ב־Grasshopper וב־Python שמקודדים דוגמה, אקראיות, ומשמעות בחפצים, שלב אחר שלב.',
  'Terracotta etch': 'צריבה בטרקוטה', 'Woven seat': 'מושב קלוע', 'Mashrabiya screens · museum commission': 'מחיצות משרביה · הזמנה של מוזיאון',
  'G-code muddler': 'מבלבל %s' % GC, 'Clay candelabra': 'פמוט חימר', 'Moiré lampshade · in development': 'אהיל מוארה · בפיתוח',
  'Yarden Amir': 'ירדן עמיר', 'YARDEN AMIR': 'ירדן עמיר', 'PARAMETRIC OBJECTS': 'חפצים פרמטריים',

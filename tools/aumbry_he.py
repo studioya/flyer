@@ -27,9 +27,9 @@ T = {
  # 02 the original
  '01 · THE ORIGINAL': '01 · המקור', 'The honoured ancestor of the cupboard': 'האב הקדמון המכובד של הארון',
  'Today an aumbry is a church cupboard for sacred vessels. In the 1400s and 1500s it was just as common in homes, as a locked store for food. The church sanctified its form; outside the church it kept evolving, into the pantry, the kitchen cabinet, and the bookcase.':
-   'היום אמברי הוא ארון כנסייה לכלי קודש. במאות ה־15 וה־16 הוא היה נפוץ באותה מידה בבתים, כארון נעול לאחסון מזון. הכנסייה קידשה את צורתו; מחוץ לכנסייה הוא המשיך להתפתח, למזווה, לארון המטבח ולכוננית הספרים.',
+   'היום אמברי הוא ארון כנסייה לכלי קודש. במאות ה־15 וה־16 הוא היה נפוץ באותה מידה בבתים, כארון נעול לאחסון מזון. הכנסייה קידשה את צורתו; מחוץ לכנסייה הוא המשיך להתפתח, למזווה, לארון המטבח, ולכוננית הספרים.',
  'Its front is pierced with Gothic tracery, and not only for ornament: the openings ventilate the case, with cloth fixed behind them against insects. The joinery is basic: rabbets, dados, and nails.':
-   'חזיתו מחוררת בעיטורי סבכה גותיים, ולא רק לנוי: הפתחים מאווררים את הארון, ומאחוריהם מתוח בד נגד חרקים. החיבורים פשוטים: מדרגות, חריצים ומסמרים.',
+   'חזיתו מחוררת בעיטורי סבכה גותיים, ולא רק לנוי: הפתחים מאווררים את הארון, ומאחוריהם מתוח בד נגד חרקים. החיבורים פשוטים: מדרגות, חריצים, ומסמרים.',
  'My starting point was furniture maker and historian Christopher Schwarz’s build of a c.&nbsp;1490 aumbry in':
    'נקודת המוצא שלי הייתה האמברי מסביבות 1490 שבנה כריסטופר שוורץ, נגר והיסטוריון רהיטים, בספרו',
  'The Anarchist’s Design Book': B('The Anarchist’s Design Book'),
@@ -64,7 +64,7 @@ T = {
  '04 · AUMBRY 2.0 · 2025': '04 · %s · 2025' % B('AUMBRY 2.0'), 'From proposal to cutting files': 'מהצעה לקובצי חיתוך',
  'Side panels drawn for a ShopBot CNC, then milled': 'לוחות הצד: שרטוט ל־%s, ואחר כך כרסום' % B('ShopBot CNC'),
  'In 2025 the proposal became a set of machine files. The tracery that Schwarz cuts with a drill, chisel, and rasps is drawn as nested pockets, each a step deeper, so the router leaves the terraces that read as Gothic carving.':
-   'ב־2025 ההצעה הפכה לקובצי מכונה. הסבכה ששוורץ חותך במקדחה, במפסלת ובפצירות משורטטת ככיסים זה בתוך זה, כל אחד עמוק במדרגה אחת מקודמו, והכרסום משאיר מדרגות שנראות כמו גילוף גותי.',
+   'ב־2025 ההצעה הפכה לקובצי מכונה. הסבכה ששוורץ חותך במקדחה, במפסלת, ובפצירות משורטטת ככיסים זה בתוך זה, כל אחד עמוק במדרגה אחת מקודמו, והכרסום משאיר מדרגות שנראות כמו גילוף גותי.',
  'cut through, 20mm': 'חיתוך מלא, %s' % B('20mm'), '10mm pocket': 'כיס %s' % B('10mm'), '6mm pocket': 'כיס %s' % B('6mm'),
  '3mm pocket': 'כיס %s' % B('3mm'), '2mm pocket': 'כיס %s' % B('2mm'),
  'PANEL': 'לוח', 'MACHINE': 'מכונה', '1305 × 328 × 20mm': B('1305 × 328 × 20mm'),
