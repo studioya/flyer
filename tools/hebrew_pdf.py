@@ -91,8 +91,6 @@ def hebrew(h, n):
     h = h.replace('Lasers ×<br>Ceramics', 'לייזר ×<br>קרמיקה')
     # mirror explicit alignment
     h = h.replace('text-align: right', 'text-align: @@').replace('text-align: left', 'text-align: right').replace('text-align: @@', 'text-align: left')
-    # table cells start at the right edge of their column, so each column reads under its own heading
-    h = re.sub(r'(<t[hd] style="[^"]*)text-align: left', r'\1text-align: right', h)
     # the page root reads right to left
     h = h.replace('<div style="width: 1123px; height: 794px;', '<div dir="rtl" lang="he" style="width: 1123px; height: 794px;', 1)
     missing = []
