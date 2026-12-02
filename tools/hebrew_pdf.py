@@ -48,7 +48,7 @@ T = {  # English text node -> Hebrew
  '06 · TABLEWARE': '06 · כלי שולחן', 'Porcelain: etched, not glazed': 'פורצלן: צרוב, לא מזוגג',
  'For porcelain I chose not to glaze. I etched the motif into the clay before firing, so the grooves could take the cobalt.':
    'בפורצלן בחרתי לא לזגג. צרבתי את המוטיב בחימר לפני השריפה, כדי שהחריצים יספגו את הקובלט.',
- 'Soup dish': 'צלחת מרק', '(2023; porcelain &amp; cobalt)': '(2023; פורצלן וקובלט)', 'Plate and cups': 'צלחת וכוסות',
+ 'Soup dish': 'צלחת מרק', '(2023; porcelain &amp; cobalt)': '(2023; פורצלן וקובלט)', 'Plate and cups': 'צלחת וכוסות', 'Soup dish, plate, and cups': 'צלחת מרק, צלחת, וכוסות',
  '07 · UP CLOSE': '07 · מקרוב', 'Digital patterns that read as handmade': 'דגמים דיגיטליים שנראים כמו עבודת יד',
  'Plate, detail': 'צלחת, פרט', '(2023; unglazed porcelain)': '(2023; פורצלן לא מזוגג)', 'Soup dish, detail': 'צלחת מרק, פרט',
  '08 · EXHIBITION': '08 · תערוכה', 'Shown together, MDes graduate show': 'הכול יחד, בתערוכת הגמר של התואר השני',
