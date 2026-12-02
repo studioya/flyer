@@ -2,7 +2,8 @@
 """Flyer v14 (from v13): no kicker line on the share image; the page scrolls while a shape is being
 adjusted (only a touch that starts on a shape, a handle or a free-drawn line holds the page still;
 a tap on empty sheet places the shape, a swipe scrolls); shapes cannot be scaled below 150px across, and they start at that size or larger.
-The gantry layer is pinned to the screen (position: fixed), so it rides the scroll with no lag.
+The gantry layer is pinned to the screen (position: fixed), so it rides the scroll with no lag, and a shape not yet cut
+rides along with it: scrolling moves it to a new place on the flyer instead of leaving it behind.
 Usage: make_v14.py  (edits v14e/index.html and v14h/index.html in place, copied from v13)."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -68,5 +69,23 @@ for lang in ('e', 'h'):
             "    { const vtop = g.viewTop(), vh = innerHeight, sr = stage.getBoundingClientRect();\n"
             "      rig.style.left = sr.left + 'px'; rig.setAttribute('height', vh); rig.setAttribute('viewBox', '0 0 ' + g.W + ' ' + vh);\n"
             "      rig.innerHTML = '<g transform=\"translate(0,' + (-vtop).toFixed(1) + ')\">' + r + '</g>'; }")
+    # 5. the contour rides with the gantry: while a shape is being placed, scrolling carries it along, so it
+    #    keeps its place on the screen under the machine. It is drawn in the gantry's screen-fixed layer.
+    h = rep(h, "    o += uncut.map((s, i) =>", "    let cont = uncut.map((s, i) =>")
+    h = rep(h, "    if (ab) o += '<rect x=\"' + (ab[0] - 6)", "    if (ab) cont += '<rect x=\"' + (ab[0] - 6)")
+    h = rep(h, "    const cur = st.cur;\n", "    if (mode !== 'draw') { o += cont; cont = ''; }\n    const cur = st.cur;\n")
+    h = rep(h, "translate(0,' + (-vtop).toFixed(1) + ')\">' + r + '</g>'; }", "translate(0,' + (-vtop).toFixed(1) + ')\">' + cont + r + '</g>'; }")
+    h = rep(h, "addEventListener('scroll', () => { if (g.mode === 'draw') draw(); }, { passive: true });",
+            "let lastTop = g.viewTop();\n"
+            "addEventListener('scroll', () => {\n"
+            "  const vt = g.viewTop(), dy = vt - lastTop; lastTop = vt;\n"
+            "  if (g.mode !== 'draw') return;\n"
+            "  // shapes not yet cut travel with the screen: same place under the gantry, new place on the flyer\n"
+            "  if (dy && !g.drag && !g.state.cur) {\n"
+            "    Object.keys(g.groups || {}).map(Number).filter((gid) => g.groupBox(gid)).forEach((gid) => { const gr = g.groups[gid]; gr.cy = Math.max(4, Math.min(g.H - 4, gr.cy + dy)); g.setGroup(gid); });\n"
+            "    g.state.strokes.forEach((s) => { if (!s.cut && s.gid == null) s.pts = s.pts.map((p) => g.clampP([p[0], p[1] + dy])); });\n"
+            "  }\n"
+            "  draw();\n"
+            "}, { passive: true });")
     open(f, 'w').write(h)
     print('v14' + lang, 'ok')
