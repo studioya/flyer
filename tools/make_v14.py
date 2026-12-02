@@ -87,5 +87,8 @@ for lang in ('e', 'h'):
             "  }\n"
             "  draw();\n"
             "}, { passive: true });")
+    # 6. a cut piece carries a copy of the page that reaches past the screen's edges; clipped to the sheet, it can no
+    #    longer widen the page, which made phones zoom out (the dock looked rescaled) after a cut
+    h = rep(h, "#pieces{position:absolute;inset:0;z-index:3;pointer-events:none}", "#pieces{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:clip}")
     open(f, 'w').write(h)
     print('v14' + lang, 'ok')
