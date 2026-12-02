@@ -26,7 +26,7 @@ T = {  # English text node -> Hebrew
  'Hatch interval': 'מרווח קווים', 'Firing stage': 'שלב השריפה', 'before / after bisque': 'לפני / אחרי ביסקוויט',
  'First trials · porcelain fired at 1000° and 1200° · 20–60mm/s at 30–32% power':
    'ניסיונות ראשונים · פורצלן שנשרף ב־%s וב־%s · %s בעוצמה של %s' % (B('1000°'), B('1200°'), B('20–60mm/s'), B('30–32%')),
- '02 · MATRIX': '02 · מטריצה', 'Speed × power × focus': '<span style="white-space: nowrap">מהירות × עוצמה ×</span><br>מיקוד',
+ '02 · MATRIX': '02 · מטריצה', 'Speed × power × focus': 'מהירות ×<br>עוצמה ×<br>מיקוד',
  'One matrix per tile': 'מטריצה אחת לכל אריח', 'Hatch density varies tile to tile': 'צפיפות הקווים משתנה מאריח לאריח',
  'Same settings, etched before and after firing': 'אותן הגדרות, צריבה לפני השריפה ואחריה', 'Clay body: SM0.5': 'סוג החימר: SM0.5',
  'BEFORE FIRING': 'לפני השריפה', 'AFTER BISQUE': 'אחרי ביסקוויט',
