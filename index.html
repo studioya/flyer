@@ -43,7 +43,7 @@ button,#warn{-webkit-tap-highlight-color:transparent}
 #ov,#rig{position:absolute;left:0;top:0;display:block;overflow:visible}
 #ov{z-index:2;pointer-events:none}
 #pieces{position:absolute;inset:0;z-index:3;pointer-events:none}
-#rig{z-index:6;pointer-events:none}
+#rig{z-index:6;pointer-events:none;position:fixed;top:0}
 .piece{position:absolute;left:0;top:0;filter:drop-shadow(0 6px 7px rgba(38,36,34,.38)) drop-shadow(0 1px 1px rgba(38,36,34,.3));will-change:transform}
 #lid{position:fixed;inset:0;z-index:7;pointer-events:none;perspective:1600px;perspective-origin:50% 0;display:none}
 #lid .frame{position:absolute;inset:0;transform-origin:50% 0;border:solid #2B2927;border-width:30px 16px calc(118px + env(safe-area-inset-bottom));box-shadow:inset 0 0 0 1px #4E4B46,0 24px 50px rgba(0,0,0,.45)}
@@ -925,7 +925,7 @@ class Game {
     this.state.strokes = this.state.strokes.filter((s) => s.cut);
     Object.keys(this.groups).forEach((k) => { if (!this.groupBox(Number(k))) delete this.groups[k]; });
     const gid = ++this.gseq;
-    this.groups[gid] = { type: this.sel || 'rosette', cx: p[0], cy: p[1], s: ({ tracery: 56, mark: 50, medallion: 60, egg: 50, honeycomb: 58, dovetail: 62 })[this.sel || 'rosette'] || 52, rot: 0 };
+    this.groups[gid] = { type: this.sel || 'rosette', cx: p[0], cy: p[1], s: ({ tracery: 91, mark: 82, medallion: 98, egg: 75, honeycomb: 95, dovetail: 101 })[this.sel || 'rosette'] || 85, rot: 0 };
     this.active = gid; this.setGroup(gid);
     draw();
   }
@@ -937,7 +937,7 @@ class Game {
     const p = this.pt(e), gr = this.groups[d.gid];
     if (d.kind === 'move') { gr.cx = p[0] - d.ox; gr.cy = p[1] - d.oy; }
     else if (d.kind === 'rot') gr.rot = d.r0 + Math.atan2(p[1] - gr.cy, p[0] - gr.cx) - d.a0;
-    else { const f = Math.hypot(p[0] - gr.cx, p[1] - gr.cy) / Math.max(10, d.d0); const ext = gr.type === 'merged' ? Math.max(...[].concat(...gr.base.map((q) => q.pts)).map((q) => Math.max(Math.abs(q[0]), Math.abs(q[1])))) * 2 : 2; const lim = gr.type === 'merged' ? [100 / ext, 3] : [100 / 2, 150]; gr.s = gr.type === 'merged' ? Math.max(lim[0], Math.min(lim[1], d.s0 * f)) : Math.max(lim[0], Math.min(lim[1], d.s0 * f)); }
+    else { const f = Math.hypot(p[0] - gr.cx, p[1] - gr.cy) / Math.max(10, d.d0); const ext = gr.type === 'merged' ? Math.max(...[].concat(...gr.base.map((q) => q.pts)).map((q) => Math.max(Math.abs(q[0]), Math.abs(q[1])))) * 2 : 2; const lim = gr.type === 'merged' ? [150 / ext, 3] : [150 / 2, 150]; gr.s = gr.type === 'merged' ? Math.max(lim[0], Math.min(lim[1], d.s0 * f)) : Math.max(lim[0], Math.min(lim[1], d.s0 * f)); }
     this.setGroup(d.gid); draw();
   }
   onUp() { if (this.pending) { const q = this.pending.p; this.pending = null; if (this.mode === 'draw') this.place(q); return; } if (this.state.cur) return this.freeUp(); const d = this.drag; this.drag = null; if (d) draw(); }
@@ -1625,7 +1625,9 @@ function draw() {
         r += '<circle cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="' + (3 + 10 * k).toFixed(1) + '" fill="rgba(214,208,196,' + op.toFixed(3) + ')"/>';
       });
     }
-    rig.innerHTML = r;
+    { const vtop = g.viewTop(), vh = innerHeight, sr = stage.getBoundingClientRect();
+      rig.style.left = sr.left + 'px'; rig.setAttribute('height', vh); rig.setAttribute('viewBox', '0 0 ' + g.W + ' ' + vh);
+      rig.innerHTML = '<g transform="translate(0,' + (-vtop).toFixed(1) + ')">' + r + '</g>'; }
     // ---- dock
     const n = uncut.length;
     let hint = '';
@@ -1688,7 +1690,7 @@ document.querySelectorAll('.shp').forEach((b) => b.addEventListener('click', () 
   const gid = g.active && g.groups && g.groups[g.active] && g.groupBox(g.active) ? g.active : null;
   if (gid && g.mode === 'draw') {
     const gr = g.groups[gid];
-    gr.type = g.sel; gr.s = ({ tracery: 56, mark: 50, medallion: 60, egg: 50, honeycomb: 58, dovetail: 62 })[g.sel] || 52; gr.rot = 0; delete gr.base;
+    gr.type = g.sel; gr.s = ({ tracery: 91, mark: 82, medallion: 98, egg: 75, honeycomb: 95, dovetail: 101 })[g.sel] || 85; gr.rot = 0; delete gr.base;
     g.setGroup(gid);
   } else g.active = null;
   draw();

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Flyer v14 (from v13): no kicker line on the share image; the page scrolls while a shape is being
 adjusted (only a touch that starts on a shape, a handle or a free-drawn line holds the page still;
-a tap on empty sheet places the shape, a swipe scrolls); shapes cannot be scaled below 100px across.
+a tap on empty sheet places the shape, a swipe scrolls); shapes cannot be scaled below 150px across, and they start at that size or larger.
+The gantry layer is pinned to the screen (position: fixed), so it rides the scroll with no lag.
 Usage: make_v14.py  (edits v14e/index.html and v14h/index.html in place, copied from v13)."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MIN_PX = 100  # smallest a shape may be, longest side in CSS px
+MIN_PX = 150  # smallest a shape may be, longest side in CSS px
 
 def rep(h, a, b, n=1):
     assert h.count(a) == n, (a[:90], h.count(a)); return h.replace(a, b)
@@ -51,7 +52,21 @@ for lang in ('e', 'h'):
     # 3. a smallest size for shapes
     h = rep(h, "else { const f = Math.hypot(p[0] - gr.cx, p[1] - gr.cy) / Math.max(10, d.d0); const lim = gr.type === 'merged' ? [0.3, 3] : [18, 150];",
             "else { const f = Math.hypot(p[0] - gr.cx, p[1] - gr.cy) / Math.max(10, d.d0); const ext = gr.type === 'merged' ? Math.max(...[].concat(...gr.base.map((q) => q.pts)).map((q) => Math.max(Math.abs(q[0]), Math.abs(q[1])))) * 2 : 2; const lim = gr.type === 'merged' ? [%d / ext, 3] : [%d / 2, 150];" % (MIN_PX, MIN_PX))
-    # no shape may start below the minimum either (scale s is half the longest side)
-    h = rep(h, 'egg: 46,', 'egg: %d,' % (MIN_PX // 2), 2)  # placing a shape and swapping it from the tray
+    # no shape may start below the minimum either (scale s is half the longest side); the old starting sizes
+    # are scaled up together so their differences stay, with none below the minimum
+    START = { 'tracery': 56, 'mark': 50, 'medallion': 60, 'egg': 46, 'honeycomb': 58, 'dovetail': 62 }
+    k = (MIN_PX / 2) / min(START.values())
+    old = "({ tracery: 56, mark: 50, medallion: 60, egg: 46, honeycomb: 58, dovetail: 62 })"
+    new = "({ " + ", ".join("%s: %d" % (n, round(v * k)) for n, v in START.items()) + " })"
+    h = rep(h, old, new, 2)  # placing a shape and swapping it from the tray
+    h = rep(h, "[this.sel || 'rosette'] || 52, rot: 0 };", "[this.sel || 'rosette'] || %d, rot: 0 };" % round(52 * k))
+    h = rep(h, "[g.sel] || 52; gr.rot = 0;", "[g.sel] || %d; gr.rot = 0;" % round(52 * k))
+    # 4. the gantry rides the scroll: its layer is fixed to the screen and drawn in screen coordinates,
+    #    so the browser moves it with the page instead of a redraw one frame behind
+    h = rep(h, "#rig{z-index:6;pointer-events:none}", "#rig{z-index:6;pointer-events:none;position:fixed;top:0}")
+    h = rep(h, "    rig.innerHTML = r;",
+            "    { const vtop = g.viewTop(), vh = innerHeight, sr = stage.getBoundingClientRect();\n"
+            "      rig.style.left = sr.left + 'px'; rig.setAttribute('height', vh); rig.setAttribute('viewBox', '0 0 ' + g.W + ' ' + vh);\n"
+            "      rig.innerHTML = '<g transform=\"translate(0,' + (-vtop).toFixed(1) + ')\">' + r + '</g>'; }")
     open(f, 'w').write(h)
     print('v14' + lang, 'ok')
