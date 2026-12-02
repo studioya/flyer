@@ -14,7 +14,7 @@ T = {
  'PORTFOLIO 03 / 03&nbsp;·': 'תיק עבודות %s&nbsp;·' % B('03 / 03'),
  'HISTORICAL CRAFT → DESIGN PROPOSAL': 'מלאכה היסטורית ← הצעה עיצובית',
  'A late-medieval food cupboard, redesigned for digital fabrication: each hand-made feature of the original answered by its machine-age counterpart.':
-   'ארון מזון מסוף ימי הביניים, בעיצוב מחדש לייצור דיגיטלי: כל פרט בעבודת יד במקור נענה בפרט המקביל לו מעידן המכונה.',
+   'ארון מזון מסוף ימי הביניים, שעוצב מחדש לייצור דיגיטלי: לכל פרט שנעשה במקור ביד יש מקבילה מעידן המכונה.',
  'The original': 'המקור', 'The concept': 'הקונספט', 'Four translations': 'ארבעה תרגומים',
  'Aumbry 2.0: toward production': '%s: לקראת ייצור' % B('Aumbry 2.0'),
  'Proposal for Jerusalem Design Week 2024 · developed for CNC, 2025': 'הצעה לשבוע העיצוב ירושלים 2024 · פותח ל־CNC, 2025',
@@ -27,31 +27,31 @@ T = {
  # 02 the original
  '01 · THE ORIGINAL': '01 · המקור', 'The honoured ancestor of the cupboard': 'האב הקדמון המכובד של הארון',
  'Today an aumbry is a church cupboard for sacred vessels. In the 1400s and 1500s it was just as common in homes, as a locked store for food. The church sanctified its form; outside the church it kept evolving, into the pantry, the kitchen cabinet, and the bookcase.':
-   'היום אמברי הוא ארון כנסייה לכלי קודש. במאות ה־15 וה־16 הוא היה נפוץ באותה מידה בבתים, כמחסן נעול למזון. הכנסייה קידשה את צורתו; מחוץ לכנסייה הוא המשיך להתפתח, אל המזווה, ארון המטבח וכוננית הספרים.',
+   'היום אמברי הוא ארון כנסייה לכלי קודש. במאות ה־15 וה־16 הוא היה נפוץ באותה מידה בבתים, כארון נעול לאחסון מזון. הכנסייה קידשה את צורתו; מחוץ לכנסייה הוא המשיך להתפתח, למזווה, לארון המטבח ולכוננית הספרים.',
  'Its front is pierced with Gothic tracery, and not only for ornament: the openings ventilate the case, with cloth fixed behind them against insects. The joinery is basic: rabbets, dados, and nails.':
    'חזיתו מחוררת בעיטורי סבכה גותיים, ולא רק לנוי: הפתחים מאווררים את הארון, ומאחוריהם מתוח בד נגד חרקים. החיבורים פשוטים: מדרגות, חריצים ומסמרים.',
  'My starting point was furniture maker and historian Christopher Schwarz’s build of a c.&nbsp;1490 aumbry in':
-   'נקודת המוצא שלי הייתה הבנייה של אמברי מסביבות 1490 בידי כריסטופר שוורץ, נגר והיסטוריון של רהיטים, בספר',
+   'נקודת המוצא שלי הייתה האמברי מסביבות 1490 שבנה כריסטופר שוורץ, נגר והיסטוריון רהיטים, בספרו',
  'The Anarchist’s Design Book': B('The Anarchist’s Design Book'),
- '(Lost Art Press, 2019), a design written for the amateur woodworker.': '(%s), תוכנית שנכתבה לנגר החובב.' % B('Lost Art Press, 2019'),
+ '(Lost Art Press, 2019), a design written for the amateur woodworker.': '(%s), תוכנית בנייה שנכתבה לנגרים חובבים.' % B('Lost Art Press, 2019'),
  'Reference images collected during research · Schwarz photo: Al Parrish': 'תמונות ייחוס שנאספו במהלך המחקר · צילום של שוורץ: %s' % B('Al Parrish'),
  'The c. 1490 original': 'המקור, סביב 1490', 'Schwarz’s reproduction': 'השחזור של שוורץ', 'His measured drawing': 'השרטוט המדוד שלו',
  # 03 concept
  '02 · CONCEPT': '02 · קונספט', 'Between the sanctified and the new': 'בין המקודש לחדש',
  'Schwarz stays faithful to one 15th-century piece and the craft of its time. I took his plan and redesigned the aumbry knowing it would be made by digital means, not by hand tools alone. Particular motifs were changed to make its digital making visible, while keeping its identity as a link in the long chain of storage furniture.':
-   'שוורץ נאמן לפריט אחד מהמאה ה־15 ולמלאכה של זמנו. לקחתי את התוכנית שלו ועיצבתי את הארון מחדש בידיעה שייוצר באמצעים דיגיטליים, ולא רק בכלי יד. מוטיבים מסוימים שונו כדי שהייצור הדיגיטלי ייראה, תוך שמירה על זהותו כחוליה בשרשרת הארוכה של רהיטי האחסון.',
+   'שוורץ נאמן לפריט אחד מהמאה ה־15 ולמלאכה של זמנו. לקחתי את התוכנית שלו ועיצבתי את הארון מחדש בידיעה שייוצר באמצעים דיגיטליים, ולא רק בכלי יד. שיניתי כמה מוטיבים כדי שהייצור הדיגיטלי יהיה גלוי, ושמרתי על זהותו של הארון כחוליה בשרשרת הארוכה של רהיטי האחסון.',
  'MATERIALS': 'חומרים', 'SIZE': 'מידות', 'TOOLS': 'כלים',
  'Three-ply oak board, anodised aluminium T-tracks, plastic dowels, metal hardware': 'לוח אלון תלת־שכבתי, מסילות T מאלומיניום מאולגן, דיבלים מפלסטיק, פרזול מתכת',
  '102 W × 44 D × 110 H cm': '%s (רוחב × עומק × גובה)' % B('102 × 44 × 110cm'),
  'Rhino · Grasshopper (tracery, shiplap) · rendering': 'Rhino · Grasshopper (סבכה, שילוב לוחות) · הדמיה',
  'Door, render': 'דלת, הדמיה',
  # 04 four translations
- '03 · FOUR TRANSLATIONS': '03 · ארבעה תרגומים', 'Hand-made features, answered by machine-made ones': 'פרטים בעבודת יד, ותשובות בעבודת מכונה',
+ '03 · FOUR TRANSLATIONS': '03 · ארבעה תרגומים', 'Hand-made features, answered by machine-made ones': 'לכל פרט בעבודת יד, תשובה בעבודת מכונה',
  'Original (top) → Aumbry 2.0 (below)': 'המקור (למעלה) ← %s (למטה)' % B('Aumbry 2.0'),
  'TRACERY': 'סבכה', 'FIXINGS': 'חיבורים', 'LOCK': 'מנעול', 'JOINERY': 'נגרות',
  'Hand-carved Gothic piercing': 'ניקוב גותי מגולף ביד', 'Stepped milled tracery': 'סבכה מכורסמת במדרגות',
  'Hand carving → stepped “contour” milling. The Gothic identity stays; the terraces show the machine that made it.':
-   'גילוף ביד ← כרסום ”קווי גובה“ במדרגות. הזהות הגותית נשארת; המדרגות מראות את המכונה שעשתה אותן.',
+   'גילוף ביד ← כרסום "קווי גובה" במדרגות. הזהות הגותית נשארת; המדרגות חושפות את המכונה שיצרה אותן.',
  'Nailed carcase, hand tools': 'גוף ממוסמר, כלי יד', 'Dowel heads on the top': 'ראשי דיבלים על המכסה',
  'Nails → IKEA plastic dowels. The original was simply nailed; the dowel winks at the consumer world this piece lives in.':
    'מסמרים ← דיבלים מפלסטיק של איקאה. המקור פשוט מוסמר; הדיבל קורץ לעולם הצרכני שבו הארון הזה חי.',
@@ -62,13 +62,13 @@ T = {
    'חיבורים שמאפשרים לעץ מלא לזוז ← מסילות T מאלומיניום על אלון תלת־שכבתי יציב. סקאומורף מכוון מעולם הג׳יגים של הנגרות, שמחליף גם את העיטור המגולף בחזית.',
  # 06 production
  '04 · AUMBRY 2.0 · 2025': '04 · %s · 2025' % B('AUMBRY 2.0'), 'From proposal to cutting files': 'מהצעה לקובצי חיתוך',
- 'Side panels drawn for a ShopBot CNC, then milled': 'לוחות צד שורטטו ל־%s, ואז כורסמו' % B('ShopBot CNC'),
+ 'Side panels drawn for a ShopBot CNC, then milled': 'לוחות הצד: שרטוט ל־%s, ואחר כך כרסום' % B('ShopBot CNC'),
  'In 2025 the proposal became a set of machine files. The tracery that Schwarz cuts with a drill, chisel, and rasps is drawn as nested pockets, each a step deeper, so the router leaves the terraces that read as Gothic carving.':
-   'ב־2025 ההצעה הפכה לסט של קובצי מכונה. הסבכה ששוורץ חותך במקדחה, במפסלת ובפצירות משורטטת ככיסים מקוננים, כל אחד מדרגה עמוק יותר, כך שהכרסום משאיר את המדרגות שנקראות כגילוף גותי.',
+   'ב־2025 ההצעה הפכה לקובצי מכונה. הסבכה ששוורץ חותך במקדחה, במפסלת ובפצירות משורטטת ככיסים זה בתוך זה, כל אחד עמוק במדרגה אחת מקודמו, והכרסום משאיר מדרגות שנראות כמו גילוף גותי.',
  'cut through, 20mm': 'חיתוך מלא, %s' % B('20mm'), '10mm pocket': 'כיס %s' % B('10mm'), '6mm pocket': 'כיס %s' % B('6mm'),
  '3mm pocket': 'כיס %s' % B('3mm'), '2mm pocket': 'כיס %s' % B('2mm'),
  'PANEL': 'לוח', 'MACHINE': 'מכונה', '1305 × 328 × 20mm': B('1305 × 328 × 20mm'),
- 'ShopBot, 8mm up-down end mill, hardwood': 'ShopBot, כרסום %s למעלה־למטה, עץ קשה' % B('8mm'),
+ 'ShopBot, 8mm up-down end mill, hardwood': 'ShopBot, כרסומת up-down של %s, עץ קשה' % B('8mm'),
  'terraced pockets in place of hand carving': 'כיסים במדרגות במקום גילוף ביד',
  'Side panel, drawn': 'לוח צד, משורטט', '…and milled': '…ומכורסם',
 }
