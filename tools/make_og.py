@@ -38,7 +38,7 @@ def cut(mirror, k):
     # a piece cut out of the flyer itself (its own text, captured from the live page), lying on the card
     d = ROSETTE
     rot = -6 if mirror else 6
-    return """<svg class="cut" viewBox="0 0 24 24" width="480" height="480" overflow="visible">
+    return """<svg class="cut" viewBox="0 0 24 24" width="410" height="410" overflow="visible">
 <defs><clipPath id="pc"><path d="%(d)s"/></clipPath>
 <filter id="lift" x="-30%%" y="-30%%" width="160%%" height="170%%"><feDropShadow dx="0" dy=".55" stdDeviation=".7" flood-color="#262422" flood-opacity=".42"/></filter></defs>
 <g transform="rotate(%(rot)g 12 12)">
@@ -52,10 +52,10 @@ def cut(mirror, k):
 TEXT = {
     'en': dict(dir='ltr', lang='en', tape='Laser-cut flyer', h=('Yarden Amir', 'is on a job hunt.'),
                title='<span class=nw>Designer</span>&nbsp;· <span class=nw>Making &amp; Fabrication Instructor</span>&nbsp;· <span class=nw>Craft Researcher</span>', cta='Cut up his resume →', url='job.yardenamir.com',
-               serif="'EB Garamond', serif", mono="'IBM Plex Mono', monospace", size=(84, 22, 36)),
+               serif="'EB Garamond', serif", mono="'IBM Plex Mono', monospace", size=(100, 30, 50)),
     'he': dict(dir='rtl', lang='he', tape='פלייר לחיתוך בלייזר', h=('ירדן עמיר', 'מחפש עבודה.'),
                title='<span class=nw>מעצב רב תחומי</span>&nbsp;· <span class=nw>מדריך מייקינג ופבריקציה</span>&nbsp;· <span class=nw>חוקר תהליכי מלאכה</span>', cta='תצרבו את קורות החיים שלו ←', url='job.yardenamir.com/he',
-               serif="'David Libre', 'EB Garamond', serif", mono="'IBM Plex Sans Hebrew', 'IBM Plex Mono', monospace", size=(90, 24, 40)),
+               serif="'David Libre', 'EB Garamond', serif", mono="'IBM Plex Sans Hebrew', 'IBM Plex Mono', monospace", size=(108, 32, 54)),
 }
 
 
@@ -66,16 +66,16 @@ def html(k):
 <style>
 html,body{margin:0;width:1200px;height:630px;overflow:hidden}
 body{background:#FFFFFF %(grain)s;color:#262422;font-family:%(serif)s;position:relative;font-variant-numeric:oldstyle-nums}
-.wrap{position:absolute;inset:64px 72px 56px 72px;display:flex;flex-direction:column}
-.mark{margin-bottom:26px}
+.wrap{position:absolute;inset:48px 64px 44px 64px;display:flex;flex-direction:column}
+.mark{margin-bottom:18px}
 .mark svg{width:62px;height:62px}
 .tape{align-self:flex-start;background:#262422;color:#fff;font:700 20px/1 %(mono)s;text-transform:uppercase;letter-spacing:%(ls)s;padding:9px 13px 8px;transform:rotate(-.6deg)}
 h1{margin:0;font-weight:500;font-size:%(H)spx;line-height:1.02;letter-spacing:-.005em}
-.title{margin-top:20px;max-width:640px;font:400 %(T)spx/1.4 %(mono)s;color:#5F5A52}
+.title{margin-top:18px;max-width:700px;font:400 %(T)spx/1.4 %(mono)s;color:#5F5A52}
 .foot{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:baseline;background:%(rule)s left top/100%% 4px no-repeat}
 .cta{font-size:%(C)spx;font-weight:500}
-.url{font:500 22px %(mono_latin)s;color:#262422}
-.cut{position:absolute;top:44px;inset-inline-end:30px}
+.url{font:500 30px %(mono_latin)s;color:#262422}
+.cut{position:absolute;top:30px;inset-inline-end:28px}
 .nw{white-space:nowrap}
 </style></head><body><div class="wrap">
 <div class="mark">%(plate)s</div>

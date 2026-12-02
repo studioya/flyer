@@ -82,3 +82,13 @@ It loads each page at ten widths from 320 to 1440 and prints `ok` or each orphan
 ## PDFs (tools/restyle_pdfs.py, tools/clean_backdrop.py, tools/desktop.py, tools/mobile.py)
 
 The portfolio and CV PDFs are built from the Claude Design canvas pages. `restyle_pdfs.py <folder>` brings a copy of those pages in line with the design system v2 (white grounds, tape labels, grey instead of oak, ink links). `clean_backdrop.py [object|gentle] in.jpg out.jpg` turns a studio photo's near-white backdrop pure white: `object` for things that differ from the backdrop (tiles, terracotta), with dust specks removed; `gentle` for white porcelain and paper, which only lifts tones within a few shades of the backdrop. `caption_pdfs.py <folder>` sets object captions in `Title (year; materials)` form with the title in bold italic, and moves photo credits into the image corner. `desktop.py` and `mobile.py` export the A4 and phone PDFs (set `PDF_SRC` to the pages folder); both run `no-orphans.js` on every page. Check a PDF build with `node tools/check_orphans.js --widths=1123 file://…/name-desktop.html`.
+
+## v14 (live)
+
+`make_v14.py` copies v13 forward and changes three things, then `make_live.py` publishes v14e and v14h:
+
+- The share image has no kicker line above the headline.
+- While the machine is armed the page still scrolls. Only a touch that starts on a shape, a handle, or a free-drawn line holds the page still; a tap on empty sheet places the shape, a swipe scrolls. The page locks only while the laser runs.
+- Shapes cannot be scaled below 88px across (`MIN_PX`).
+
+`make_og.py` now sets the preview text larger (headline 100–108px, title 30–32px, call to action 50–54px, address 30px) so it reads at phone size.

@@ -53,6 +53,8 @@ button,#warn{-webkit-tap-highlight-color:transparent}
 #lid .handle{position:absolute;left:28%;right:28%;bottom:-20px;height:9px;border-radius:5px;background:linear-gradient(#6A6660,#45423E);box-shadow:0 2px 3px rgba(0,0,0,.5)}
 html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 html.locked #ov{pointer-events:auto;touch-action:none;cursor:crosshair}
+html.armed #ov{pointer-events:auto;touch-action:pan-y;cursor:crosshair}
+html.armed.freehand #ov{touch-action:none}
 #scrim{position:fixed;inset:0;z-index:4;background:rgba(38,36,34,.32);display:none}
 #warn{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:5;width:min(318px,calc(100vw - 56px));box-sizing:border-box;
   background:#C79A5B;color:#262422;border:1px solid rgba(38,36,34,.3);box-shadow:0 20px 44px rgba(0,0,0,.38);padding:30px 22px 24px;
@@ -925,39 +927,42 @@ class Game {
   onDown(e) {
     if (this.mode !== 'draw') return;
     if (this.sel === 'free') { this.active = null; return this.freeDown(e); }
-    e.preventDefault();
-    try { ov.setPointerCapture(e.pointerId); } catch (err) {}
     this.groups = this.groups || {}; this.gseq = this.gseq || 0;
     const p = this.pt(e);
+    const hold = () => { e.preventDefault(); try { ov.setPointerCapture(e.pointerId); } catch (err) {} };
     const live = Object.keys(this.groups).map(Number).filter((gid) => this.groupBox(gid)).reverse();
     if (this.active && this.groupBox(this.active)) live.unshift(this.active);
     for (const gid of live) {
       const b = this.groupBox(gid), gr = this.groups[gid];
       const rh = this.rotHandle(b);
-      if (gid === this.active && Math.hypot(p[0] - rh[0], p[1] - rh[1]) < 20) { this.drag = { gid, kind: 'rot', a0: Math.atan2(p[1] - gr.cy, p[0] - gr.cx), r0: gr.rot || 0 }; return; }
-      if (gid === this.active && Math.hypot(p[0] - b[2], p[1] - b[3]) < 26) { this.drag = { gid, kind: 'size', d0: Math.hypot(p[0] - gr.cx, p[1] - gr.cy), s0: gr.s }; return; }
-      if (p[0] > b[0] - 8 && p[0] < b[2] + 8 && p[1] > b[1] - 8 && p[1] < b[3] + 8) { this.active = gid; this.drag = { gid, kind: 'move', ox: p[0] - gr.cx, oy: p[1] - gr.cy }; draw(); return; }
+      if (gid === this.active && Math.hypot(p[0] - rh[0], p[1] - rh[1]) < 20) { hold(); this.drag = { gid, kind: 'rot', a0: Math.atan2(p[1] - gr.cy, p[0] - gr.cx), r0: gr.rot || 0 }; return; }
+      if (gid === this.active && Math.hypot(p[0] - b[2], p[1] - b[3]) < 26) { hold(); this.drag = { gid, kind: 'size', d0: Math.hypot(p[0] - gr.cx, p[1] - gr.cy), s0: gr.s }; return; }
+      if (p[0] > b[0] - 8 && p[0] < b[2] + 8 && p[1] > b[1] - 8 && p[1] < b[3] + 8) { hold(); this.active = gid; this.drag = { gid, kind: 'move', ox: p[0] - gr.cx, oy: p[1] - gr.cy }; draw(); return; }
     }
+    this.pending = { p, x: e.clientX, y: e.clientY };
+  }
+  place(p) {
     // one shape at a time: placing a new one takes the old one off the sheet
     this.state.strokes = this.state.strokes.filter((s) => s.cut);
     Object.keys(this.groups).forEach((k) => { if (!this.groupBox(Number(k))) delete this.groups[k]; });
     const gid = ++this.gseq;
     this.groups[gid] = { type: this.sel || 'rosette', cx: p[0], cy: p[1], s: ({ tracery: 56, mark: 50, medallion: 60, egg: 46, honeycomb: 58, dovetail: 62 })[this.sel || 'rosette'] || 52, rot: 0 };
     this.active = gid; this.setGroup(gid);
-    this.drag = { gid, kind: 'move', ox: 0, oy: 0 };
     draw();
   }
   onMove(e) {
+    if (this.pending && Math.hypot(e.clientX - this.pending.x, e.clientY - this.pending.y) > 10) this.pending = null;
     if (this.state.cur) return this.freeMove(e);
     const d = this.drag;
     if (!d) return;
     const p = this.pt(e), gr = this.groups[d.gid];
     if (d.kind === 'move') { gr.cx = p[0] - d.ox; gr.cy = p[1] - d.oy; }
     else if (d.kind === 'rot') gr.rot = d.r0 + Math.atan2(p[1] - gr.cy, p[0] - gr.cx) - d.a0;
-    else { const f = Math.hypot(p[0] - gr.cx, p[1] - gr.cy) / Math.max(10, d.d0); const lim = gr.type === 'merged' ? [0.3, 3] : [18, 150]; gr.s = gr.type === 'merged' ? Math.max(lim[0], Math.min(lim[1], d.s0 * f)) : Math.max(lim[0], Math.min(lim[1], d.s0 * f)); }
+    else { const f = Math.hypot(p[0] - gr.cx, p[1] - gr.cy) / Math.max(10, d.d0); const ext = gr.type === 'merged' ? Math.max(...[].concat(...gr.base.map((q) => q.pts)).map((q) => Math.max(Math.abs(q[0]), Math.abs(q[1])))) * 2 : 2; const lim = gr.type === 'merged' ? [88 / ext, 3] : [88 / 2, 150]; gr.s = gr.type === 'merged' ? Math.max(lim[0], Math.min(lim[1], d.s0 * f)) : Math.max(lim[0], Math.min(lim[1], d.s0 * f)); }
     this.setGroup(d.gid); draw();
   }
-  onUp() { if (this.state.cur) return this.freeUp(); const d = this.drag; this.drag = null; if (d) draw(); }
+  onUp() { if (this.pending) { const q = this.pending.p; this.pending = null; if (this.mode === 'draw') this.place(q); return; } if (this.state.cur) return this.freeUp(); const d = this.drag; this.drag = null; if (d) draw(); }
+  onCancel() { this.pending = null; if (this.state.cur) return this.freeUp(); const d = this.drag; this.drag = null; if (d) draw(); }
   onClear() {
     if (this.mode !== 'draw') return;
     this.active = null;
@@ -1296,9 +1301,7 @@ class Game {
         if (cap) ctx.drawImage(cap.cv, 0, 0, cap.cv.width, cap.cv.height, 0, 0, this.W, this.H);
         ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(0, y0, this.W, visH + 40);
         ctx.restore();
-        ctx.fillStyle = '#5F5A52'; ctx.font = '500 26px ' + mono;
-        ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.font = '500 30px ' + mono;
-        ctx.fillText('חתכתי לו את האתר בלייזר', 970, 278);
+        ctx.direction = 'rtl'; ctx.textAlign = 'right';
         ctx.fillStyle = '#262422'; ctx.font = '500 76px ' + serif;
         ['ירדן עמיר מחפש עבודה.', 'הוא רוצה שתצרבו לו', 'את קורות החיים.'].forEach((l, i) => ctx.fillText(l, 970, 374 + i * 82));
       }
@@ -1560,6 +1563,10 @@ function draw() {
   if (drawing) return; drawing = true;
   try {
     const st = g.state, mode = g.mode, accent = '#B4593A';
+    { const de = document.documentElement;
+      de.classList.toggle('locked', ['intro', 'tracing', 'cutting', 'closing', 'opening'].indexOf(mode) >= 0);
+      de.classList.toggle('armed', mode === 'draw');
+      de.classList.toggle('freehand', mode === 'draw' && g.sel === 'free'); }
     const cutting = mode === 'cutting' || mode === 'tracing' || mode === 'closing' || mode === 'opening';
     // ---- strokes and kerf (under the pieces)
     let o = '<defs><mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="' + g.W + '" height="' + g.H + '"><rect width="' + g.W + '" height="' + g.H + '" fill="#fff"/>' + g.parts.map((p) => '<path d="' + polyD(p.pts) + '" fill="#000"/>').join('') + '</mask></defs>';
@@ -1688,8 +1695,12 @@ function draw() {
 ov.addEventListener('pointerdown', (e) => g.onDown(e));
 ov.addEventListener('pointermove', (e) => g.onMove(e));
 ov.addEventListener('pointerup', () => g.onUp());
-ov.addEventListener('pointercancel', () => g.onUp());
-ov.addEventListener('touchmove', (e) => { if (g.mode !== 'idle') e.preventDefault(); }, { passive: false });
+ov.addEventListener('pointercancel', () => g.onCancel());
+// hold the page still only while a shape or a line is being worked; otherwise the flyer scrolls
+const holding = () => !!(g.drag || g.state.cur) || (g.mode !== 'idle' && g.mode !== 'draw' && g.mode !== 'parking');
+ov.addEventListener('touchstart', (e) => { if (holding()) e.preventDefault(); }, { passive: false });
+ov.addEventListener('touchmove', (e) => { if (holding()) e.preventDefault(); }, { passive: false });
+addEventListener('scroll', () => { if (g.mode === 'draw') draw(); }, { passive: true });
 $('arm').addEventListener('click', () => g.arm());
 $('warn').addEventListener('click', () => g.clearWarning());
 $('warn').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.clearWarning(); } });
