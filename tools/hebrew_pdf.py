@@ -30,7 +30,7 @@ T = {  # English text node -> Hebrew
  'One matrix per tile': 'מטריצה אחת לכל אריח', 'Hatch density varies tile to tile': 'צפיפות הקווים משתנה מאריח לאריח',
  'Same settings, etched before and after firing': 'אותן הגדרות, צריבה לפני השריפה ואחריה', 'Clay body: SM0.5': 'סוג החימר: SM0.5',
  'BEFORE FIRING': 'לפני השריפה', 'AFTER BISQUE': 'אחרי ביסקוויט',
- 'Test plate': 'צלחת ניסוי', ', for Plates for Democracy (2023; white earthenware)': ', ל־%s (2023; חרס לבן)' % B('Plates for Democracy'),
+ 'Test plate': 'צלחת ניסוי', ', for Plates for Democracy (2023; white earthenware)': ', לצלחות בעד דמוקרטיה (2023; חרס לבן)',
  '03 · WHITE EARTHENWARE': '03 · חרס לבן', 'Same method, a second clay body, for a pop-up exhibition.': 'אותה שיטה, סוג חימר אחר, לתערוכת פופ־אפ.',
  'We did not get to choose the ceramic material for this project. I asked for a test plate to carry out my research before committing to the final design.':
    'בפרויקט הזה לא יכולנו לבחור את החימר. ביקשתי צלחת ניסוי כדי לחקור אותו לפני שהתחייבתי לעיצוב הסופי.',
