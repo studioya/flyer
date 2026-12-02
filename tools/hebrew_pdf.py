@@ -9,7 +9,7 @@ import os, re, sys
 B = lambda s: '<bdi dir="ltr" style="white-space: nowrap">%s</bdi>' % s
 T = {  # English text node -> Hebrew
  'PORTFOLIO 01 / 03&nbsp;·': 'תיק עבודות %s&nbsp;·' % B('01 / 03'),
- 'MATERIAL RESEARCH → DESIGNED OBJECTS': 'מחקר חומרים ← חפצים מעוצבים',
+ 'MATERIAL RESEARCH → DESIGNED OBJECTS': 'מחקר חומרי ← חפצים מעוצבים',
  'Glazing clay with a laser, using nothing but the clay itself, then carrying the method into wall pieces, tableware, and a retail series.':
    'זיגוג חימר בלייזר בלי שום תוסף, רק מהחימר עצמו, ומשם השיטה עברה לאריחי קיר, לכלי שולחן ולסדרה למכירה.',
  '01–04': B('01–04'), '05–09': B('05–09'),
