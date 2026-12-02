@@ -31,6 +31,7 @@ html, body { margin: 0; background: #FFFFFF; -webkit-print-color-adjust: exact; 
 section.pg { padding: 30px 22px 34px; }
 section.pg > div { width: auto !important; height: auto !important; min-height: 0 !important; padding: 0 !important;
   display: flex !important; flex-direction: column !important; gap: 20px !important; background: transparent !important; }
+section.pg table { table-layout: auto !important; }
 section.pg img { width: 100%% !important; height: auto !important; max-height: 540px; object-fit: cover; }
 section.pg svg { max-width: 100%%; }
 section.pg figure, section.pg img, section.pg tr, section.pg li { break-inside: avoid; }
