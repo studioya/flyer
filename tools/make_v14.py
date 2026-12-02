@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Flyer v14 (from v13): no kicker line on the share image; the page scrolls while a shape is being
 adjusted (only a touch that starts on a shape, a handle or a free-drawn line holds the page still;
-a tap on empty sheet places the shape, a swipe scrolls); shapes cannot be scaled below 88px across.
+a tap on empty sheet places the shape, a swipe scrolls); shapes cannot be scaled below 100px across.
 Usage: make_v14.py  (edits v14e/index.html and v14h/index.html in place, copied from v13)."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MIN_PX = 88   # smallest a shape may be, longest side in CSS px
+MIN_PX = 100  # smallest a shape may be, longest side in CSS px
 
 def rep(h, a, b, n=1):
     assert h.count(a) == n, (a[:90], h.count(a)); return h.replace(a, b)
@@ -51,5 +51,7 @@ for lang in ('e', 'h'):
     # 3. a smallest size for shapes
     h = rep(h, "else { const f = Math.hypot(p[0] - gr.cx, p[1] - gr.cy) / Math.max(10, d.d0); const lim = gr.type === 'merged' ? [0.3, 3] : [18, 150];",
             "else { const f = Math.hypot(p[0] - gr.cx, p[1] - gr.cy) / Math.max(10, d.d0); const ext = gr.type === 'merged' ? Math.max(...[].concat(...gr.base.map((q) => q.pts)).map((q) => Math.max(Math.abs(q[0]), Math.abs(q[1])))) * 2 : 2; const lim = gr.type === 'merged' ? [%d / ext, 3] : [%d / 2, 150];" % (MIN_PX, MIN_PX))
+    # no shape may start below the minimum either (scale s is half the longest side)
+    h = rep(h, 'egg: 46,', 'egg: %d,' % (MIN_PX // 2), 2)  # placing a shape and swapping it from the tray
     open(f, 'w').write(h)
     print('v14' + lang, 'ok')

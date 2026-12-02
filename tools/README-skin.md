@@ -89,6 +89,6 @@ The portfolio and CV PDFs are built from the Claude Design canvas pages. `restyl
 
 - The share image has no kicker line above the headline.
 - While the machine is armed the page still scrolls. Only a touch that starts on a shape, a handle, or a free-drawn line holds the page still; a tap on empty sheet places the shape, a swipe scrolls. The page locks only while the laser runs.
-- Shapes cannot be scaled below 88px across (`MIN_PX`).
+- Shapes cannot be scaled below 100px across (`MIN_PX`); the egg now starts at that size.
 
 `make_og.py` now sets the preview text larger (headline 100–108px, title 30–32px, call to action 50–54px, address 30px) so it reads at phone size.
