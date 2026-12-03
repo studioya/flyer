@@ -126,7 +126,7 @@ page('Parametric objects · terracotta process',
     + tape('01B · TERRACOTTA') + h2('From a first draft to a script')
     + ol(['First draft: dense to sparse', 'The column, drawn', 'Random Reduce: each planter loses more cells than the one below', 'Fitted to the tapered planter in Rhino'])
     + '</div>'
-    + '<div style="display: flex; gap: 40px; align-items: flex-end; justify-content: space-between; white-space: nowrap">'
+    + '<div style="display: flex; gap: 28px; align-items: flex-end; justify-content: flex-start; white-space: nowrap">'
     + fig('0d00e96f1a56ef21ea175dca0c845d02', 'Early pencil sketch of the gradient, dense to sparse', max(118, round(143 * TH / 300)), TH, '01 First draft')
     + fig('77ce168cfef3e96504405bf90be10f60', 'Concept drawing of the stacked planter column', round(40 * TH / 300), TH, '02')
     + fig('84522606cda3307b54ef78f845beb06d', 'Rhino screenshot of the pattern fitted to the tapered planter', round(220 * TH / 300), TH, '04 Fitted in Rhino')
