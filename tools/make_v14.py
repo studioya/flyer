@@ -90,5 +90,9 @@ for lang in ('e', 'h'):
     # 6. a cut piece carries a copy of the page that reaches past the screen's edges; clipped to the sheet, it can no
     #    longer widen the page, which made phones zoom out (the dock looked rescaled) after a cut
     h = rep(h, "#pieces{position:absolute;inset:0;z-index:3;pointer-events:none}", "#pieces{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:clip}")
+    # 7. the Hebrew flyer links the Hebrew portfolio PDFs (the CV exists in English only); phones still get the -mobile copies
+    if lang == 'h':
+        for d in ('lasers-ceramics', 'parametric-objects', 'aumbry-2.0'):
+            h = rep(h, 'https://studioya.github.io/pdf/%s.pdf' % d, 'https://studioya.github.io/pdf/%s-he.pdf' % d)
     open(f, 'w').write(h)
     print('v14' + lang, 'ok')
