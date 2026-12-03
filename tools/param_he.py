@@ -19,7 +19,7 @@ HE = {
  # 02 terracotta
  'A gradient planned in code, etched pot by pot': 'מעבר גוונים שתוכנן בקוד, נצרב עציץ אחר עציץ',
  'A rectangular grid loses more cells on each planter, so the column darkens toward its base.':
-   'בכל עציץ נעלמים עוד תאים מרשת מלבנית, ולכן העמוד מתכהה לכיוון הבסיס.',
+   'בכל עציץ נעלמים עוד קווים מרשת מלבנית, ולכן העמוד מתכהה לכיוון הבסיס.',
  'random gradient etch.gh → Rhino → laser': '%s ← %s ← לייזר' % (B('random gradient etch.gh'), 'Rhino'),
  'Tall column of stacked terracotta planters, etched darker toward the base': 'עמוד גבוה של עציצי טרקוטה מוערמים, צרובים כהה יותר לכיוון הבסיס',
  '<b><i>The column</i></b>, MDes final exhibition (2023; terracotta)': '<b><i>העמוד</i></b>, תערוכת הגמר של התואר השני (2023; טרקוטה)',
@@ -29,9 +29,9 @@ HE = {
  # 03 terracotta process
  'From a first draft to a script': 'מטיוטה ראשונה לסקריפט',
  'First draft: dense to sparse': 'טיוטה ראשונה: מצפוף לדליל', 'The column, drawn': 'העמוד, משורטט',
- 'Random Reduce: each planter loses more cells than the one below': '%s: כל עציץ מאבד יותר תאים מזה שמתחתיו' % B('Random Reduce'),
+ 'Random Reduce: each planter loses more cells than the one below': '%s: כל עציץ מאבד יותר קווים מזה שמתחתיו' % B('Random Reduce'),
  'Fitted to the tapered planter in Rhino': 'הותאם לעציץ המתחדד ב־Rhino',
- 'The etch pattern in steps, from dense to sparse, as Random Reduce removes more cells': 'דוגמת הצריבה בשלבים, מצפוף לדליל, ככל ש־Random Reduce מסיר עוד תאים',
+ 'The etch pattern in steps, from dense to sparse, as Random Reduce removes more cells': 'דוגמת הצריבה בשלבים, מצפוף לדליל, ככל ש־Random Reduce מסיר עוד קווים',
  '03 Random Reduce': '03 %s' % B('Random Reduce'),
  'Early pencil sketch of the gradient, dense to sparse': 'סקיצת עיפרון מוקדמת של מעבר הגוונים, מצפוף לדליל',
  '01 First draft': '01 טיוטה ראשונה',
