@@ -120,7 +120,7 @@ HE = {
  'ORIGINAL · LAYER 30': 'מקור · שכבה 30', 'MUDDLED · SAME LINES, SHIFTED + REORDERED': 'מבולבל · אותן שורות, נקודות זזות ובסדר אחר',
  'Red pencil: the lines that moved · illustrative, from the same simulation as the drawings': 'עיפרון אדום: השורות שזזו · להמחשה, מאותה הדמיה שממנה נלקחו השרטוטים',
  # 12 candelabra
- 'A coral in clay, printed line by line': 'אלמוג מחימר, מודפס קו אחרי קו',
+ 'A coral in clay, printed line by line': 'אלמוג מחימר',
  'I designed this candelabra parametrically in Grasshopper: nine branching tubes meant to evoke coral. It was printed in clay on our workshop’s 3D Potterbot 10 XL, from G-code made by a slicer built to my method, and then fired.':
    'עיצבתי את העמוד באופן פרמטרי ב־Grasshopper: תשעה צינורות מסתעפים שנועדו להזכיר אלמוג. הוא הודפס בחימר במדפסת %s של הסדנה, מ־%s שהפיק סלייסר שנבנה לפי השיטה שלי, ואחר כך נשרף.' % (B('3D Potterbot 10 XL'), GC),
  'Grasshopper → Python slicer → G-code → 3D Potterbot 10 XL · Bezalel, Nov 2026': '%s ← %s ← %s ← Grasshopper · בצלאל, %s' % (B('3D Potterbot 10 XL'), GC, 'סלייסר ב־Python', B('11.2026')),
