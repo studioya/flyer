@@ -31,14 +31,17 @@ html, body { margin: 0; background: #FFFFFF; -webkit-print-color-adjust: exact; 
 section.pg { padding: 30px 22px 34px; }
 section.pg > div { width: auto !important; height: auto !important; min-height: 0 !important; padding: 0 !important;
   display: flex !important; flex-direction: column !important; gap: 20px !important; background: transparent !important; }
-section.pg table { table-layout: auto !important; }
+section.pg table { table-layout: auto !important; width: 100% !important; max-width: 100% !important; }
+section.pg th { font-size: 9px !important; letter-spacing: 0 !important; }
+section.pg td { white-space: nowrap; }
 section.pg img { width: 100%% !important; height: auto !important; max-height: 540px; object-fit: cover; }
-section.pg svg { max-width: 100%%; }
+section.pg svg { max-width: 100% !important; height: auto !important; }
+section.pg figure { max-width: 100% !important; min-width: 0 !important; }
 section.pg figure, section.pg img, section.pg tr, section.pg li { break-inside: avoid; }
 section.pg h1, section.pg h2 { break-after: avoid; }
-section.pg table { font-size: 10.5px !important; }
+section.pg table { font-size: 10px !important; }
 section.pg th { white-space: normal !important; vertical-align: bottom; }
-section.pg td, section.pg th { padding-left: 4px !important; }
+section.pg td, section.pg th { padding-left: 4px !important; padding-right: 4px !important; }
 .mob-hide, svg.pencil { display: none !important; }
 section.pg > div > * { flex: none !important; }
 section.pg div[style*="text-align: right"], section.pg span[style*="text-align: right"] { text-align: left !important; }
@@ -64,6 +67,8 @@ JS = r"""
         kids.forEach((k) => {
           const span = /span/.test(k.getAttribute('style') || '') && cols === 2;
           k.style.setProperty('grid-column', span ? '1 / -1' : 'auto', 'important'); k.style.setProperty('grid-row', 'auto', 'important');
+          // a cell never keeps its desktop pixel width: it fills its track
+          if (k.style.width.endsWith('px')) { k.style.setProperty('width', 'auto', 'important'); k.style.setProperty('min-width', '0', 'important'); }
         });
       }
       // side-by-side flex rows wrap instead of squeezing
@@ -74,6 +79,8 @@ JS = r"""
       if (el.style.width.endsWith('px') && w > 360 && el.tagName !== 'svg') el.style.setProperty('width', '100%', 'important');
       if (el.style.maxWidth && parseFloat(el.style.maxWidth) > 360) el.style.setProperty('max-width', '100%', 'important');
       if (el.tagName !== 'IMG' && el.style.height.endsWith('px') && parseFloat(el.style.height) > 60) el.style.setProperty('height', 'auto', 'important');
+      // an outer drawing wider than the column scales down to it, keeping its proportions
+      if (el.tagName.toLowerCase() === 'svg' && !el.ownerSVGElement && parseFloat(el.getAttribute('width')) > 360) { el.style.setProperty('width', '100%', 'important'); el.style.setProperty('height', 'auto', 'important'); }
       // small print a step larger
       const fs = parseFloat(el.style.fontSize);
       if (fs && fs <= 12.5) el.style.setProperty('font-size', (fs + 1.5) + 'px', 'important');
@@ -87,6 +94,11 @@ JS = r"""
         if (row && /^yardenamir\.com$/.test(row.textContent.replace(/\d{2}\s*$/, '').trim())) row.classList.add('mob-hide');
       }
     });
+  });
+  // an image wider than its box (a desktop pixel width inside a phone column) shrinks to the box, keeping its proportions
+  document.querySelectorAll('section.pg img').forEach((im) => {
+    const box = im.parentElement.getBoundingClientRect().width;
+    if (im.getBoundingClientRect().width > box + 1) { im.style.setProperty('width', '100%', 'important'); im.style.setProperty('height', 'auto', 'important'); }
   });
   window.__heights = [...document.querySelectorAll('section.pg')].map((sec) => Math.ceil(sec.getBoundingClientRect().height));
   document.body.dataset.ready = '1';
