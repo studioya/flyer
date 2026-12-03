@@ -41,12 +41,12 @@ HE = {
  # 04 woven seat
  'A weave drawn in code, imperfect on purpose': 'אריגה שצוירה בקוד, לא מושלמת בכוונה',
  'Warp and weft strips run over and under, then every crossing drifts slightly off true “to mimic the handmade”. A vector shape tells the weave where to skip, so the word HANDMADE reads clearly across the surface.':
-   'רצועות שתי וערב עוברות מעל ומתחת, וכל הצטלבות זזה מעט מהמקום המדויק, "כדי לחקות את עבודת היד". צורה וקטורית מסמנת לאריגה איפה לדלג, וכך המילה HANDMADE קריאה בבירור על פני המשטח.',
+   'רצועות שתי וערב עוברות מעל ומתחת, וכל הצטלבות זזה מעט מהמקום המדויק, על מנת לחקות עבודת יד. צורה וקטורית מסמנת לאריגה איפה לדלג, וכך המילה HANDMADE קריאה בבירור על פני המשטח.',
  'weave pattern v2.gh': B('weave pattern v2.gh'),
  'Render of the weave as a relief in pine, the word HANDMADE woven into the pattern': 'הדמיה של האריגה כתבליט באורן, המילה HANDMADE ארוגה בדוגמה',
  'Render: the word HANDMADE woven into the pattern': 'הדמיה: המילה HANDMADE ארוגה בדוגמה',
  # 05 woven seat process
- 'Four steps from a grid to a woven word': 'ארבעה שלבים מרשת למילה ארוגה',
+ 'Four steps from a grid to a woven word': 'שלבים: מרשת למילה ארוגה',
  'Warp and weft strips, laid flat': 'רצועות שתי וערב, פרושות', 'Over / under': 'מעל / מתחת',
  'Random deviation on every crossing': 'סטייה אקראית בכל הצטלבות',
  'Inside a letter, the weft runs over every warp, so the letter shows as a skip': 'בתוך אות, הערב עובר מעל כל חוטי השתי, ולכן האות נראית כדילוג',

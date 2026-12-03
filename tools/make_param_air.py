@@ -117,14 +117,22 @@ page('Parametric objects · terracotta', cols(
             '<b><i>The column</i></b>, MDes final exhibition (2023; terracotta)', serif=True, credit='Photo: Dor Kedmi'),
         fig('c60f1acfd2faf1b7da5df69f4c1b0431', 'Close-up of the etched terracotta planters', 373, 500, 'Etched, up close'))), '02')
 
-# 03 terracotta, the process
-page('Parametric objects · terracotta process', cols(
-    tape('01B · TERRACOTTA') + h2('From a first draft to a script')
-    + ol(['First draft: dense to sparse', 'The column, drawn', 'Random Reduce: each planter loses more cells than the one below', 'Fitted to the tapered planter in Rhino']),
-    colm(fig('61b36811c546844e7d159b12fde9502e', 'The etch pattern in steps, from dense to sparse, as Random Reduce removes more cells', 691, 235, '03 Random Reduce'),
-         row(fig('0d00e96f1a56ef21ea175dca0c845d02', 'Early pencil sketch of the gradient, dense to sparse', 143, 300, '01 First draft'),
-             fig('77ce168cfef3e96504405bf90be10f60', 'Concept drawing of the stacked planter column', 40, 300, '02'),
-             fig('84522606cda3307b54ef78f845beb06d', 'Rhino screenshot of the pattern fitted to the tapered planter', 220, 300, '04 Fitted in Rhino')))), '03')
+# 03 terracotta, the process: text and the three drawings across the top, the Random Reduce strip as a full-width base
+TH = 180  # height of the top row of drawings
+page('Parametric objects · terracotta process',
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px">'
+    '<div style="display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: end">'
+    '<div style="display: flex; flex-direction: column; gap: 14px">'
+    + tape('01B · TERRACOTTA') + h2('From a first draft to a script')
+    + ol(['First draft: dense to sparse', 'The column, drawn', 'Random Reduce: each planter loses more cells than the one below', 'Fitted to the tapered planter in Rhino'])
+    + '</div>'
+    + '<div style="display: flex; gap: 40px; align-items: flex-end; justify-content: space-between; white-space: nowrap">'
+    + fig('0d00e96f1a56ef21ea175dca0c845d02', 'Early pencil sketch of the gradient, dense to sparse', max(118, round(143 * TH / 300)), TH, '01 First draft')
+    + fig('77ce168cfef3e96504405bf90be10f60', 'Concept drawing of the stacked planter column', round(40 * TH / 300), TH, '02')
+    + fig('84522606cda3307b54ef78f845beb06d', 'Rhino screenshot of the pattern fitted to the tapered planter', round(220 * TH / 300), TH, '04 Fitted in Rhino')
+    + '</div></div>'
+    + fig('61b36811c546844e7d159b12fde9502e', 'The etch pattern in steps, from dense to sparse, as Random Reduce removes more cells', 920, 313, '03 Random Reduce')
+    + '</div>', '03')
 
 # 04 woven seat, the object
 page('Parametric objects · woven seat',
@@ -246,7 +254,7 @@ assert gc.startswith(g_open)
 gc = '<div dir="ltr" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px; position: relative">' + svg + gc[len(g_open):]
 SV = 172
 page('Parametric objects · G-code muddler process',
-    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px">'
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('04B · G-CODE MUDDLER') + h2('Same lines, shifted and reordered') + '</div>'
     + row(fig('109f07e6c6b71c73c5ffc718dd68ecb3', 'Toolpath of one layer', SV, SV, '01 Toolpath, one layer'),
           fig('fd38bac3c8cd1611bf8bb55f572e14e3', 'The toolpath with shifted coordinates', SV, SV, '02 Shift coordinates'),
@@ -281,7 +289,7 @@ page('Parametric objects · clay candelabra tests', cols(
 
 # 14 clay candelabra, the slicer and the split
 page('Parametric objects · clay candelabra slicer',
-    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px">'
     '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('05C · CLAY CANDELABRA') + h2('My method, Claude’s code') + '</div>'
     '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">%s</div>' % (MONO, L('THE SPLIT'))
@@ -306,7 +314,7 @@ page('Parametric objects · moiré lampshade',
 
 # 16 moire lampshade, the pattern and the split
 page('Parametric objects · moiré lampshade pattern',
-    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px">'
     '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('06B · MOIRÉ LAMPSHADE') + h2('Two patterns from one seed') + '</div>'
     '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">%s</div>' % (MONO, L('THE SPLIT'))
