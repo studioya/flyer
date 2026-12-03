@@ -143,7 +143,7 @@ HE = {
  'Double-wall clay ring beside a steel ruler, the lower-flow bands delaminated': 'טבעת חימר בדופן כפולה ליד סרגל פלדה, הרצועות בזרימה נמוכה התפרקו לשכבות',
  'The Cura attempt': 'הניסיון ב־Cura', 'First-layer matrix': 'מטריצת שכבה ראשונה', 'Flow bands': 'רצועות זרימה',
  # 14 candelabra slicer
- 'My method, Claude’s code': 'השיטה שלי, הקוד של Claude',
+ 'My method, Claude’s code': 'השיטה שלי,<br><span style="white-space: nowrap">הקוד של Claude</span>',
  'Claude wrote the slicer, and I told it how. Claude is not a design or a fabrication expert, so the method came from me: one continuous line per layer, hidden corbels under the crotches, retracting while still wiping along the wall, and a test print behind every number.':
    'את הסלייסר כתב Claude, ואני אמרתי לו איך. הוא אינו מומחה לעיצוב או לייצור, ולכן השיטה באה ממני: קו רציף אחד לכל שכבה, זיזים נסתרים מתחת להסתעפויות, נסיגה תוך כדי ניגוב לאורך הדופן, והדפסת ניסוי מאחורי כל מספר.',
  'Section drawn from the G-code: walls in ink, support cylinders as open beads, hatched corbels at the crotches': 'חתך ששורטט מתוך ה־%s: דפנות בדיו, גלילי תמיכה כחרוזים פתוחים, זיזים מקווקווים בהסתעפויות' % GC,
