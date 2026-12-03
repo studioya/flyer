@@ -120,7 +120,7 @@ page('Parametric objects · terracotta', cols(
 # 03 terracotta, the process: text and the three drawings across the top, the Random Reduce strip as a full-width base
 TH = 180  # height of the top row of drawings
 page('Parametric objects · terracotta process',
-    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px">'
+    '<div style="flex: 1; min-height: 0; width: 920px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 26px">'
     '<div style="display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: end">'
     '<div style="display: flex; flex-direction: column; gap: 14px">'
     + tape('01B · TERRACOTTA') + h2('From a first draft to a script')
