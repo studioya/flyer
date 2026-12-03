@@ -11,8 +11,8 @@ HE = {
  '03A · MASHRABIYA': '%s · משרביה' % B('03A'), '03B · MASHRABIYA': '%s · משרביה' % B('03B'),
  '03C · MASHRABIYA': '%s · משרביה' % B('03C'), '03D · MASHRABIYA': '%s · משרביה' % B('03D'),
  '04A · G-CODE MUDDLER': '%s · מבלבל %s' % (B('04A'), GC), '04B · G-CODE MUDDLER': '%s · מבלבל %s' % (B('04B'), GC),
- '05A · CLAY CANDELABRA': '%s · פמוט חימר' % B('05A'), '05B · CLAY CANDELABRA': '%s · פמוט חימר' % B('05B'),
- '05C · CLAY CANDELABRA': '%s · פמוט חימר' % B('05C'),
+ '05A · CLAY CANDELABRA': '%s · עמוד חימר' % B('05A'), '05B · CLAY CANDELABRA': '%s · עמוד חימר' % B('05B'),
+ '05C · CLAY CANDELABRA': '%s · עמוד חימר' % B('05C'),
  '06A · MOIRÉ LAMPSHADE': '%s · אהיל מוארה' % B('06A'), '06B · MOIRÉ LAMPSHADE': '%s · אהיל מוארה' % B('06B'),
  '06C · MOIRÉ LAMPSHADE': '%s · אהיל מוארה' % B('06C'),
 
@@ -122,11 +122,11 @@ HE = {
  # 12 candelabra
  'A coral in clay, printed line by line': 'אלמוג מחימר, מודפס קו אחרי קו',
  'I designed this candelabra parametrically in Grasshopper: nine branching tubes meant to evoke coral. It was printed in clay on our workshop’s 3D Potterbot 10 XL, from G-code made by a slicer built to my method, and then fired.':
-   'עיצבתי את הפמוט באופן פרמטרי ב־Grasshopper: תשעה צינורות מסתעפים שנועדו להזכיר אלמוג. הוא הודפס בחימר במדפסת %s של הסדנה, מ־%s שהפיק סלייסר שנבנה לפי השיטה שלי, ואחר כך נשרף.' % (B('3D Potterbot 10 XL'), GC),
+   'עיצבתי את העמוד באופן פרמטרי ב־Grasshopper: תשעה צינורות מסתעפים שנועדו להזכיר אלמוג. הוא הודפס בחימר במדפסת %s של הסדנה, מ־%s שהפיק סלייסר שנבנה לפי השיטה שלי, ואחר כך נשרף.' % (B('3D Potterbot 10 XL'), GC),
  'Grasshopper → Python slicer → G-code → 3D Potterbot 10 XL · Bezalel, Nov 2026': '%s ← %s ← %s ← Grasshopper · בצלאל, %s' % (B('3D Potterbot 10 XL'), GC, 'סלייסר ב־Python', B('11.2026')),
- 'The fired clay candelabra on a plain backdrop: nine coral-like tubes branching from one rounded body': 'פמוט החימר אחרי השריפה, על רקע חלק: תשעה צינורות דמויי אלמוג מסתעפים מגוף מעוגל אחד',
- '<b><i>Clay candelabra</i></b> (2026; fired clay, 3D printed)': '<b><i>פמוט חימר</i></b> (2026; חימר שרוף, הדפסת תלת־ממד)',
- 'The candelabra on a black dish, a yellow and a red candle burning in two of its tubes': 'הפמוט על צלחת שחורה, נר צהוב ונר אדום דולקים בשניים מהצינורות',
+ 'The fired clay candelabra on a plain backdrop: nine coral-like tubes branching from one rounded body': 'עמוד החימר אחרי השריפה, על רקע חלק: תשעה צינורות דמויי אלמוג מסתעפים מגוף מעוגל אחד',
+ '<b><i>Clay candelabra</i></b> (2026; fired clay, 3D printed)': '<b><i>עמוד חימר</i></b> (2026; חימר שרוף, הדפסת תלת־ממד)',
+ 'The candelabra on a black dish, a yellow and a red candle burning in two of its tubes': 'העמוד על צלחת שחורה, נר צהוב ונר אדום דולקים בשניים מהצינורות',
  'In use': 'בשימוש',
  # 13 candelabra tests
  'Cura left strings. Test prints set the numbers.': 'ב־Cura נשארו חוטים. הדפסות ניסוי קבעו את המספרים.',
@@ -189,7 +189,7 @@ COVER = {
  'Grasshopper and Python scripts that encode pattern, randomness, and meaning into made things, shown step by step.':
    'סקריפטים ב־Grasshopper וב־Python שמקודדים דוגמה, אקראיות, ומשמעות בחפצים, שלב אחר שלב.',
  'Terracotta etch': 'צריבה בטרקוטה', 'Woven seat': 'מושב קלוע', 'Mashrabiya screens · museum commission': 'מחיצות משרביה · הזמנה של מוזיאון',
- 'G-code muddler': 'מבלבל %s' % GC, 'Clay candelabra': 'פמוט חימר', 'Moiré lampshade · in development': 'אהיל מוארה · בפיתוח',
+ 'G-code muddler': 'מבלבל %s' % GC, 'Clay candelabra': 'עמוד חימר', 'Moiré lampshade · in development': 'אהיל מוארה · בפיתוח',
  'Yarden Amir': 'ירדן עמיר', 'YARDEN AMIR': 'ירדן עמיר', 'PARAMETRIC OBJECTS': 'חפצים פרמטריים',
  'Rhino&nbsp;·': 'Rhino&nbsp;·', 'Grasshopper&nbsp;·': 'Grasshopper&nbsp;·', 'Python&nbsp;·': 'Python&nbsp;·', 'CNC&nbsp;·': 'CNC&nbsp;·',
  'laser&nbsp;·': 'לייזר&nbsp;·', '3D print&nbsp;·': 'הדפסת תלת־ממד&nbsp;·', '2021–now': '%s–היום' % B('2021'),
