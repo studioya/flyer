@@ -254,7 +254,7 @@ assert gc.startswith(g_open)
 gc = '<div dir="ltr" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px; position: relative">' + svg + gc[len(g_open):]
 SV = 172
 page('Parametric objects · G-code muddler process',
-    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px">'
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('04B · G-CODE MUDDLER') + h2('Same lines, shifted and reordered') + '</div>'
     + row(fig('109f07e6c6b71c73c5ffc718dd68ecb3', 'Toolpath of one layer', SV, SV, '01 Toolpath, one layer'),
           fig('fd38bac3c8cd1611bf8bb55f572e14e3', 'The toolpath with shifted coordinates', SV, SV, '02 Shift coordinates'),
@@ -289,7 +289,7 @@ page('Parametric objects · clay candelabra tests', cols(
 
 # 14 clay candelabra, the slicer and the split
 page('Parametric objects · clay candelabra slicer',
-    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px">'
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
     '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('05C · CLAY CANDELABRA') + h2('My method, Claude’s code') + '</div>'
     '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">%s</div>' % (MONO, L('THE SPLIT'))
@@ -314,7 +314,7 @@ page('Parametric objects · moiré lampshade',
 
 # 16 moire lampshade, the pattern and the split
 page('Parametric objects · moiré lampshade pattern',
-    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px">'
+    '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
     '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('06B · MOIRÉ LAMPSHADE') + h2('Two patterns from one seed') + '</div>'
     '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">%s</div>' % (MONO, L('THE SPLIT'))

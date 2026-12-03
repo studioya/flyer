@@ -57,7 +57,7 @@ HE = {
  # 06 mashrabiya brief
  'Instructing AI how to design, from one photograph': 'ללמד AI לעצב, מתצלום אחד',
  'One photograph of a carved window from an 8th-century palace was the whole brief. I looked, compared against the photo, and named what was wrong; the AI rewrote the Python geometry and sent back a new drawing to judge. Eight rounds turned a generic star grid into the museum’s rosette, then into framed panels that read as one continuous screen.':
-   'תצלום אחד של חלון מגולף מארמון מהמאה השמינית היה התדריך כולו. הסתכלתי, השוויתי לתצלום ואמרתי מה לא נכון; ה־AI כתב מחדש את הגאומטריה ב־Python ושלח לי שרטוט חדש לבדיקה. בשמונה סבבים רשת כוכבים גנרית הפכה לרוזטה של המוזיאון, ואחר כך ללוחות ממוסגרים שנראים כמחיצה רציפה אחת.',
+   'תצלום אחד של חלון מגולף מארמון מהמאה השמינית היה כל התדריך. הסתכלתי, השוויתי לתצלום ואמרתי מה לא נכון; ה־AI כתב מחדש את הגאומטריה ב־Python ושלח לי שרטוט חדש לבדיקה. בשמונה סבבים רשת כוכבים גנרית הפכה לרוזטה של המוזיאון, ואחר כך ללוחות ממוסגרים שנראים כמחיצה רציפה אחת.',
  'Museum for Islamic Art, Jerusalem · Sept–Nov 2026 · Python (shapely + ezdxf) → DXF → CNC':
    'המוזיאון לאמנות האסלאם, ירושלים · %s · %s ← DXF ← CNC' % (B('ספטמבר–נובמבר 2026'), B('Python (shapely + ezdxf)')),
  'Carved stucco window grille from Hisham’s Palace in a museum display': 'סבכת חלון מגולפת בטיח מארמון הישאם, בתצוגה במוזיאון',
