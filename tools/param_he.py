@@ -46,7 +46,7 @@ HE = {
  'Render of the weave as a relief in pine, the word HANDMADE woven into the pattern': 'הדמיה של האריגה כתבליט באורן, המילה HANDMADE ארוגה בדוגמה',
  'Render: the word HANDMADE woven into the pattern': 'הדמיה: המילה HANDMADE ארוגה בדוגמה',
  # 05 woven seat process
- 'Four steps from a grid to a woven word': 'שלבים: מרשת למילה ארוגה',
+ 'Four steps from a grid to a woven word': 'ארבעה שלבים: מרשת למילה ארוגה',
  'Warp and weft strips, laid flat': 'רצועות שתי וערב, פרושות', 'Over / under': 'מעל / מתחת',
  'Random deviation on every crossing': 'סטייה אקראית בכל הצטלבות',
  'Inside a letter, the weft runs over every warp, so the letter shows as a skip': 'בתוך אות, הערב עובר מעל כל חוטי השתי, ולכן האות נראית כדילוג',
