@@ -187,7 +187,7 @@ HE = {
 COVER = {
  'PORTFOLIO 02 / 03 · PARAMETRIC OBJECTS': 'תיק עבודות %s · חפצים פרמטריים' % B('02 / 03'),
  'Grasshopper and Python scripts that encode pattern, randomness, and meaning into made things, shown step by step.':
-   'סקריפטים ב־Grasshopper וב־Python שמקודדים דוגמה, אקראיות, ומשמעות בחפצים, שלב אחר שלב.',
+   'סקריפטים ב־Grasshopper וב־Python שמקודדים דפוס, אקראיות, ומשמעות בחפצים, שלב אחר שלב.',
  'Terracotta etch': 'צריבה בטרקוטה', 'Woven seat': 'מושב קלוע', 'Mashrabiya screens · museum commission': 'מחיצות משרביה · הזמנה של מוזיאון',
  'G-code muddler': 'מבלבל %s' % GC, 'Clay candelabra': 'עמוד חימר', 'Moiré lampshade · in development': 'אהיל מוארה · בפיתוח',
  'Yarden Amir': 'ירדן עמיר', 'YARDEN AMIR': 'ירדן עמיר', 'PARAMETRIC OBJECTS': 'חפצים פרמטריים',
