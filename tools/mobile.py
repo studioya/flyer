@@ -21,6 +21,7 @@ DOCS = {
     'aumbry-2.0': ['Aumbry%02d' % i for i in (1, 2, 3, 4, 6)],
     'aumbry-2.0-he': ['AumbryHe%02d' % i for i in (1, 2, 3, 4, 6)],
     'cv-yarden-amir': ['CV'],
+    'cv-yarden-amir-he': ['CVHe'],
 }
 blob = {os.path.basename(p).split('.')[0]: p for p in glob.glob(S + 'pdfm/blob_m/*')}
 
@@ -42,6 +43,7 @@ section.pg h1, section.pg h2 { break-after: avoid; }
 section.pg table { font-size: 10px !important; }
 section.pg th { white-space: normal !important; vertical-align: bottom; }
 section.pg td, section.pg th { padding-left: 4px !important; padding-right: 4px !important; }
+section.pg a { color: #262422; text-underline-offset: 2px; }
 .mob-hide, svg.pencil { display: none !important; }
 section.pg > div > * { flex: none !important; }
 section.pg div[style*="text-align: right"], section.pg span[style*="text-align: right"] { text-align: left !important; }
@@ -56,7 +58,10 @@ JS = r"""
     sec.querySelectorAll('*').forEach((el) => {
       const st = el.getAttribute('style') || '';
       // grids: one column; image galleries of 3+ keep two
-      if (getComputedStyle(el).display === 'grid') {
+      // a narrow label column (years, categories) beside its items fits a phone as it is
+      const gtc = el.style.gridTemplateColumns || '';
+      const labelCol = /^\d+px minmax\(0(px)?,\s?1fr\)$/.test(gtc) && parseFloat(gtc) <= 80;
+      if (getComputedStyle(el).display === 'grid' && !labelCol) {
         const kids = [...el.children];
         const imgOnly = kids.every((k) => k.tagName === 'IMG' || (k.querySelector('img') && k.textContent.trim().length < 140));
         const allHaveImg = kids.every((k) => k.tagName === 'IMG' || k.querySelector('img'));
