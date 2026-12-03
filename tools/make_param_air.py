@@ -97,9 +97,12 @@ def crop(i, alt, w, h, n, idx, cap):
     pos = 100.0 * idx / (n - 1)
     return ('<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; width: %dpx; max-width: 100%%"><img src="/_blob/%s" alt="%s" style="display: block; width: %dpx; height: %dpx; aspect-ratio: %d / %d; object-fit: cover; object-position: %.2f%% 50%%; border-radius: 0"><figcaption style="%s">%s</figcaption></figure>'
             % (w, i, alt, w, h, w, h, pos, CAPS, cap))
-def cols(left, right, align='center', lw=250):
-    return ('<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: %dpx minmax(0, 1fr); gap: 40px; align-items: %s">'
-            '<div style="display: flex; flex-direction: column; gap: 14px">%s</div>%s</div>' % (lw, align, left, right))
+def cols(left, right=None, align='center', lw=250, gap=40, centre=False):
+    if centre:  # text and pictures as one group, centred on the page
+        return ('<div style="flex: 1; min-height: 0; display: flex; justify-content: center; align-items: %s; gap: %dpx">'
+                '<div style="width: %dpx; flex: none; display: flex; flex-direction: column; gap: 14px">%s</div>%s</div>' % (align, gap, lw, left, right))
+    return ('<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: %dpx minmax(0, 1fr); gap: %dpx; align-items: %s">'
+            '<div style="display: flex; flex-direction: column; gap: 14px">%s</div>%s</div>' % (lw, gap, align, left, right))
 def row(*figs, gap=16, align='flex-end'):
     return '<div style="display: flex; gap: %dpx; align-items: %s">%s</div>' % (gap, align, ''.join(figs))
 def colm(*items, gap=22, align='flex-start'):
@@ -206,7 +209,7 @@ page('Parametric objects · mashrabiya fabrication', cols(
 page('Parametric objects · mashrabiya installed', cols(
     tape('03D · MASHRABIYA') + h2('Installed')
     + p('Museum for Islamic Art, Jerusalem. The screens fill the gallery’s window niches, from the floor to the balcony.')
-    + mono('1 Nov 2026'),
+    + mono('1 Nov 2026'), gap=24, centre=True, right=
     row(fig('91f6e09dfa291dba0c72ede27fdca785', 'View down the gallery from above, lattice screens along the upper wall', 300, 533, 'Balcony, 17 Nov'),
         colm(fig('61b7a5050c21044d4a6ce4c872b4416b', 'Gallery wall with tall white lattice screens filling the window niches', 400, 301, 'Installed, 1 Nov'),
              fig('8441d5b93624847715058d8b4dc0ba3a', 'Full-height white lattice screen beside the blue Infinity wall', 400, 225, 'Beside the Infinity wall, 17 Nov'), gap=16),
