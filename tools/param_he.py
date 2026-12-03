@@ -133,7 +133,7 @@ HE = {
  'A ram pushes clay that compresses and answers late, so the Cura print strung and blobbed between the tubes':
    'בוכנה דוחפת חימר שנדחס ומגיב באיחור, ולכן ההדפסה מ־Cura השאירה חוטים וגושים בין הצינורות',
  'A 5x5 first-layer matrix (Z1.5–3.5mm × 90–150% clay) set the first layer at Z3.5mm':
-   'מטריצת שכבה ראשונה של %s (%s) קבעה את השכבה הראשונה ב־%s' % (B('5x5'), B('Z1.5–3.5mm × 90–150%'), B('Z3.5mm')),
+   'מטריצת שכבה ראשונה של %s (%s) קבעה שהשכבה הראשונה תהיה ב־%s' % (B('5x5'), B('Z1.5–3.5mm × 90–150%'), B('Z3.5mm')),
  'Four pairs of cylinders tested retraction at 1500, 2000, 3000, and 4000 units; 2500 sits between the two best outcomes':
    'בארבעה זוגות גלילים נבדקה נסיגה של 1500, 2000, 3000, ו־4000 יחידות; 2500 נמצא בין שתי התוצאות הטובות ביותר',
  'A double-wall ring in flow bands of 100, 92, 85, and 78%: 100% squashed, 78% delaminated, so 88%':
