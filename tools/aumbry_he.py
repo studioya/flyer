@@ -97,6 +97,9 @@ if __name__ == '__main__':
         h = h.replace('Aumbry<br>2.0', 'אמברי<br>%s' % B('2.0'))
         # concept page: the text sits at the top of its column, next to the heading and the image, not floating mid-page
         h = h.replace('grid-template-columns: 1.0fr 1.15fr; gap: 32px; align-items: center', 'grid-template-columns: 1.0fr 1.15fr; gap: 28px; align-items: start')
+        if n == '03':  # heading and spread centred vertically: an equal spacer above them, matching the one below
+            k = h.index('<div style="display: flex; flex-direction: column; gap: 8px">')
+            h = h[:k] + '<div style="flex: 1"></div>' + h[k:]
         # cover: the render cropped of its empty right edge, so the piece sits close to the text; same height as before
         h = h.replace('<img src="/_blob/07952e6710822ab6e7f68572d1c9de38"', '<img src="/_blob/c4406b25d69f46eebe064ce25ecbaafa"')
         h = h.replace('width: 100%; aspect-ratio: 1.294 / 1; object-fit: contain', 'width: 81.3%; aspect-ratio: 1300 / 1236; object-fit: contain')
