@@ -105,8 +105,8 @@ HE = {
  'Beside the Infinity wall, 17 Nov': 'ליד קיר Infinity, %s' % B('17.11'),
  # 10 muddler
  'Rewriting G-code until a bowl becomes a nest': 'לשכתב %s עד שקערה הופכת לקן' % GC,
- 'A script reads the G-code, shifts the X and Y of each G1 move by a variable amount, and jitters the print order within each layer. The printer follows the new file faithfully, and a clean bowl comes out as a nest.':
-   'סקריפט קורא את ה־%s, מזיז את ה־X וה־Y של כל תנועת G1 בשיעור משתנה, ומערבב את סדר ההדפסה בתוך כל שכבה. המדפסת מבצעת את הקובץ החדש בנאמנות, וקערה נקייה יוצאת ממנה כקן.' % GC,
+ 'A Grasshopper script I wrote, with no AI involved, reads the G-code, shifts the X and Y of each G1 move by a variable amount, and jitters the print order within each layer. The printer follows the new file faithfully, and a clean bowl comes out as a nest.':
+   'סקריפט Grasshopper שכתבתי, בלי AI, קורא את ה־%s, מזיז את ה־X וה־Y של כל תנועת G1 בשיעור משתנה, ומערבב את סדר ההדפסה בתוך כל שכבה. המדפסת מבצעת את הקובץ החדש בנאמנות, וקערה נקייה יוצאת ממנה כקן.' % GC,
  'corrupt gcode / gcode_gh · 2022': '%s · 2022' % B('corrupt gcode / gcode_gh'),
  'Two white 3D-printed bowls on dark felt: a clean bowl with smooth rings, and its muddled twin, tangled like a nest': 'שתי קערות לבנות בהדפסת תלת־ממד על לבד כהה: קערה נקייה עם טבעות חלקות, ותאומתה המבולבלת, סבוכה כמו קן',
  '<b><i>G-code muddler</i></b> (2022; 3D printed) · the clean bowl and the same file, muddled': '<b><i>מבלבל %s</i></b> (2022; הדפסת תלת־ממד) · הקערה הנקייה, ואותו קובץ אחרי הבלבול' % GC,

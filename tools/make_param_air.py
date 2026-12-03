@@ -222,7 +222,7 @@ page('Parametric objects · G-code muddler',
     '<div style="display: flex; gap: 40px; align-items: flex-start">'
     '<div style="width: 250px; display: flex; flex-direction: column; gap: 14px">'
     + tape('04A · G-CODE MUDDLER') + h2('Rewriting G-code until a bowl becomes a nest')
-    + p('A script reads the G-code, shifts the X and Y of each G1 move by a variable amount, and jitters the print order within each layer. The printer follows the new file faithfully, and a clean bowl comes out as a nest.')
+    + p('A Grasshopper script I wrote, with no AI involved, reads the G-code, shifts the X and Y of each G1 move by a variable amount, and jitters the print order within each layer. The printer follows the new file faithfully, and a clean bowl comes out as a nest.')
     + mono('corrupt gcode / gcode_gh · 2022')
     + '</div>' + fig('3db00a7212eb9981448d5d7b7a4fde84', 'Two white 3D-printed bowls on dark felt: a clean bowl with smooth rings, and its muddled twin, tangled like a nest', 597, 361, '<b><i>G-code muddler</i></b> (2022; 3D printed) · the clean bowl and the same file, muddled', serif=True)
     + '</div></div>', '10')
