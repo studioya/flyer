@@ -158,14 +158,14 @@ HE = {
  'A printed test arc held against a lit lamp, its diagonal stripes glowing through the clear wall': 'קשת ניסוי מודפסת מוחזקת מול מנורה דולקת, הפסים האלכסוניים זוהרים דרך הדופן השקופה',
  '<b><i>Moiré lampshade, test arc</i></b> (2026; PLA) · against a lamp': '<b><i>אהיל מוארה, קשת ניסוי</i></b> (2026; PLA) · מול מנורה',
  # 16 moire pattern
- 'Two patterns from one seed': 'שתי דוגמאות מגרעין אחד',
+ 'Two patterns from one seed': 'שתי דוגמאות מגרעין&nbsp;אחד',
  'Claude wrote the generator per my instructions: both patterns drawn from one seed and written straight to G-code, the filament swapped inside each layer, and every stripe end softened into a ramp that never overlaps its neighbour.':
    'את המחולל כתב Claude לפי ההנחיות שלי: שתי הדוגמאות נגזרות מגרעין אחד ונכתבות ישר ל־%s, הפילמנט מתחלף בתוך כל שכבה, וכל קצה פס מתרכך לשיפוע שאף פעם לא חופף לשכן שלו.' % GC,
  'Three panels: the inner stripes, the outer ribs, and both nested, where the moiré appears': 'שלושה לוחות: הפסים הפנימיים, הצלעות החיצוניות, ושניהם זה בתוך זה, שם מופיע המוארה',
  'Inner stripes (64 lines at −23°), outer ribs (59 at −31°), and both nested: the moiré · seed 1340':
    'פסים פנימיים (64 קווים ב־%s), צלעות חיצוניות (59 ב־%s), ושניהם זה בתוך זה: המוארה · גרעין 1340' % (B('−23°'), B('−31°')),
  # 17 moire ramps
- 'Ramps that drift, by rule': 'שיפועים שנודדים, לפי כלל',
+ 'Ramps that drift, by rule': 'שיפועים שנודדים, לפי&nbsp;כלל',
  'Each stripe and rib is up to three lines deep. At its end every line stops a little short of the one beneath, so the end steps down as a ramp':
    'כל פס וכל צלע בעומק של עד שלושה קווים. בקצה, כל קו נעצר מעט לפני הקו שמתחתיו, וכך הקצה יורד במדרגות כמו שיפוע',
  'The first test rings used fixed 45° ends, one line width shorter per line. They read as hard steps':
@@ -177,7 +177,7 @@ HE = {
  'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps, with the no-overlap rule worked through': 'שכבה אחת של החלק החיצוני מלמעלה: קצוות הצלעות של %s מהניסויים הראשונים מול השיפועים הרכים, אחרי הפעלת כלל אי־החפיפה' % B('45°'),
  'One layer from above: fixed 45° ends, then soft ramps and the rule': 'שכבה אחת מלמעלה: קצוות קבועים של %s, ואחר כך שיפועים רכים והכלל' % B('45°'),
  'before: fixed 45° ends': 'לפני: קצוות קבועים של \u200e45°\u200e', 'after: ramps that drift': 'אחרי: שיפועים שנודדים',
- '30 × 28mm, seen from outside · inner, middle, outer line': '\u200e30 × 28mm\u200e, מבט מבחוץ · קו פנימי, אמצעי, חיצוני',
+ '30 × 28mm, seen from outside · inner, middle, outer line': '\u202a30 × 28mm\u202c, מבט מבחוץ · קו פנימי, אמצעי, חיצוני',  # plain text: it is drawn inside an SVG, where <bdi> does not work
  'The total effect, before and after · illustrative, drawn to the generator’s dimensions, range, and drift': 'האפקט הכולל, לפני ואחרי · להמחשה, משורטט לפי המידות, הטווח, והנדידה של המחולל',
  # footer
  'yardenamir.com': 'yardenamir.com',

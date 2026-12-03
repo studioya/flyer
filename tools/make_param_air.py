@@ -394,7 +394,7 @@ page('Parametric objects · moiré lampshade ramps',
           'The first test rings used fixed 45° ends, one line width shorter per line. They read as hard steps',
           'So I coded the variance, with Claude: each ramp’s length follows smooth seeded noise, 0.8–2.8mm, swinging about every 22mm of height and changing at most 0.1mm per layer',
           'One rule keeps neighbours apart: two ramps facing each other across a gap may meet at the skin, never overlap. Where they would, both shorten by the same factor. Across the shade that touches 6.2% of the stripe gaps and 0.6% of the rib gaps'])
-    + '</div>' + colm(fig('31ff3c2d832ca74fff6f633731efaf5d' if LANG == 'he' else 'f712aac31186eeb399091e7121f393c0', 'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps, with the no-overlap rule worked through', 460, 213,
+    + '</div>' + colm(fig('def79423fb1848af9efe17d5ccc200fd' if LANG == 'he' else 'f712aac31186eeb399091e7121f393c0', 'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps, with the no-overlap rule worked through', 460, 213,
              'One layer from above: fixed 45° ends, then soft ramps and the rule'),
          '<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; width: 460px; max-width: 100%">' + ramp_chart()
          + '<figcaption style="%s">%s</figcaption></figure>' % (CAPS, L('The total effect, before and after · illustrative, drawn to the generator’s dimensions, range, and drift')),
