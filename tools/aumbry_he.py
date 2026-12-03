@@ -14,7 +14,7 @@ T = {
  'PORTFOLIO 03 / 03&nbsp;·': 'תיק עבודות %s&nbsp;·' % B('03 / 03'),
  'HISTORICAL CRAFT → DESIGN PROPOSAL': 'מלאכה היסטורית ← הצעה עיצובית',
  'A late-medieval food cupboard, redesigned for digital fabrication: each hand-made feature of the original answered by its machine-age counterpart.':
-   'ארון מזון מסוף ימי הביניים, שעוצב מחדש לייצור דיגיטלי: לכל פרט שנעשה במקור ביד יש מקבילה מעידן המכונה.',
+   'ארון מזונות מסוף ימי הביניים, שעוצב מחדש לייצור דיגיטלי: לכל פרט שנעשה במקור ביד יש מקבילה מעידן המכונה.',
  'The original': 'המקור', 'The concept': 'הקונספט', 'Four translations': 'ארבעה תרגומים',
  'Aumbry 2.0: toward production': '%s: לקראת ייצור' % B('Aumbry 2.0'),
  'Proposal for Jerusalem Design Week 2024 · developed for CNC, 2025': 'הצעה לשבוע העיצוב ירושלים 2024 · פותח ל־CNC, 2025',
@@ -25,7 +25,7 @@ T = {
  'Render of the proposed display: the oak aumbry on a plinth, with its milled side panels hung flat on the wall beside it':
    'הדמיה של התצוגה המוצעת: ארון האלון על בסיס, ולוחות הצד המכורסמים תלויים שטוחים על הקיר לצדו',
  # 02 the original
- '01 · THE ORIGINAL': '01 · המקור', 'The honoured ancestor of the cupboard': 'האב הקדמון המכובד של הארון',
+ '01 · THE ORIGINAL': '01 · המקור', 'The honoured ancestor of the cupboard': 'האב הקדמון המכובד של המזווה',
  'Today an aumbry is a church cupboard for sacred vessels. In the 1400s and 1500s it was just as common in homes, as a locked store for food. The church sanctified its form; outside the church it kept evolving, into the pantry, the kitchen cabinet, and the bookcase.':
    'היום אמברי הוא ארון כנסייה לכלי קודש. במאות ה־15 וה־16 הוא היה נפוץ באותה מידה בבתים, כארון נעול לאחסון מזון. הכנסייה קידשה את צורתו; מחוץ לכנסייה הוא המשיך להתפתח, למזווה, לארון המטבח, ולכוננית הספרים.',
  'Its front is pierced with Gothic tracery, and not only for ornament: the openings ventilate the case, with cloth fixed behind them against insects. The joinery is basic: rabbets, dados, and nails.':
@@ -95,5 +95,8 @@ if __name__ == '__main__':
     for n in ('01', '02', '03', '04', '06'):
         h, miss = hebrew_pdf.hebrew(open(os.path.join(root, 'project', 'Aumbry%s.dc.html' % n)).read(), int(n))
         h = h.replace('Aumbry<br>2.0', 'אמברי<br>%s' % B('2.0'))
+        # cover: the render cropped of its empty right edge, so the piece sits close to the text; same height as before
+        h = h.replace('<img src="/_blob/07952e6710822ab6e7f68572d1c9de38"', '<img src="/_blob/c4406b25d69f46eebe064ce25ecbaafa"')
+        h = h.replace('width: 100%; aspect-ratio: 1.294 / 1; object-fit: contain', 'width: 81.3%; aspect-ratio: 1300 / 1236; object-fit: contain')
         open(os.path.join(root, 'project', 'AumbryHe%s.dc.html' % n), 'w').write(h)
         print('AumbryHe' + n, 'untranslated:', [m for m in miss if m not in ('Rhino', 'Grasshopper')] or 'none')
