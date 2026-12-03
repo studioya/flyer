@@ -330,7 +330,8 @@ page('Parametric objects · moiré lampshade',
 # 16 moire lampshade, the pattern and the split
 page('Parametric objects · moiré lampshade pattern',
     '<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px">'
-    '<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: end">'
+    # the Hebrew heading sets on one line, so its column is wider there
+    '<div style="display: grid; grid-template-columns: %dpx minmax(0, 1fr); gap: 40px; align-items: end">' % (380 if LANG == 'he' else 300) +
     '<div style="display: flex; flex-direction: column; gap: 14px">' + tape('06B · MOIRÉ LAMPSHADE') + h2('Two patterns from one seed') + '</div>'
     '<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45"><div style="font-family: %s; font-size: 12px; color: #5F5A52">%s</div>' % (MONO, L('THE SPLIT'))
     + '<div>' + L("Claude wrote the generator per my instructions: both patterns drawn from one seed and written straight to G-code, the filament swapped inside each layer, and every stripe end softened into a ramp that never overlaps its neighbour.") + '</div></div></div>'
