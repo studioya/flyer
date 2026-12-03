@@ -39,7 +39,9 @@ const {chromium} = require('playwright');
 # the bar: two plain ink-outlined links, square corners, a 44px touch height
 BAR_CSS = """
 body { max-width: 560px; margin: 0 auto !important; }
-.cvbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; padding: 16px 22px; }
+.cvbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; padding: 16px 22px; }
+/* the CV a point larger than the PDF's phone layout: everything in it scales together */
+section.pg { zoom: 1.09; }
 .cvbar a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 14px;
   border: 1px solid #262422; color: #262422; text-decoration: none; font: 500 13px/1.2 'IBM Plex Mono', 'IBM Plex Sans Hebrew', ui-monospace, Menlo, monospace; }
 .cvbar a.get { background: #262422; color: #FFFFFF; }
