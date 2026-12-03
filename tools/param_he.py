@@ -111,13 +111,13 @@ HE = {
  'Two white 3D-printed bowls on dark felt: a clean bowl with smooth rings, and its muddled twin, tangled like a nest': 'שתי קערות לבנות בהדפסת תלת־ממד על לבד כהה: קערה נקייה עם טבעות חלקות, ותאומתה המבולבלת, סבוכה כמו קן',
  '<b><i>G-code muddler</i></b> (2022; 3D printed) · the clean bowl and the same file, muddled': '<b><i>מבלבל %s</i></b> (2022; הדפסת תלת־ממד) · הקערה הנקייה, ואותו קובץ אחרי הבלבול' % GC,
  # 11 muddler process
- 'Same lines, shifted and reordered': 'אותן שורות, מוזזות ובסדר אחר',
+ 'Same lines, shifted and reordered': 'אותן שורות, נקודות זזות ובסדר אחר',
  'Toolpath of one layer': 'מסלול הכלי של שכבה אחת', 'The toolpath with shifted coordinates': 'מסלול הכלי עם קואורדינטות מוזזות',
  'The toolpath with jittered print order': 'מסלול הכלי עם סדר הדפסה מעורבב', 'Simulated print before: a clean bowl': 'הדמיית הדפסה לפני: קערה נקייה',
  'Simulated print after: the nest': 'הדמיית הדפסה אחרי: הקן',
  '01 Toolpath, one layer': '01 מסלול הכלי, שכבה אחת', '02 Shift coordinates': '02 הזזת קואורדינטות', '03 Jitter print order': '03 ערבוב סדר ההדפסה',
  '04 Before: clean bowl': '04 לפני: קערה נקייה', '05 After: the nest': '05 אחרי: הקן',
- 'ORIGINAL · LAYER 30': 'מקור · שכבה 30', 'MUDDLED · SAME LINES, SHIFTED + REORDERED': 'מבולבל · אותן שורות, מוזזות ובסדר אחר',
+ 'ORIGINAL · LAYER 30': 'מקור · שכבה 30', 'MUDDLED · SAME LINES, SHIFTED + REORDERED': 'מבולבל · אותן שורות, נקודות זזות ובסדר אחר',
  'Red pencil: the lines that moved · illustrative, from the same simulation as the drawings': 'עיפרון אדום: השורות שזזו · להמחשה, מאותה הדמיה שממנה נלקחו השרטוטים',
  # 12 candelabra
  'A coral in clay, printed line by line': 'אלמוג מחימר, מודפס קו אחרי קו',
