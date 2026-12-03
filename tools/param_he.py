@@ -129,7 +129,7 @@ HE = {
  'The candelabra on a black dish, a yellow and a red candle burning in two of its tubes': 'הפמוט על צלחת שחורה, נר צהוב ונר אדום דולקים בשניים מהצינורות',
  'In use': 'בשימוש',
  # 13 candelabra tests
- 'Cura left strings. Test prints set the numbers.': 'ב־Cura נשארו חוטים. הדפסות ניסוי קבעו את המספרים.',
+ 'Cura left strings. Test prints set the numbers.': 'ב־Cura נשארו חוטים. הדפסות ניסוי קבעו את הפרמטרים.',
  'A ram pushes clay that compresses and answers late, so the Cura print strung and blobbed between the tubes':
    'בוכנה דוחפת חימר שנדחס ומגיב באיחור, ולכן ההדפסה מ־Cura השאירה חוטים וגושים בין הצינורות',
  'A 5x5 first-layer matrix (Z1.5–3.5mm × 90–150% clay) set the first layer at Z3.5mm':
