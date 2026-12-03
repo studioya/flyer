@@ -39,7 +39,7 @@ T = {
  # 03 concept
  '02 · CONCEPT': '02 · קונספט', 'Between the sanctified and the new': 'בין המקודש לחדש',
  'Schwarz stays faithful to one 15th-century piece and the craft of its time. I took his plan and redesigned the aumbry knowing it would be made by digital means, not by hand tools alone. Particular motifs were changed to make its digital making visible, while keeping its identity as a link in the long chain of storage furniture.':
-   'שוורץ נאמן לפריט אחד מהמאה ה־15 ולמלאכה של זמנו. לקחתי את התוכנית שלו ועיצבתי את הארון מחדש בידיעה שייוצר באמצעים דיגיטליים, ולא רק בכלי יד. שיניתי כמה מוטיבים כדי שהייצור הדיגיטלי יהיה גלוי, ושמרתי על זהותו של הארון כחוליה בשרשרת הארוכה של רהיטי האחסון.',
+   'שוורץ נאמן לפריט המקורי מהמאה ה־15 ולמלאכה של זמנו. לקחתי את התוכנית שלו ועיצבתי את הארון מחדש בידיעה שייוצר באמצעים דיגיטליים, ולא רק בכלים ידניים. שיניתי כמה מוטיבים כדי שהייצור הדיגיטלי יהיה גלוי, ושמרתי על זהותו של הארון כחוליה בשרשרת הארוכה של רהיטי האחסון.',
  'MATERIALS': 'חומרים', 'SIZE': 'מידות', 'TOOLS': 'כלים',
  'Three-ply oak board, anodised aluminium T-tracks, plastic dowels, metal hardware': 'לוח אלון תלת־שכבתי, מסילות T מאלומיניום מאולגן, דיבלים מפלסטיק, פרזול מתכת',
  '102 W × 44 D × 110 H cm': '%s (רוחב × עומק × גובה)' % B('102 × 44 × 110cm'),
@@ -52,7 +52,7 @@ T = {
  'Hand-carved Gothic piercing': 'ניקוב גותי מגולף ביד', 'Stepped milled tracery': 'סבכה מכורסמת במדרגות',
  'Hand carving → stepped “contour” milling. The Gothic identity stays; the terraces show the machine that made it.':
    'גילוף ביד ← כרסום "קווי גובה" במדרגות. הזהות הגותית נשארת; המדרגות חושפות את המכונה שיצרה אותן.',
- 'Nailed carcase, hand tools': 'גוף ממוסמר, כלי יד', 'Dowel heads on the top': 'ראשי דיבלים על המכסה',
+ 'Nailed carcase, hand tools': 'גוף ממוסמר, כלים ידניים', 'Dowel heads on the top': 'ראשי דיבלים על המכסה',
  'Nails → IKEA plastic dowels. The original was simply nailed; the dowel winks at the consumer world this piece lives in.':
    'מסמרים ← דיבלים מפלסטיק של איקאה. המקור פשוט מוסמר; הדיבל קורץ לעולם הצרכני שבו הארון הזה חי.',
  'Forged lock and key': 'מנעול ומפתח מחושלים', 'RFID plate on a track': 'לוחית RFID על מסילה',
@@ -80,7 +80,7 @@ ALT = {
  'Close render of the door: stepped, milled tracery between dark aluminium tracks': 'הדמיה קרובה של הדלת: סבכה מכורסמת במדרגות בין מסילות אלומיניום כהות',
  'Hand-carved Gothic piercing': 'ניקוב גותי מגולף ביד',
  'The four-pointed motif in the milled door tracery: each curve and diamond steps down in terraces, the marks of contour milling': 'המוטיב בעל ארבעת הקצוות בסבכת הדלת: כל קשת ומעוין יורדים במדרגות, סימני כרסום קווי גובה',
- 'Nailed carcase, hand tools': 'גוף ממוסמר, כלי יד', 'Dowel heads on the top': 'ראשי דיבלים על המכסה',
+ 'Nailed carcase, hand tools': 'גוף ממוסמר, כלים ידניים', 'Dowel heads on the top': 'ראשי דיבלים על המכסה',
  'Line drawing of a white plastic furniture dowel: a disc head on a barbed shank, and its round head seen from above': 'שרטוט קווי של דיבל רהיטים מפלסטיק לבן: ראש עגול על גוף משונן, והראש במבט מלמעלה',
  'Forged lock and key': 'מנעול ומפתח מחושלים', 'RFID plate on a track': 'לוחית RFID על מסילה',
  'Shiplap: room for wood to move': 'שילוב לוחות: מקום לעץ לזוז',
@@ -95,6 +95,8 @@ if __name__ == '__main__':
     for n in ('01', '02', '03', '04', '06'):
         h, miss = hebrew_pdf.hebrew(open(os.path.join(root, 'project', 'Aumbry%s.dc.html' % n)).read(), int(n))
         h = h.replace('Aumbry<br>2.0', 'אמברי<br>%s' % B('2.0'))
+        # concept page: the text sits at the top of its column, next to the heading and the image, not floating mid-page
+        h = h.replace('grid-template-columns: 1.0fr 1.15fr; gap: 32px; align-items: center', 'grid-template-columns: 1.0fr 1.15fr; gap: 28px; align-items: start')
         # cover: the render cropped of its empty right edge, so the piece sits close to the text; same height as before
         h = h.replace('<img src="/_blob/07952e6710822ab6e7f68572d1c9de38"', '<img src="/_blob/c4406b25d69f46eebe064ce25ecbaafa"')
         h = h.replace('width: 100%; aspect-ratio: 1.294 / 1; object-fit: contain', 'width: 81.3%; aspect-ratio: 1300 / 1236; object-fit: contain')

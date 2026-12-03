@@ -103,6 +103,9 @@ def hebrew(h, n):
         if s in T: h = h.replace('>' + m + '<', '>' + m.replace(s, T[s]) + '<')
         elif re.search(r'[A-Za-z]{3,}', s) and s not in ('yardenamir.com', 'studio@yardenamir.com', '@yardenamirstudio') and not re.fullmatch(r'[\d.+–%×mcm/s ]+', s):
             missing.append(s)
+    # text nodes are visited in set order, so an isolated run can be isolated twice; collapse the doubles
+    bd = '<bdi dir="ltr" style="white-space: nowrap">'
+    while bd + bd in h: h = re.sub(re.escape(bd + bd) + r'(.*?)</bdi></bdi>', lambda m: bd + m.group(1) + '</bdi>', h)
     for a, b in ALT.items(): h = h.replace('alt="%s"' % a, 'alt="%s"' % b)
     for a in re.findall(r'alt="([^"]*[A-Za-z]{4,}[^"]*)"', h): missing.append('ALT ' + a)
     title = re.search(r'<title>([^<]*)</title>', h).group(1)
