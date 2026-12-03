@@ -66,8 +66,17 @@ def seps(t):
         if len(p) <= 28:
             out.append('<span style="white-space: nowrap">%s%s</span>' % (p, dot))
         else:
-            head, _, last = p.rpartition(' ')
-            out.append('%s <span style="white-space: nowrap">%s%s</span>' % (head, last, dot))
+            # keep the last word with its dot, splitting only at a space outside any tag (a <bdi> run counts as one word)
+            depth, cut = 0, -1
+            for k2, ch in enumerate(p):
+                if ch == '<': depth += 1
+                elif ch == '>': depth -= 1
+                elif ch == ' ' and depth == 0: cut = k2
+            if '<bdi' in p:  # never split inside an isolated Latin run
+                m = list(re.finditer(r'<bdi[^>]*>.*?</bdi>', p))
+                cut = max([c for c in [cut] if not any(x.start() <= c < x.end() for x in m)] + [-1])
+            head, last = (p[:cut], p[cut + 1:]) if cut >= 0 else ('', p)
+            out.append('%s <span style="white-space: nowrap">%s%s</span>' % (head, last, dot) if head else '<span style="white-space: nowrap">%s%s</span>' % (last, dot))
     return ' '.join(out)
 def mono(t, rule=True): return '<div style="%s%s">%s</div>' % (CAPS, '; ' + RULE if rule else '', seps(L(t)))
 def ol(items, start=1):
