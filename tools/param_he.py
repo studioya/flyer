@@ -131,7 +131,7 @@ HE = {
  # 13 candelabra tests
  'Cura left strings. Test prints set the numbers.': 'ב־Cura נשארו חוטים. הדפסות ניסוי קבעו את הפרמטרים.',
  'A ram pushes clay that compresses and answers late, so the Cura print strung and blobbed between the tubes':
-   'בוכנה דוחפת חימר שנדחס ומגיב באיחור, ולכן ההדפסה מ־Cura השאירה חוטים וגושים בין הצינורות',
+   'בוכנה דוחפת חימר שנדחס ומגיב באיחור, ולכן ההדפסה מ־Cura השאירה חוטים וגושים בין&nbsp;הצינורות',
  'A 5x5 first-layer matrix (Z1.5–3.5mm × 90–150% clay) set the first layer at Z3.5mm':
    'מטריצת שכבה ראשונה של %s (%s) קבעה שהשכבה הראשונה תהיה ב־%s' % (B('5x5'), B('Z1.5–3.5mm × 90–150%'), B('Z3.5mm')),
  'Four pairs of cylinders tested retraction at 1500, 2000, 3000, and 4000 units; 2500 sits between the two best outcomes':
@@ -151,19 +151,19 @@ HE = {
  'Layer 30 from above: double outer wall with fuzzy skin, support cylinders, and corbels joined into one line': 'שכבה 30 מלמעלה: דופן חיצונית כפולה עם מעטפת מחוספסת, גלילי תמיכה, וזיזים שמחוברים לקו אחד',
  'Layer 30, one continuous line · 2.5mm lines, 1.8mm layers, 88% flow': 'שכבה 30, קו רציף אחד · קווים של %s, שכבות של %s, זרימה של %s' % (B('2.5mm'), B('1.8mm'), B('88%')),
  # 15 moire
- 'A moiré you turn by hand': 'מוארה שמסובבים ביד',
+ 'A moiré you turn by hand': 'מוארה (%s) שמסובבים ביד' % B('moiré'),
  'Two printed cylinders sit one inside the other. The inner one is clear PLA with coloured stripes on its inside face; the outer one has fine ribs on its outside. Turn the outer cylinder and the two sets of lines interfere, so a moiré moves through the light.':
    'שני גלילים מודפסים, אחד בתוך השני. הפנימי מ־PLA שקוף עם פסים צבעוניים בצדו הפנימי; לחיצוני צלעות דקות בצדו החיצוני. מסובבים את הגליל החיצוני, ושתי מערכות הקווים יוצרות יחד מוארה שנע באור.',
  'In development · Snapmaker U1, four heads · Python → G-code, no slicer · Nov 2026': 'בפיתוח · %s, ארבעה ראשים · Python ← %s, בלי סלייסר · %s' % (B('Snapmaker U1'), GC, B('11.2026')),
  'A printed test arc held against a lit lamp, its diagonal stripes glowing through the clear wall': 'קשת ניסוי מודפסת מוחזקת מול מנורה דולקת, הפסים האלכסוניים זוהרים דרך הדופן השקופה',
  '<b><i>Moiré lampshade, test arc</i></b> (2026; PLA) · against a lamp': '<b><i>אהיל מוארה, קשת ניסוי</i></b> (2026; PLA) · מול מנורה',
  # 16 moire pattern
- 'Two patterns from one seed': 'שתי דוגמאות מזרע אחד',
+ 'Two patterns from one seed': 'שתי דוגמאות מגרעין אחד',
  'Claude wrote the generator per my instructions: both patterns drawn from one seed and written straight to G-code, the filament swapped inside each layer, and every stripe end softened into a ramp that never overlaps its neighbour.':
-   'את המחולל כתב Claude לפי ההנחיות שלי: שתי הדוגמאות נגזרות מזרע אחד ונכתבות ישר ל־%s, הפילמנט מתחלף בתוך כל שכבה, וכל קצה פס מתרכך לשיפוע שאף פעם לא חופף לשכן שלו.' % GC,
+   'את המחולל כתב Claude לפי ההנחיות שלי: שתי הדוגמאות נגזרות מגרעין אחד ונכתבות ישר ל־%s, הפילמנט מתחלף בתוך כל שכבה, וכל קצה פס מתרכך לשיפוע שאף פעם לא חופף לשכן שלו.' % GC,
  'Three panels: the inner stripes, the outer ribs, and both nested, where the moiré appears': 'שלושה לוחות: הפסים הפנימיים, הצלעות החיצוניות, ושניהם זה בתוך זה, שם מופיע המוארה',
  'Inner stripes (64 lines at −23°), outer ribs (59 at −31°), and both nested: the moiré · seed 1340':
-   'פסים פנימיים (64 קווים ב־%s), צלעות חיצוניות (59 ב־%s), ושניהם זה בתוך זה: המוארה · זרע 1340' % (B('−23°'), B('−31°')),
+   'פסים פנימיים (64 קווים ב־%s), צלעות חיצוניות (59 ב־%s), ושניהם זה בתוך זה: המוארה · גרעין 1340' % (B('−23°'), B('−31°')),
  # 17 moire ramps
  'Ramps that drift, by rule': 'שיפועים שנודדים, לפי כלל',
  'Each stripe and rib is up to three lines deep. At its end every line stops a little short of the one beneath, so the end steps down as a ramp':
@@ -171,7 +171,7 @@ HE = {
  'The first test rings used fixed 45° ends, one line width shorter per line. They read as hard steps':
    'בטבעות הניסוי הראשונות הקצוות היו בזווית קבועה של %s: כל קו קצר מקודמו ברוחב קו אחד. התוצאה נראתה כמו מדרגות חדות' % B('45°'),
  'So I coded the variance, with Claude: each ramp’s length follows smooth seeded noise, 0.8–2.8mm, swinging about every 22mm of height and changing at most 0.1mm per layer':
-   'אז קודדתי את השונות, יחד עם Claude: אורך כל שיפוע נקבע לפי רעש חלק שנגזר מזרע, בטווח %s, משתנה בערך כל %s לגובה, ולכל היותר ב־%s בין שכבה לשכבה' % (B('0.8–2.8mm'), B('22mm'), B('0.1mm')),
+   'אז קודדתי את השונות, יחד עם Claude: אורך כל שיפוע נקבע לפי רעש חלק שנגזר מגרעין, בטווח %s, משתנה בערך כל %s לגובה, ולכל היותר ב־%s בין שכבה לשכבה' % (B('0.8–2.8mm'), B('22mm'), B('0.1mm')),
  'One rule keeps neighbours apart: two ramps facing each other across a gap may meet at the skin, never overlap. Where they would, both shorten by the same factor. Across the shade that touches 6.2% of the stripe gaps and 0.6% of the rib gaps':
    'כלל אחד מרחיק בין שכנים: שני שיפועים שפונים זה לזה משני צדי רווח יכולים להיפגש במעטפת, אבל אף פעם לא לחפוף. במקום שבו היו חופפים, שניהם מתקצרים באותו יחס. בכל האהיל זה קורה ב־%s מהרווחים בין הפסים וב־%s מהרווחים בין הצלעות' % (B('6.2%'), B('0.6%')),
  'One layer of the outer part from above: the first tests’ 45° rib ends against the soft ramps, with the no-overlap rule worked through': 'שכבה אחת של החלק החיצוני מלמעלה: קצוות הצלעות של %s מהניסויים הראשונים מול השיפועים הרכים, אחרי הפעלת כלל אי־החפיפה' % B('45°'),

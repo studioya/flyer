@@ -82,7 +82,10 @@ def mono(t, rule=True): return '<div style="%s%s">%s</div>' % (CAPS, '; ' + RULE
 def ol(items, start=1):
     return ('<ol start="%d" style="margin: 6px 0 0; padding: 12px 0 0 22px; %s; %s; color: #262422; display: flex; flex-direction: column; gap: 6px">%s</ol>'
             % (start, RULE, CAPS, ''.join('<li>%s</li>' % L(i) for i in items)))
+# Hebrew copies of drawings whose labels are in English (rendered from the same SVGs, labels translated)
+IMG_HE = {'1fa3f7ef0c483bb716756dc57f8fa72c': 'd8b03eed48b53c02ef448fef1f2d82c4', '772fefe59e3633d666826fd83cd0993c': 'ac692f2881a26966fbc8c5c664ed60ee'}
 def img(i, alt, w, h, extra=''):
+    if LANG == 'he': i = IMG_HE.get(i, i)
     return '<img src="/_blob/%s" alt="%s" style="display: block; width: %dpx; height: %dpx; object-fit: contain; border-radius: 0%s">' % (i, alt, w, h, extra)
 def fig(i, alt, w, h, cap, serif=False, credit=None):
     alt, cap = re.sub(r'<[^>]+>', '', L(alt)), L(cap)  # alt text is plain text, no markup
