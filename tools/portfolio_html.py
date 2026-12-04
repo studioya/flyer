@@ -6,7 +6,7 @@ Each takes the phone layout that mobile.py builds (out/<doc>-mobile.html), lets 
 keeps the finished markup and styles without the script, and adds a bar at the top and the bottom: back to the
 flyer, and the desktop PDF to download. Pictures go to /img/ on the site (shared by both languages), loaded lazily.
 
-A tap on a picture opens its largest copy in a new tab, from /img/full/: a Drive original where one was found and
+A tap on a picture opens its largest copy over the page, from /img/full/: a Drive original where one was found and
 verified to be the same picture (drive_orig/), else the canvas upload when it is larger than the phone copy.
 
 Usage: portfolio_html.py <mobile.py out folder> <blob_m folder> <studioya.github.io checkout> [<canvas blob folder> <drive originals folder>]"""
@@ -51,13 +51,42 @@ body { max-width: 560px; margin: 0 auto !important; }
 .cvbar a:focus-visible { outline: 2px solid #262422; outline-offset: 2px; }
 @media (hover: hover) { .cvbar a.get:hover { background: repeating-linear-gradient(45deg, #262422 0 2.4px, #4a4642 2.4px 4.8px); } }
 section.pg img[data-full] { cursor: zoom-in; }
+.zoom { position: fixed; inset: 0; z-index: 10; background: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: auto; touch-action: pinch-zoom; cursor: zoom-out; }
+.zoom[hidden] { display: none; }
+.zoom img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.zoom-x { position: fixed; top: 12px; inset-inline-end: 12px; width: 44px; height: 44px; border: 1px solid #262422; background: #FFFFFF; color: #262422; font: 400 24px/1 'IBM Plex Mono', ui-monospace, monospace; cursor: pointer; }
+.zoom-x:focus-visible { outline: 2px solid #262422; outline-offset: 2px; }
 /* the PDF's pages follow one another on the web page, a hairline between them */
 section.pg + section.pg { border-top: 1px solid rgba(38, 36, 34, 0.18); }
 """
 
-# a tap on a picture opens its largest copy in a new tab, where it can be zoomed
-ZOOM_JS = "document.addEventListener('click', function (e) { var i = e.target.closest && e.target.closest('img[data-full]');"\
-          " if (i) window.open(i.getAttribute('data-full'), '_blank', 'noopener'); });"
+# a tap on a picture opens its largest copy over the page itself: a full-screen view on the page's white, the picture
+# fitted to the screen and free to pinch-zoom; a tap, the close button, Escape, or the phone's back button returns to the
+# same place in the page
+ZOOM_JS = r"""
+(function () {
+  var box = document.createElement('div'); box.className = 'zoom'; box.hidden = true;
+  box.innerHTML = '<button type="button" class="zoom-x" aria-label="' + (document.documentElement.lang === 'he' ? 'סגירה' : 'Close') + '">×</button><img alt="">';
+  document.body.appendChild(box);
+  var big = box.querySelector('img'), open = false;
+  function show(i) {
+    big.src = i.getAttribute('data-full'); big.alt = i.alt; box.hidden = false; open = true;
+    document.documentElement.style.overflow = 'hidden'; history.pushState({zoom: 1}, '');
+  }
+  function hide(fromHistory) {
+    if (!open) return; open = false; box.hidden = true; big.removeAttribute('src');
+    document.documentElement.style.overflow = '';
+    if (!fromHistory) history.back();
+  }
+  document.addEventListener('click', function (e) {
+    var i = e.target.closest && e.target.closest('section.pg img[data-full]');
+    if (i) { e.preventDefault(); show(i); }
+  });
+  box.addEventListener('click', function () { hide(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(false); });
+  window.addEventListener('popstate', function () { hide(true); });
+})();
+"""
 
 if __name__ == '__main__':
     got = json.loads(subprocess.run(['node', '-e', CAPTURE, OUT, json.dumps(list(PAGES))], capture_output=True,
