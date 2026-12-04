@@ -6,10 +6,14 @@ Each takes the phone layout that mobile.py builds (out/<doc>-mobile.html), lets 
 keeps the finished markup and styles without the script, and adds a bar at the top and the bottom: back to the
 flyer, and the desktop PDF to download. Pictures go to /img/ on the site (shared by both languages), loaded lazily.
 
-Usage: portfolio_html.py <mobile.py out folder> <blob_m folder> <studioya.github.io checkout>"""
+A tap on a picture opens its largest copy in a new tab, from /img/full/: a Drive original where one was found and
+verified to be the same picture (drive_orig/), else the canvas upload when it is larger than the phone copy.
+
+Usage: portfolio_html.py <mobile.py out folder> <blob_m folder> <studioya.github.io checkout> [<canvas blob folder> <drive originals folder>]"""
 import json, os, re, shutil, subprocess, sys
 
 OUT, BLOBS, SITE = sys.argv[1], sys.argv[2], sys.argv[3]
+FULL_DIRS = sys.argv[5:3:-1]  # Drive originals first, then the canvas uploads
 TITLES = {'lasers-ceramics': ('Lasers × Ceramics', 'לייזר × קרמיקה'),
           'parametric-objects': ('Parametric Objects', 'חפצים פרמטריים'),
           'aumbry-2.0': ('Aumbry 2.0', 'אמברי 2.0')}
@@ -46,9 +50,14 @@ body { max-width: 560px; margin: 0 auto !important; }
 .cvbar a.get { background: #262422; color: #FFFFFF; }
 .cvbar a:focus-visible { outline: 2px solid #262422; outline-offset: 2px; }
 @media (hover: hover) { .cvbar a.get:hover { background: repeating-linear-gradient(45deg, #262422 0 2.4px, #4a4642 2.4px 4.8px); } }
+section.pg img[data-full] { cursor: zoom-in; }
 /* the PDF's pages follow one another on the web page, a hairline between them */
 section.pg + section.pg { border-top: 1px solid rgba(38, 36, 34, 0.18); }
 """
+
+# a tap on a picture opens its largest copy in a new tab, where it can be zoomed
+ZOOM_JS = "document.addEventListener('click', function (e) { var i = e.target.closest && e.target.closest('img[data-full]');"\
+          " if (i) window.open(i.getAttribute('data-full'), '_blank', 'noopener'); });"
 
 if __name__ == '__main__':
     got = json.loads(subprocess.run(['node', '-e', CAPTURE, OUT, json.dumps(list(PAGES))], capture_output=True,
@@ -62,17 +71,34 @@ if __name__ == '__main__':
             shutil.copy(os.path.join(BLOBS, name), os.path.join(SITE, 'img', name)); used.add(name)
         body = re.sub(r'file://[^"\')\s]*/blob_m/([0-9a-f]{32}\.[A-Za-z0-9]+)', r'/img/\1', body)
         body = body.replace('<img ', '<img loading="lazy" decoding="async" ')
+        # the largest copy of each picture, for a tap to open
+        def full(m):
+            name = m.group(1); pid, ext = name.split('.', 1)
+            if ext == 'svg': return m.group(0)
+            for d in FULL_DIRS:
+                hit = [f for f in os.listdir(d) if f.split('.')[0] == pid]
+                if hit:
+                    from PIL import Image
+                    if Image.open(os.path.join(d, hit[0])).size[0] > Image.open(os.path.join(BLOBS, name)).size[0]:
+                        os.makedirs(os.path.join(SITE, 'img', 'full'), exist_ok=True)
+                        shutil.copy(os.path.join(d, hit[0]), os.path.join(SITE, 'img', 'full', hit[0]))
+                        return m.group(0) + ' data-full="/img/full/%s"' % hit[0]
+            return m.group(0) + ' data-full="/img/%s"' % name
+        body = re.sub(r'src="/img/([0-9a-f]{32}\.[A-Za-z0-9]+)"', full, body)
+        # the running header of each PDF page (section · YARDEN AMIR) only repeats the name on a web page: it goes
+        body, n = re.subn(r'<div style="display: flex; justify-content: space-between;[^"]*"[^>]*>\s*<span>(?:(?!</span>).)*</span>\s*'
+                          r'<span>(?:YARDEN&nbsp;AMIR|ירדן&nbsp;עמיר)</span>\s*</div>', '', body)
         assert 'file://' not in body, d
         bar = ('<nav class="cvbar" aria-label="%s"><a href="%s">%s</a><a class="get" href="%s" download>%s</a></nav>'
                % ('קישורים' if p['lang'] == 'he' else 'Links', p['flyer'], p['back'], p['pdf'], p['get']))
         html = ('<!doctype html>\n<html lang="%s" dir="%s">\n<head>\n<meta charset="utf-8">\n'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>%s</title>\n'
-                '%s\n<style>%s\n%s</style>\n</head>\n<body>\n%s\n%s\n%s\n</body>\n</html>\n') % (
+                '%s\n<style>%s\n%s</style>\n</head>\n<body>\n%s\n%s\n%s\n<script>%s</script>\n</body>\n</html>\n') % (
             p['lang'], p['dir'], p['title'],
             '\n'.join('<link href="%s" rel="stylesheet">' % f.replace('&', '&amp;') for f in m['fonts']),
-            m['css'], BAR_CSS, bar, body, bar)
+            m['css'], BAR_CSS, bar, body, bar, ZOOM_JS)
         dest = os.path.join(SITE, p['path'])
         os.makedirs(dest, exist_ok=True)
         open(os.path.join(dest, 'index.html'), 'w').write(html)
-        print(d, '->', p['path'] + '/index.html', len(html))
+        print(d, '->', p['path'] + '/index.html', len(html), '(%d running headers left out)' % n)
     print(len(used), 'pictures in img/')
