@@ -710,11 +710,13 @@ body { margin: 0; overscroll-behavior: none; }
      on slowly by itself, as on the desktop. iPhones only give the sensors after a tap, so there the first tap anywhere
      asks */
   const stage = document.querySelector('.stage'), out = document.querySelector('.sensor'), ph = document.querySelector('.tilt-icon .ph');
-  const ROLL = 20, TIP = 15, STILL = .8, REST = 600;
-  /* sensor readings go through the One Euro filter as they arrive (sb, sg). Moving: the print follows every frame, and
-     the jitter as often as the phone can re-muddle. Held still for 600ms (no more than 0.8 degrees of drift): the print
-     is left to carry on by itself */
-  let eb = null, eg = 0, ab = 0, ag = 0, moved = 0, mud = 0;
+  /* Steering with a clutch, each tilt on its own. Watching: small movements are ignored, so the print can be watched
+     while it carries on by itself. A tilt takes hold when the phone turns on purpose: faster than ENGAGE_SPEED degrees
+     a second, or more than ENGAGE_DEG from where it came to rest. It lets go once the phone has been steady (slower
+     than RELEASE_SPEED) for RELEASE_MS. While held, it steers relative to where it took hold, so nothing jumps: ROLL
+     degrees each way cover the whole print, TIP the whole jitter. The turning speed comes from the gyroscope
+     (devicemotion's rotation rate) where the phone gives it, else from the change in the filtered angle */
+  const ROLL = 20, TIP = 15, ENGAGE_SPEED = 25, ENGAGE_DEG = 3, RELEASE_SPEED = 6, RELEASE_MS = 500;
   /* the One Euro filter (Casiez, Roussel and Vogel, 2012): a low-pass filter whose cut-off rises with speed, so a hand
      held nearly still is smoothed hard (no shimmer) and a quick tilt comes through with little lag */
   function euro(minCut, beta, dCut) {
@@ -729,30 +731,50 @@ body { margin: 0; overscroll-behavior: none; }
     };
   }
   const fb = euro(.8, .04, 1), fg = euro(.8, .04, 1);
-  let b0 = null, sb = 0, sg = 0, got = 0, listening = false;
+  let b0 = null, sb = 0, sg = 0, got = 0, listening = false, gyro = 0, rTip = 0, rRoll = 0;
   function onTilt(e) {
     if (e.beta == null || e.gamma == null) return;
     const t = performance.now();
     sb = fb(e.beta, t); sg = fg(e.gamma, t);
     if (!got++) b0 = sb;
   }
-  function listen() { if (!listening) { listening = true; addEventListener('deviceorientation', onTilt); } }
+  function onMotion(e) {   /* the gyroscope: degrees a second about the phone's x axis (tip) and y axis (roll), lightly averaged */
+    const r = e.rotationRate; if (!r || r.beta == null || r.gamma == null) return;
+    gyro++; rTip += (Math.abs(r.beta) - rTip) * .3; rRoll += (Math.abs(r.gamma) - rRoll) * .3;
+  }
+  function listen() { if (!listening) { listening = true; addEventListener('deviceorientation', onTilt); addEventListener('devicemotion', onMotion); } }
+  const axis = () => ({ on: false, ref: 0, base: 0, quiet: 0, rest: null, last: null, spd: 0 });
+  const RA = axis(), TA = axis();
+  /* one tilt's clutch: returns its new value (0–1), or null while it is not steering */
+  function clutch(A, ang, gspd, range, cur, t, dt) {
+    if (A.rest === null) { A.rest = ang; A.last = ang; }
+    const fspd = dt > 0 ? Math.abs(ang - A.last) / dt : 0; A.last = ang;
+    A.spd += ((gyro ? gspd : fspd) - A.spd) * (gyro ? 1 : .3);
+    if (!A.on) {
+      if (A.spd > ENGAGE_SPEED || Math.abs(ang - A.rest) > ENGAGE_DEG) { A.on = true; A.ref = ang; A.base = cur; A.quiet = t; }
+      else return null;
+    } else if (A.spd < RELEASE_SPEED) { if (t - A.quiet > RELEASE_MS) { A.on = false; A.rest = ang; return null; } }
+    else A.quiet = t;
+    let v = A.base + (ang - A.ref) / (2 * range);
+    if (v < 0 || v > 1) { v = Math.max(0, Math.min(1, v)); A.base = v; A.ref = ang; }   /* at an end: turning back moves at once */
+    return v;
+  }
+  let lastT = 0, mud = 0;
   function tick(t) {
     requestAnimationFrame(tick);
     if (!got || !stage.drive || !stage.state) return;
-    if (eb === null) { eb = sb; eg = sg; ab = sb; ag = sg; }
-    eb = sb; eg = sg;   /* the filter does the smoothing */
-    const roll = Math.max(-ROLL, Math.min(ROLL, eg)), tip = Math.max(-TIP, Math.min(TIP, b0 - eb));
-    ph.style.transform = 'rotate(' + (roll * 1.2).toFixed(1) + 'deg) scaleY(' + (1 - tip / TIP * .12).toFixed(3) + ')';
-    if (Math.abs(sg - ag) > STILL || Math.abs(sb - ab) > STILL) { ag = sg; ab = sb; moved = t; }
-    if (t - moved > REST) return;   /* held still */
+    const dt = lastT ? (t - lastT) / 1000 : 0; lastT = t;
+    const roll = sg, tip = b0 - sb;
+    ph.style.transform = 'rotate(' + (Math.max(-ROLL, Math.min(ROLL, roll)) * 1.2).toFixed(1) + 'deg) scaleY(' + (1 - Math.max(-TIP, Math.min(TIP, tip)) / TIP * .12).toFixed(3) + ')';
+    const s = stage.state();
+    const a = clutch(RA, roll, rRoll, ROLL, s.at, t, dt), jf = clutch(TA, tip, rTip, TIP, s.jit / s.MAXJ, t, dt);
+    out.textContent = (RA.on || TA.on ? 'Steering' : 'Watching') + ' · roll ' + roll.toFixed(0) + '° · tip ' + tip.toFixed(0) + '°' + (gyro ? ' · gyro' : '');
+    if (a === null && jf === null) return;   /* watching: the print carries on by itself */
     /* the jitter in 200 steps, re-muddled as often as the phone keeps up: never sooner than one and a half times the
        last muddle took, so the print's own motion always gets frames */
-    const s = stage.state(), jq = Math.round((.5 + tip / (2 * TIP)) * 200) / 200 * s.MAXJ;
     let j = s.jit;
-    if (Math.abs(jq - s.jit) > s.MAXJ / 2000 && t - mud > Math.max(16, s.muddleMs * 1.5)) { j = jq; mud = t; }
-    stage.drive(.5 + roll / (2 * ROLL), j, true);
-    out.textContent = 'Roll ' + roll.toFixed(0) + '° · tip ' + tip.toFixed(0) + '°';
+    if (jf !== null) { const jq = Math.round(jf * 200) / 200 * s.MAXJ; if (Math.abs(jq - s.jit) > s.MAXJ / 2000 && t - mud > Math.max(16, s.muddleMs * 1.5)) { j = jq; mud = t; } }
+    stage.drive(a === null ? s.at : a, j, true);
   }
   requestAnimationFrame(tick);
   if (typeof DeviceOrientationEvent === 'undefined') out.textContent = 'No tilt sensors here: drag on the picture instead.';
@@ -761,6 +783,7 @@ body { margin: 0; overscroll-behavior: none; }
     out.textContent = 'Tap anywhere to steer by tilting.';
     const ask = async () => {
       try { const r = await DeviceOrientationEvent.requestPermission(); if (r === 'denied') { out.textContent = 'Tilt was refused: drag on the picture instead.'; return; } } catch (e) {}
+      try { if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission(); } catch (e) {}
       removeEventListener('click', ask); listen(); if (!got) out.textContent = 'Tilt on.';
     };
     addEventListener('click', ask);
