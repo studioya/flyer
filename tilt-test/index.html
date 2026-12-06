@@ -698,22 +698,31 @@ body { margin: 0; overscroll-behavior: none; }
      on slowly by itself, as on the desktop. iPhones only give the sensors after a tap, so there the first tap anywhere
      asks */
   const stage = document.querySelector('.stage'), out = document.querySelector('.sensor'), ph = document.querySelector('.tilt-icon .ph');
-  const ROLL = 20, TIP = 15, STILL = .8;
-  let b0 = null, sb = 0, sg = 0, got = 0, lb = null, lg = null, listening = false;
+  const ROLL = 20, TIP = 15, STILL = .8, REST = 600, REMUDDLE = 150;
+  /* sensor readings are smoothed as they arrive (sb, sg), then eased again every frame (eb, eg) so the print glides
+     rather than steps. Moving: the print follows every frame. The jitter is muddled afresh at most every 150ms, in
+     steps of a hundredth of its range: a full re-muddle is the heavy part on a phone. Held still for 600ms (no more
+     than 0.8 degrees of drift): the print is left to carry on by itself */
+  let eb = null, eg = 0, ab = 0, ag = 0, moved = 0, mud = 0;
+  let b0 = null, sb = 0, sg = 0, got = 0, listening = false;
   function onTilt(e) {
     if (e.beta == null || e.gamma == null) return;
-    if (!got++) { sb = e.beta; sg = e.gamma; b0 = e.beta; } else { sb += (e.beta - sb) * .2; sg += (e.gamma - sg) * .2; }
+    if (!got++) { sb = e.beta; sg = e.gamma; b0 = e.beta; } else { sb += (e.beta - sb) * .3; sg += (e.gamma - sg) * .3; }
   }
   function listen() { if (!listening) { listening = true; addEventListener('deviceorientation', onTilt); } }
-  function tick() {
+  function tick(t) {
     requestAnimationFrame(tick);
     if (!got || !stage.drive || !stage.state) return;
-    const roll = Math.max(-ROLL, Math.min(ROLL, sg)), tip = Math.max(-TIP, Math.min(TIP, b0 - sb));
+    if (eb === null) { eb = sb; eg = sg; ab = sb; ag = sg; }
+    eb += (sb - eb) * .35; eg += (sg - eg) * .35;
+    const roll = Math.max(-ROLL, Math.min(ROLL, eg)), tip = Math.max(-TIP, Math.min(TIP, b0 - eb));
     ph.style.transform = 'rotate(' + (roll * 1.2).toFixed(1) + 'deg) scaleY(' + (1 - tip / TIP * .12).toFixed(3) + ')';
-    if (lg !== null && Math.abs(sg - lg) < STILL && Math.abs(sb - lb) < STILL) return;   /* held still: leave the print to run */
-    lg = sg; lb = sb;
-    const s = stage.state();
-    stage.drive(.5 + roll / (2 * ROLL), (.5 + tip / (2 * TIP)) * s.MAXJ, true);
+    if (Math.abs(sg - ag) > STILL || Math.abs(sb - ab) > STILL) { ag = sg; ab = sb; moved = t; }
+    if (t - moved > REST) return;   /* held still */
+    const s = stage.state(), jq = Math.round((.5 + tip / (2 * TIP)) * 100) / 100 * s.MAXJ;
+    let j = s.jit;
+    if (Math.abs(jq - s.jit) > s.MAXJ / 2000 && t - mud > REMUDDLE) { j = jq; mud = t; }
+    stage.drive(.5 + roll / (2 * ROLL), j, true);
     out.textContent = 'Roll ' + roll.toFixed(0) + '° · tip ' + tip.toFixed(0) + '°';
   }
   requestAnimationFrame(tick);
