@@ -254,7 +254,16 @@ body { margin: 0; overscroll-behavior: none; }
 .m .band { height: 100svh; min-height: 560px; margin: 0; cursor: default; touch-action: none; }
 .m .band-in { position: absolute; left: 0; right: 0; top: 0; align-items: flex-start; padding: 12px 16px 0; }
 .m .intro { display: flex; gap: 14px; align-items: flex-start; max-width: none; width: 100%; padding: 12px 14px; background: rgba(255,255,255,.86); }
-.m .tilt-icon { flex: none; color: var(--ink); }
+.m .tilt-icon { flex: none; color: var(--ink); transition: opacity .2s; }
+.m .intro { position: relative; }
+.m .intro .txt { min-width: 0; }
+/* the lock: a secondary button, ink outline; pressed, it fills with ink */
+.m .lock { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; font: 500 13px/1 var(--mono); color: var(--ink); background: #ffffff; border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
+.m .lock[aria-pressed="true"] { background: var(--ink); color: #ffffff; }
+.m .lock:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.m .lock .shackle { transition: transform .15s; }
+.m .lock[aria-pressed="false"] .shackle { transform: translate(3px, -1px); }
+.m.locked .tilt-icon { opacity: .35; }
 .m .tilt-icon .ph { transform-box: view-box; transform-origin: 32px 30px; }
 .m .intro h1 { font: 500 24px/1.1 var(--serif, 'EB Garamond', serif); margin: 8px 0 4px; }
 .m .intro p { margin: 4px 0 0; font-size: 15px; line-height: 1.35; }
@@ -267,7 +276,7 @@ body { margin: 0; overscroll-behavior: none; }
 </head>
 <body>
 
-<div id="app" class="m"><section class="band" aria-label="The G-code muddler. Across the band, the mouse moves along the print; up and down, it sets the jitter."><figure class="stage" tabindex="0" data-mobile="1" data-nozzle="0.4" data-look="line" data-switch="0" data-src="bowl.txt?v=be784541c5" aria-label="The bowl's G-code, muddled and printed. Move the mouse across to move along the print and up or down to set the jitter, or use the arrow keys."><canvas class="c2" aria-hidden="true"></canvas><canvas class="c0" aria-hidden="true"></canvas><canvas class="c1" aria-hidden="true"></canvas></figure><div class="wrap band-in"><div class="intro"><svg class="tilt-icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><g class="ph"><rect x="23" y="14" width="18" height="32" /><path d="M29 18h6" /><path d="M30 42h4" /></g><path d="M14 50 Q32 60 50 50" /><path d="M14 50l1-6M14 50l6 1" /><path d="M50 50l-1-6M50 50l-6 1" /><path d="M54 14v18" /><path d="M50 18l4-4 4 4" /><path d="M50 28l4 4 4-4" /></svg><div class="txt"><span class="tape">Tilt test</span><h1>G-code muddler</h1><p class="how">Roll the phone for the print, tip it for the jitter.</p><p class="sensor" aria-live="polite">Looking for the tilt sensors…</p></div></div></div><div class="gauge" aria-hidden="true"><span class="cap">Jitter</span><div class="rule"><i class="mk"></i><span>1%</span><span>0.5%</span><span>0%</span></div><output>0.50%</output></div><div class="hgauge" aria-hidden="true"><span class="cap">Print</span><div class="rule"><i class="mk"></i><span>Start</span><span>Halfway</span><span>Done</span></div><output>100%</output></div><div class="bandfoot"><span class="ro">READY</span><span class="what"><span class="tagline"><b><i>G-code muddler</i></b> (3D print)</span><a class="btn whatis" href="/work/g-code-muddler/">What is this? →</a></span></div></section></div>
+<div id="app" class="m"><section class="band" aria-label="The G-code muddler. Across the band, the mouse moves along the print; up and down, it sets the jitter."><figure class="stage" tabindex="0" data-mobile="1" data-nozzle="0.4" data-look="line" data-switch="0" data-src="bowl.txt?v=be784541c5" aria-label="The bowl's G-code, muddled and printed. Move the mouse across to move along the print and up or down to set the jitter, or use the arrow keys."><canvas class="c2" aria-hidden="true"></canvas><canvas class="c0" aria-hidden="true"></canvas><canvas class="c1" aria-hidden="true"></canvas></figure><div class="wrap band-in"><div class="intro"><svg class="tilt-icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><g class="ph"><rect x="23" y="14" width="18" height="32" /><path d="M29 18h6" /><path d="M30 42h4" /></g><path d="M14 50 Q32 60 50 50" /><path d="M14 50l1-6M14 50l6 1" /><path d="M50 50l-1-6M50 50l-6 1" /><path d="M54 14v18" /><path d="M50 18l4-4 4 4" /><path d="M50 28l4 4 4-4" /></svg><div class="txt"><span class="tape">Tilt test</span><h1>G-code muddler</h1><p class="how">Roll the phone for the print, tip it for the jitter.</p><p class="sensor" aria-live="polite">Looking for the tilt sensors…</p></div><button type="button" class="lock" aria-pressed="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="4" y="9" width="12" height="9" /><path class="shackle" d="M7 9V6a3 3 0 0 1 6 0v3" /></svg><span>Lock</span></button></div></div><div class="gauge" aria-hidden="true"><span class="cap">Jitter</span><div class="rule"><i class="mk"></i><span>1%</span><span>0.5%</span><span>0%</span></div><output>0.50%</output></div><div class="hgauge" aria-hidden="true"><span class="cap">Print</span><div class="rule"><i class="mk"></i><span>Start</span><span>Halfway</span><span>Done</span></div><output>100%</output></div><div class="bandfoot"><span class="ro">READY</span><span class="what"><span class="tagline"><b><i>G-code muddler</i></b> (3D print)</span><a class="btn whatis" href="/work/g-code-muddler/">What is this? →</a></span></div></section></div>
 <script>
 {
   const band = document.querySelector('.band'), stage = document.querySelector('.stage'), intro = document.querySelector('.intro');
@@ -760,6 +769,15 @@ body { margin: 0; overscroll-behavior: none; }
     if (v < 0 || v > 1) { v = Math.max(0, Math.min(1, v)); A.base = v; A.ref = ang; }   /* at an end: turning back moves at once */
     return v;
   }
+  /* the lock: tilting does nothing while it is on, and the print carries on by itself. Unlocked, both tilts start
+     out watching from wherever the phone is held, so nothing jumps */
+  const lockBtn = document.querySelector('.lock'), app = document.getElementById('app');
+  let locked = false;
+  lockBtn.addEventListener('click', () => {
+    locked = !locked; lockBtn.setAttribute('aria-pressed', locked); lockBtn.querySelector('span').textContent = locked ? 'Locked' : 'Lock';
+    app.classList.toggle('locked', locked);
+    for (const A of [RA, TA]) { A.on = false; A.rest = null; }
+  });
   let lastT = 0, mud = 0;
   function tick(t) {
     requestAnimationFrame(tick);
@@ -768,6 +786,7 @@ body { margin: 0; overscroll-behavior: none; }
     const roll = sg, tip = b0 - sb;
     ph.style.transform = 'rotate(' + (Math.max(-ROLL, Math.min(ROLL, roll)) * 1.2).toFixed(1) + 'deg) scaleY(' + (1 - Math.max(-TIP, Math.min(TIP, tip)) / TIP * .12).toFixed(3) + ')';
     const s = stage.state();
+    if (locked) { out.textContent = 'Locked · tilting does nothing'; return; }
     const a = clutch(RA, roll, rRoll, ROLL, s.at, t, dt), jf = clutch(TA, tip, rTip, TIP, s.jit / s.MAXJ, t, dt);
     out.textContent = (RA.on || TA.on ? 'Steering' : 'Watching') + ' · roll ' + roll.toFixed(0) + '° · tip ' + tip.toFixed(0) + '°' + (gyro ? ' · gyro' : '');
     if (a === null && jf === null) return;   /* watching: the print carries on by itself */
