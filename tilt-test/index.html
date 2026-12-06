@@ -802,14 +802,29 @@ body { margin: 0; overscroll-behavior: none; }
   requestAnimationFrame(tick);
   if (typeof DeviceOrientationEvent === 'undefined') out.textContent = 'No tilt sensors here: drag on the picture instead.';
   else if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+    /* iPhone: motion access is only given in answer to a touch. Safari sends no click for a tap on plain content, so
+       ask at the end of any touch (or a click, for a mouse), and ask for orientation and motion in the same moment:
+       a second request made after waiting for the first is no longer counted as part of the touch */
     listen();   /* in case it is already allowed */
-    out.textContent = 'Tap anywhere to steer by tilting.';
-    const ask = async () => {
-      try { const r = await DeviceOrientationEvent.requestPermission(); if (r === 'denied') { out.textContent = 'Tilt was refused: drag on the picture instead.'; return; } } catch (e) {}
-      try { if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission(); } catch (e) {}
-      removeEventListener('click', ask); listen(); if (!got) out.textContent = 'Tilt on.';
+    setTimeout(() => { if (!got) out.textContent = 'Tap anywhere to steer by tilting.'; }, 400);
+    let asking = false;
+    const ask = () => {
+      if (asking || got) return; asking = true;
+      const reqs = [DeviceOrientationEvent.requestPermission()];
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') reqs.push(DeviceMotionEvent.requestPermission());
+      Promise.allSettled(reqs).then((rs) => {
+        const r = rs[0].status === 'fulfilled' ? rs[0].value : 'error';
+        if (r !== 'granted') {
+          asking = false;
+          out.textContent = r === 'denied' ? 'Tilt was refused. To allow it, close this tab and open the page again.' : 'Tilt could not be switched on (' + (rs[0].reason && rs[0].reason.name || r) + '). Tap again.';
+          return;
+        }
+        removeEventListener('touchend', ask); removeEventListener('click', ask); listen();
+        out.textContent = 'Tilt on.';
+        setTimeout(() => { if (!got) out.textContent = 'Tilt is allowed but no readings arrive. Drag on the picture instead.'; }, 2500);
+      });
     };
-    addEventListener('click', ask);
+    addEventListener('touchend', ask); addEventListener('click', ask);
   } else {
     listen();
     setTimeout(() => { if (!got) out.textContent = 'No tilt readings: drag on the picture instead.'; }, 2500);
