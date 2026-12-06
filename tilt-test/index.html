@@ -253,11 +253,12 @@ html, body { background: #FFFFFF; }
 body { margin: 0; overscroll-behavior: none; }
 .m .band { height: 100svh; min-height: 560px; margin: 0; cursor: default; touch-action: none; }
 .m .band-in { position: absolute; left: 0; right: 0; top: 0; align-items: flex-start; padding: 12px 16px 0; }
-.m .intro { max-width: none; width: 100%; padding: 14px 16px 12px; background: rgba(255,255,255,.86); }
-.m .intro h1 { font: 500 28px/1.1 var(--serif, 'EB Garamond', serif); margin: 10px 0 6px; }
-.m .intro p { margin: 6px 0 0; font-size: 15px; line-height: 1.4; }
+.m .intro { display: flex; gap: 14px; align-items: flex-start; max-width: none; width: 100%; padding: 12px 14px; background: rgba(255,255,255,.86); }
+.m .tilt-icon { flex: none; color: var(--ink); }
+.m .tilt-icon .ph { transform-box: view-box; transform-origin: 32px 30px; }
+.m .intro h1 { font: 500 24px/1.1 var(--serif, 'EB Garamond', serif); margin: 8px 0 4px; }
+.m .intro p { margin: 4px 0 0; font-size: 15px; line-height: 1.35; }
 .m .intro .sensor { font: 400 12px/1.4 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-.m .tilt-go { min-height: 40px; padding: 0 16px; font: 500 14px/1 var(--mono); background: var(--ink); color: #ffffff; border: 0; border-radius: 0; }
 .m .gauge { right: 6px; }
 .m .hgauge { left: 16px; right: 16px; bottom: 76px; }
 .m .bandfoot { bottom: 16px; padding: 0 16px; }
@@ -266,7 +267,7 @@ body { margin: 0; overscroll-behavior: none; }
 </head>
 <body>
 
-<div id="app" class="m"><section class="band" aria-label="The G-code muddler. Across the band, the mouse moves along the print; up and down, it sets the jitter."><figure class="stage" tabindex="0" data-mobile="1" data-nozzle="0.4" data-look="line" data-switch="0" data-src="bowl.txt?v=6603c7b25e" aria-label="The bowl's G-code, muddled and printed. Move the mouse across to move along the print and up or down to set the jitter, or use the arrow keys."><canvas class="c2" aria-hidden="true"></canvas><canvas class="c0" aria-hidden="true"></canvas><canvas class="c1" aria-hidden="true"></canvas></figure><div class="wrap band-in"><div class="intro"><span class="tape">Tilt test</span><h1>G-code muddler</h1><p class="how">Roll the phone left or right to run the print back or forward. Tip its top away from you for more jitter, towards you for less.</p><p><button type="button" class="btn primary tilt-go">Use tilt</button></p><p class="sensor" aria-live="polite">Tilt is off. Without it, drag on the picture: across for the print, up and down for the jitter.</p></div></div><div class="gauge" aria-hidden="true"><span class="cap">Jitter</span><div class="rule"><i class="mk"></i><span>1%</span><span>0.5%</span><span>0%</span></div><output>0.50%</output></div><div class="hgauge" aria-hidden="true"><span class="cap">Print</span><div class="rule"><i class="mk"></i><span>Start</span><span>Halfway</span><span>Done</span></div><output>100%</output></div><div class="bandfoot"><span class="ro">READY</span><span class="what"><span class="tagline"><b><i>G-code muddler</i></b> (3D print)</span><a class="btn whatis" href="/work/g-code-muddler/">What is this? →</a></span></div></section></div>
+<div id="app" class="m"><section class="band" aria-label="The G-code muddler. Across the band, the mouse moves along the print; up and down, it sets the jitter."><figure class="stage" tabindex="0" data-mobile="1" data-nozzle="0.4" data-look="line" data-switch="0" data-src="bowl.txt?v=be784541c5" aria-label="The bowl's G-code, muddled and printed. Move the mouse across to move along the print and up or down to set the jitter, or use the arrow keys."><canvas class="c2" aria-hidden="true"></canvas><canvas class="c0" aria-hidden="true"></canvas><canvas class="c1" aria-hidden="true"></canvas></figure><div class="wrap band-in"><div class="intro"><svg class="tilt-icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><g class="ph"><rect x="23" y="14" width="18" height="32" /><path d="M29 18h6" /><path d="M30 42h4" /></g><path d="M14 50 Q32 60 50 50" /><path d="M14 50l1-6M14 50l6 1" /><path d="M50 50l-1-6M50 50l-6 1" /><path d="M54 14v18" /><path d="M50 18l4-4 4 4" /><path d="M50 28l4 4 4-4" /></svg><div class="txt"><span class="tape">Tilt test</span><h1>G-code muddler</h1><p class="how">Roll the phone for the print, tip it for the jitter.</p><p class="sensor" aria-live="polite">Looking for the tilt sensors…</p></div></div></div><div class="gauge" aria-hidden="true"><span class="cap">Jitter</span><div class="rule"><i class="mk"></i><span>1%</span><span>0.5%</span><span>0%</span></div><output>0.50%</output></div><div class="hgauge" aria-hidden="true"><span class="cap">Print</span><div class="rule"><i class="mk"></i><span>Start</span><span>Halfway</span><span>Done</span></div><output>100%</output></div><div class="bandfoot"><span class="ro">READY</span><span class="what"><span class="tagline"><b><i>G-code muddler</i></b> (3D print)</span><a class="btn whatis" href="/work/g-code-muddler/">What is this? →</a></span></div></section></div>
 <script>
 {
   const band = document.querySelector('.band'), stage = document.querySelector('.stage'), intro = document.querySelector('.intro');
@@ -690,40 +691,45 @@ body { margin: 0; overscroll-behavior: none; }
   }
 }
 
-{ /* tilt: the phone's motion sensors steer the print. Rolling left and right runs the print back and forward, faster
-     the further it leans (still within 5 degrees of level); tipping the top away from you raises the jitter, towards you
-     lowers it, measured from how the phone was held when tilt was switched on */
-  const stage = document.querySelector('.stage'), btn = document.querySelector('.tilt-go'), out = document.querySelector('.sensor');
-  let on = false, beta0 = null, last = 0, got = 0, b = 0, g = 0;
-  const DEAD = 5, FULL = 35, SPAN = 40, PRINT_S = 12;   /* degrees; at a full lean the whole print runs in 12 seconds */
+{ /* tilt, always on. Like the mouse on the desktop: the phone's roll is the print's position, from start (leaning
+     left) to done (leaning right), and tipping its top away from you raises the jitter, towards you lowers it, from
+     how it was held when the page opened. The whole range sits within angles the screen stays easy to read at: 20
+     degrees of roll either way, 15 of tip. Readings are smoothed; while the phone is held still the print carries
+     on slowly by itself, as on the desktop. iPhones only give the sensors after a tap, so there the first tap anywhere
+     asks */
+  const stage = document.querySelector('.stage'), out = document.querySelector('.sensor'), ph = document.querySelector('.tilt-icon .ph');
+  const ROLL = 20, TIP = 15, STILL = .8;
+  let b0 = null, sb = 0, sg = 0, got = 0, lb = null, lg = null, listening = false;
   function onTilt(e) {
     if (e.beta == null || e.gamma == null) return;
-    got++; b = e.beta; g = e.gamma; if (beta0 === null) beta0 = b;
+    if (!got++) { sb = e.beta; sg = e.gamma; b0 = e.beta; } else { sb += (e.beta - sb) * .2; sg += (e.gamma - sg) * .2; }
   }
-  function tick(t) {
+  function listen() { if (!listening) { listening = true; addEventListener('deviceorientation', onTilt); } }
+  function tick() {
     requestAnimationFrame(tick);
-    if (!on || !stage.drive || !stage.state) return;
-    const dt = last ? Math.min(t - last, 100) / 1000 : 0; last = t;
-    if (!got) return;
-    const s = stage.state(), lean = Math.abs(g) < DEAD ? 0 : Math.sign(g) * Math.min(1, (Math.abs(g) - DEAD) / (FULL - DEAD));
-    const j = Math.max(0, Math.min(1, .5 + (beta0 - b) / SPAN)) * s.MAXJ;
-    if (lean || Math.abs(j - s.jit) > s.MAXJ / 400) stage.drive(s.at + lean * dt / PRINT_S, j, true);
-    out.textContent = 'Tilt on · roll ' + g.toFixed(0) + '° · tip ' + (beta0 - b).toFixed(0) + '° · ' + got + ' readings';
+    if (!got || !stage.drive || !stage.state) return;
+    const roll = Math.max(-ROLL, Math.min(ROLL, sg)), tip = Math.max(-TIP, Math.min(TIP, b0 - sb));
+    ph.style.transform = 'rotate(' + (roll * 1.2).toFixed(1) + 'deg) scaleY(' + (1 - tip / TIP * .12).toFixed(3) + ')';
+    if (lg !== null && Math.abs(sg - lg) < STILL && Math.abs(sb - lb) < STILL) return;   /* held still: leave the print to run */
+    lg = sg; lb = sb;
+    const s = stage.state();
+    stage.drive(.5 + roll / (2 * ROLL), (.5 + tip / (2 * TIP)) * s.MAXJ, true);
+    out.textContent = 'Roll ' + roll.toFixed(0) + '° · tip ' + tip.toFixed(0) + '°';
   }
   requestAnimationFrame(tick);
-  btn.addEventListener('click', async () => {
-    if (on) { on = false; btn.textContent = 'Use tilt'; out.textContent = 'Tilt is off. Drag on the picture instead.'; return; }
-    try {
-      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-        const r = await DeviceOrientationEvent.requestPermission();   /* iPhone: must be asked on a tap */
-        if (r === 'denied') { out.textContent = 'Motion access was refused (' + r + '). Drag on the picture instead.'; return; }
-      }
-    } catch (err) { out.textContent = 'Motion access could not be asked for here (' + (err && err.name || err) + '). Drag on the picture instead.'; return; }
-    if (typeof DeviceOrientationEvent === 'undefined') { out.textContent = 'This browser has no motion sensors. Drag on the picture instead.'; return; }
-    addEventListener('deviceorientation', onTilt);
-    on = true; beta0 = null; got = 0; btn.textContent = 'Stop tilt'; out.textContent = 'Waiting for the sensors…';
-    setTimeout(() => { if (on && !got) out.textContent = 'No sensor readings reached this page: the viewer may be blocking motion sensors in the frame. Drag on the picture instead.'; }, 2500);
-  });
+  if (typeof DeviceOrientationEvent === 'undefined') out.textContent = 'No tilt sensors here: drag on the picture instead.';
+  else if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+    listen();   /* in case it is already allowed */
+    out.textContent = 'Tap anywhere to steer by tilting.';
+    const ask = async () => {
+      try { const r = await DeviceOrientationEvent.requestPermission(); if (r === 'denied') { out.textContent = 'Tilt was refused: drag on the picture instead.'; return; } } catch (e) {}
+      removeEventListener('click', ask); listen(); if (!got) out.textContent = 'Tilt on.';
+    };
+    addEventListener('click', ask);
+  } else {
+    listen();
+    setTimeout(() => { if (!got) out.textContent = 'No tilt readings: drag on the picture instead.'; }, 2500);
+  }
 }
 
 /* No orphans. Text: the last two words of every text block are joined with a no-break space
