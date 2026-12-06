@@ -712,11 +712,12 @@ body { margin: 0; overscroll-behavior: none; }
   const stage = document.querySelector('.stage'), out = document.querySelector('.sensor'), ph = document.querySelector('.tilt-icon .ph');
   /* Steering with a clutch, each tilt on its own. Watching: small movements are ignored, so the print can be watched
      while it carries on by itself. A tilt takes hold when the phone turns on purpose: faster than ENGAGE_SPEED degrees
-     a second, or more than ENGAGE_DEG from where it came to rest. It lets go once the phone has been steady (slower
-     than RELEASE_SPEED) for RELEASE_MS. While held, it steers relative to where it took hold, so nothing jumps: ROLL
+     a second, or more than ENGAGE_DEG from where it came to rest. While held it follows every movement, pauses
+     included; it only lets go, and sticks again, once the phone has been steady (slower than RELEASE_SPEED) for two
+     seconds. While held, it steers relative to where it took hold, so nothing jumps: ROLL
      degrees each way cover the whole print, TIP the whole jitter. The turning speed comes from the gyroscope
      (devicemotion's rotation rate) where the phone gives it, else from the change in the filtered angle */
-  const ROLL = 20, TIP = 15, ENGAGE_SPEED = 25, ENGAGE_DEG = 3, RELEASE_SPEED = 6, RELEASE_MS = 500;
+  const ROLL = 20, TIP = 15, ENGAGE_SPEED = 18, ENGAGE_DEG = 3, RELEASE_SPEED = 6, RELEASE_MS = 2000;
   /* the One Euro filter (Casiez, Roussel and Vogel, 2012): a low-pass filter whose cut-off rises with speed, so a hand
      held nearly still is smoothed hard (no shimmer) and a quick tilt comes through with little lag */
   function euro(minCut, beta, dCut) {
