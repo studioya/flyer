@@ -19,8 +19,9 @@ import site_build as sb
 # line in a project's text credits all of its photos, so the page credits them in its facts (Photography) and no
 # photo carries a corner credit. Taken from the old site's pages (site_old/), not from memory
 PAGE_CREDITS = {'arms-race': 'Nadav Goren', 'jerusalem-design-week-2022': 'Dor Kedmi', 'hansen-10': 'Dor Kedmi',
-                'display-case-for-guy-goldstein': 'Tal Nissim', 'wrapping-memory-pop-up': 'Ricky Rachman', 'produce-crate-trays': 'Ohad Kabri'}
-PHOTO_CREDITS = {
+                'display-case-for-guy-goldstein': 'Tal Nissim', 'wrapping-memory-pop-up': 'Ricky Rachman'}   # produce-crate-trays: Ohad Kabri now per photo, since the contact sheet is Yarden's own
+PHOTO_CREDITS = {'Q1484703428152862351159052928982': 'Photo: Ohad Kabri', 'Q1484703428171309095232762480598': 'Photo: Ohad Kabri', 'W1484703428208202583380181583830': 'Photo: Ohad Kabri',   # produce-crate trays
+
     'V1449692872591088195224513480662': 'Photo: Niv Vaknin',    # laser-glazed tiles: Yarden beside the wall
     'D1449703327965821500840145258454': 'Photo: Dor Kedmi',     # porcelain dishes
     'X1449703328002714988987564361686': 'Photo: Niv Vaknin',
@@ -43,6 +44,7 @@ MOVE_PHOTOS = {'Y1522876075275604889405975627734': 'laser-glazed-tiles',   # the
                'M1522881311402356955935911380950': 'terracotta-centrepiece'}   # Rhino, the tower's pattern on two tapered strips
 # pictures shown twice: dropped where they are a copy of another project's photo
 DROP_PHOTOS = {'bench-for-valeri-bolutin': {'Y1446485078410020458254781319126'},   # Naama Agasi's Fresh Paint exhibit: shared the old site's gallery, not the bench (Yarden)
+               'produce-crate-trays': {'O1484703428189755839306472032214'},   # the green-lined tray: a different crate from the floral trio (Yarden)
                'the-digital-labour-of-a-thesis': {'G1522876348305863924381049096150',    # = porcelain dishes
                                                   'W1513381367516072493557628209110',    # = laser-glazed tiles
                                                   'O1522881188251893519850944792534',    # = terracotta centrepiece
@@ -114,6 +116,8 @@ NEW = [dict(slug='clay-candelabra', title='Second iteration, in clay', own_title
                   'and the theatre asked me to produce its numbers. I made them by photochemical etching on brass.'])]
 # photos added to an existing project after the old site (each file in site_img1600/ and full/, by its made-up hash)
 ADD_PHOTOS = {'bench-for-valeri-bolutin': ['V2612130000000000000000000000001']}
+# a picture that needs room of its own (a contact sheet, a chart): a full-width figure under the text, with a caption
+FIGURES = {'produce-crate-trays': [('C2612130000000000000000000000001', 'The crates I collected and photographed while researching their graphic language (2021).')]}   # the A3 contact sheet of every crate collected and photographed (M.Des, November 2021), from Yarden's email to the print shop
 # old-site photos swapped for a crop of themselves (the crop in site_img1600/ under a made-up hash)
 CROPPED = {'Q1475202043963247357612689131478': 'Q2612130000000000000000000000001',   # Throwing Stones: closer on the window and the rolls (Yarden)
            'X1475202043852566893170431821782': 'X2612130000000000000000000000001'}
@@ -475,6 +479,18 @@ GLITCH_JS = r"""
   }).catch(function () {});
 })();
 """
+
+
+def figures(p):
+    """the project's own full-width figures, each opening in the picture viewer like a gallery photo"""
+    out = ''
+    for h, cap in FIGURES.get(p['slug'], []):
+        if h not in sb.media:
+            w, ht = PILImage.open(os.path.join(sb.IMG_DIR, sb.FILES[h])).size; sb.media[h] = dict(w=w, h=ht)
+        g = gallery([h], cap).replace('<div class="row"', '<div class="row" style="max-width:900px;margin:0 auto"', 1)
+        g = re.sub(r'(<figure style=")', r'\1max-height:none;', g, 1)
+        out += '<section class="figure-wide" style="padding:0 0 40px">%s<p class="figcap" style="max-width:900px;margin:10px auto 0;font:400 13px/1.4 var(--mono);color:var(--muted)">%s</p></section>' % (g, esc(cap))
+    return out
 
 
 def gallery(*a, **k):
@@ -858,7 +874,7 @@ def project(p):
             '<nav class="pager" aria-label="More in %s"><a href="/work/%s/">← <span>%s</span></a><a href="%s"><span>All %s</span></a>'
             '<a href="/work/%s/"><span>%s</span> →</a></nav></div>') % (
         back, SNAME[p['strand']], sb.glue(tt(p)), esc(facts_line(p)), gallery(p['items'], p['title'], p['credit'], credits=PHOTO_CREDITS),
-        dl, txt, cta, SNAME[p['strand']], prev_['slug'], tt(prev_), back, SNAME[p['strand']].lower(), next_['slug'], tt(next_))
+        dl, txt, figures(p) + cta, SNAME[p['strand']], prev_['slug'], tt(prev_), back, SNAME[p['strand']].lower(), next_['slug'], tt(next_))
     return shell('%s — Yarden Amir' % p['title'], body, 'work', re.sub(r'<[^>]+>', '', (p['text'] or [''])[0])[:200])
 
 
