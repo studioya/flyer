@@ -42,7 +42,8 @@ MOVE_PHOTOS = {'Y1522876075275604889405975627734': 'laser-glazed-tiles',   # the
                'P1522876075294051633479685179350': 'porcelain-dishes',     # Illustrator sheet of six plate designs
                'M1522881311402356955935911380950': 'terracotta-centrepiece'}   # Rhino, the tower's pattern on two tapered strips
 # pictures shown twice: dropped where they are a copy of another project's photo
-DROP_PHOTOS = {'the-digital-labour-of-a-thesis': {'G1522876348305863924381049096150',    # = porcelain dishes
+DROP_PHOTOS = {'bench-for-valeri-bolutin': {'Y1446485078410020458254781319126'},   # Naama Agasi's Fresh Paint exhibit: shared the old site's gallery, not the bench (Yarden)
+               'the-digital-labour-of-a-thesis': {'G1522876348305863924381049096150',    # = porcelain dishes
                                                   'W1513381367516072493557628209110',    # = laser-glazed tiles
                                                   'O1522881188251893519850944792534',    # = terracotta centrepiece
                                                   'O1522868674312755308617900427222',    # Illustrator, orange circle and patterns: removed (Yarden)
