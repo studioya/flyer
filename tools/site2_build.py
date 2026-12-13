@@ -113,7 +113,16 @@ NEW = [dict(slug='clay-candelabra', title='Second iteration, in clay', own_title
             text=['Row and seat numbers for the Karon Theatre, a children\'s theatre in Jerusalem. Karon means carriage, '
                   'and the theatre asked me to produce its numbers. I made them by photochemical etching on brass.'])]
 # photos added to an existing project after the old site (each file in site_img1600/ and full/, by its made-up hash)
-ADD_PHOTOS = {'bench-for-valeri-bolutin': ['V2612130000000000000000000000001']}   # the bench during installation, from Yarden's Google Photos, colour-matched to the old site's photo
+ADD_PHOTOS = {'bench-for-valeri-bolutin': ['V2612130000000000000000000000001']}
+# old-site photos swapped for a crop of themselves (the crop in site_img1600/ under a made-up hash)
+CROPPED = {'Q1475202043963247357612689131478': 'Q2612130000000000000000000000001',   # Throwing Stones: closer on the window and the rolls (Yarden)
+           'X1475202043852566893170431821782': 'X2612130000000000000000000000001'}
+for p in P:
+    for old, new in CROPPED.items():
+        if old in p['items']:
+            w, h = PILImage.open(os.path.join(sb.IMG_DIR, sb.FILES[new])).size
+            sb.media[new] = dict(w=w, h=h); p['items'] = [new if i == old else i for i in p['items']]
+            if old in PHOTO_CREDITS: PHOTO_CREDITS[new] = PHOTO_CREDITS[old]   # the bench during installation, from Yarden's Google Photos, colour-matched to the old site's photo
 for p in P:
     for i in ADD_PHOTOS.get(p['slug'], []):
         w, h = PILImage.open(os.path.join(sb.IMG_DIR, sb.FILES[i])).size
