@@ -112,6 +112,12 @@ NEW = [dict(slug='clay-candelabra', title='Second iteration, in clay', own_title
             items=['K2203160000000000000000000000001'], old_page='',
             text=['Row and seat numbers for the Karon Theatre, a children\'s theatre in Jerusalem. Karon means carriage, '
                   'and the theatre asked me to produce its numbers. I made them by photochemical etching on brass.'])]
+# photos added to an existing project after the old site (each file in site_img1600/ and full/, by its made-up hash)
+ADD_PHOTOS = {'bench-for-valeri-bolutin': ['V2612130000000000000000000000001']}   # the bench during installation, from Yarden's Google Photos, colour-matched to the old site's photo
+for p in P:
+    for i in ADD_PHOTOS.get(p['slug'], []):
+        w, h = PILImage.open(os.path.join(sb.IMG_DIR, sb.FILES[i])).size
+        sb.media[i] = dict(w=w, h=h); p['items'] = p['items'] + [i]
 for n in NEW:
     for i in n['items']:
         w, h = PILImage.open(os.path.join(sb.IMG_DIR, sb.FILES[i])).size
