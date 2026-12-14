@@ -658,7 +658,8 @@ COVERS = {'g-code-muddler': 'crop/muddler-frame.jpg',                 # a frame 
           'porcelain-dishes': 'eac1676660ede4d105174b613404f54f.jpg',     # the two cups
           'terracotta-centrepiece': 'crop/terracotta-card.jpg',
           'cave-painting-to-cnc': 'S1521585206454717416157363505110',   # the finished clay tablet
-          'creative-research': 'S1521585206454717416157363505110'}      # the same tablet stands for the whole group
+          'creative-research': 'S1521585206454717416157363505110',
+          'coral-candelabra': 'CLAYCAND01'}   # the finished clay version (Yarden)      # the same tablet stands for the whole group
 # the old "With / for" line, split into who the work was for and who made it with me
 WHO = {'seven-species': dict(with_='Yuval Flayshman'),
        'jewish-or-democratic': dict(with_='Shira Silverston'),
