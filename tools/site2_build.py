@@ -312,6 +312,8 @@ html { scrollbar-gutter: stable; }   /* keep room for the scroll bar on every pa
 .about figure.glitch canvas[hidden] { display: none; }
 .gallery img[data-full] { cursor: zoom-in; }   /* the picture viewer */
 .gallery img[data-full]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.video { position: relative; width: 100%; margin: 0 0 8px; background: #000; }   /* a Vimeo player, as wide as the gallery under it */
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .viewer { position: fixed; inset: 0; z-index: 20; overflow: hidden; touch-action: none; cursor: default;   /* frosted: the page behind is blurred, under the surface (white) at 35% (Yarden's pick from a swatch, December 2026), with the paper grain */
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   background-color: rgba(255, 255, 255, .35); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .14 0 0 0 0 .13 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -787,9 +789,39 @@ def link_works(paras, own):
     return out
 
 
+# Vimeo: three videos play on their own pages in an embedded player; the texts no longer send readers to Vimeo, and
+# the What makes you think this shit is easy screen recordings are dropped (Yarden, December 2026)
+VIDEOS = {'the-laser-at-work': ('850466450', 426 / 240, 'The laser at work, the video'),
+          'two-lack-tables': ('886365045', 426 / 240, 'Lack of, the performance'),
+          'g-code-muddler': ('833767982', 426 / 222, 'G-code muddler, a simulation of the print')}
+
+
+def video(p):
+    """the project's video in Vimeo's player, full width above its photos; no tracking cookie (dnt)"""
+    v = VIDEOS.get(p['slug'])
+    if not v:
+        return ''
+    vid, a, title = v
+    return ('<div class="video" style="aspect-ratio:%.4f"><iframe src="https://player.vimeo.com/video/%s?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" '
+            'title="%s" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>') % (a, vid, esc(title))
+
+
+def no_vimeo(paras):
+    """sentences that send the reader to Vimeo come out, links and all; a paragraph left empty goes too"""
+    out = []
+    for para in paras:
+        sent = re.split(r'(?<=[.!?])\s+(?=<a |[A-Z])', para)
+        keep = [x for x in sent if not re.search(r'vimeo|screen recording of the', x, re.I)]
+        joined = ' '.join(keep).strip()
+        if joined:
+            out.append(joined)
+    return out
+
+
 def first_text(p):
     """a project's text, with an artwork title the old parser lifted out put back in front, and other works linked"""
-    t = [re.sub(r'(?<![\w*])\*(?=\S)([^*<>\n]+?)(?<=\S)\*(?![\w*])', r'<em>\1</em>', x) for x in p['text']]   # *a title* in a text: italics, where he asked for them
+    t = no_vimeo(p['text'])
+    t = [re.sub(r'(?<![\w*])\*(?=\S)([^*<>\n]+?)(?<=\S)\*(?![\w*])', r'<em>\1</em>', x) for x in t]   # *a title* in a text: italics, where he asked for them
     if p['own_title'] and p['own_title'] != p['title'] and t and t[0].startswith('&'):   # only where the text continues from a lifted artwork title
         t[0] = '%s %s' % (p['own_title'], t[0][0].lower() + t[0][1:] if t[0].startswith('&') else t[0])
     return link_works(t, '/work/%s/' % p['slug'])
@@ -875,7 +907,7 @@ def project(p):
             '<div class="two" style="padding:12px 0 40px"><dl class="facts">%s</dl><div class="prose">%s</div></div>%s'
             '<nav class="pager" aria-label="More in %s"><a href="/work/%s/">← <span>%s</span></a><a href="%s"><span>All %s</span></a>'
             '<a href="/work/%s/"><span>%s</span> →</a></nav></div>') % (
-        back, SNAME[p['strand']], sb.glue(tt(p)), esc(facts_line(p)), gallery(p['items'], p['title'], p['credit'], credits=PHOTO_CREDITS),
+        back, SNAME[p['strand']], sb.glue(tt(p)), esc(facts_line(p)), video(p) + gallery(p['items'], p['title'], p['credit'], credits=PHOTO_CREDITS),
         dl, txt, figures(p) + cta, SNAME[p['strand']], prev_['slug'], tt(prev_), back, SNAME[p['strand']].lower(), next_['slug'], tt(next_))
     return shell('%s — Yarden Amir' % p['title'], body, 'work', re.sub(r'<[^>]+>', '', (p['text'] or [''])[0])[:200])
 

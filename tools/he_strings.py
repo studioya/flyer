@@ -5,6 +5,11 @@
 # Keys are the English exactly as the page shows it, with runs of spaces as one space.
 
 HE = {
+    # the Vimeo players' titles (for screen readers)
+    'The laser at work, the video': 'הלייזר בעבודה, הווידאו',
+    'Lack of, the performance': 'Lack of, הפרפורמנס',
+    'G-code muddler, a simulation of the print': 'מבלבל G‑code, סימולציה של ההדפסה',
+
     # site-wide
     'Yarden Amir': 'ירדן עמיר',
     'Yarden Amir test-plate mark': 'הסמל של ירדן עמיר, צלחת ניסוי',
