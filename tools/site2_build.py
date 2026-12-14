@@ -312,7 +312,8 @@ html { scrollbar-gutter: stable; }   /* keep room for the scroll bar on every pa
 .about figure.glitch canvas[hidden] { display: none; }
 .gallery img[data-full] { cursor: zoom-in; }   /* the picture viewer */
 .gallery img[data-full]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.video { position: relative; width: 100%; margin: 0 0 8px; background: #000; }   /* a Vimeo player, as wide as the gallery under it */
+.video { position: relative; width: 100%; max-width: 680px; background: #000; }   /* a Vimeo player under the text, in the text's column and no wider than its lines */
+.vrow > .video { grid-column: 2; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .viewer { position: fixed; inset: 0; z-index: 20; overflow: hidden; touch-action: none; cursor: default;   /* frosted: the page behind is blurred, under the surface (white) at 35% (Yarden's pick from a swatch, December 2026), with the paper grain */
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
@@ -366,6 +367,7 @@ html { scrollbar-gutter: stable; }   /* keep room for the scroll bar on every pa
   .cards.three { grid-template-columns: 1fr 1fr; }
   .reads li { grid-template-columns: 1fr; gap: 10px; }
   .two { grid-template-columns: 1fr; gap: 20px; }
+  .vrow > .video { grid-column: auto; }
   .ptitle { font-size: 30px; } .ptitle span { font-size: 22px; }
   .nav .contact { padding: 4px 8px; }
   .pager { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -797,13 +799,13 @@ VIDEOS = {'the-laser-at-work': ('850466450', 426 / 240, 'The laser at work, the 
 
 
 def video(p):
-    """the project's video in Vimeo's player, full width above its photos; no tracking cookie (dnt)"""
+    """the project's video in Vimeo's player, under the text and in its column; no tracking cookie (dnt)"""
     v = VIDEOS.get(p['slug'])
     if not v:
         return ''
     vid, a, title = v
-    return ('<div class="video" style="aspect-ratio:%.4f"><iframe src="https://player.vimeo.com/video/%s?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" '
-            'title="%s" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>') % (a, vid, esc(title))
+    return ('<div class="two vrow" style="padding:0 0 40px"><div class="video" style="aspect-ratio:%.4f"><iframe src="https://player.vimeo.com/video/%s?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" '
+            'title="%s" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>') % (a, vid, esc(title))
 
 
 def no_vimeo(paras):
@@ -904,11 +906,11 @@ def project(p):
         return shell('%s — Yarden Amir' % p['title'], body, 'work', p['text'][0])
     body = ('<div class="wrap" style="padding-top:32px"><p class="crumbs"><a href="/work/">Work</a> / <a href="%s">%s</a></p>'
             '<h1 class="ptitle"><b>%s</b> <span>%s</span></h1>%s'
-            '<div class="two" style="padding:12px 0 40px"><dl class="facts">%s</dl><div class="prose">%s</div></div>%s'
+            '<div class="two" style="padding:12px 0 %dpx"><dl class="facts">%s</dl><div class="prose">%s</div></div>%s%s'
             '<nav class="pager" aria-label="More in %s"><a href="/work/%s/">← <span>%s</span></a><a href="%s"><span>All %s</span></a>'
             '<a href="/work/%s/"><span>%s</span> →</a></nav></div>') % (
-        back, SNAME[p['strand']], sb.glue(tt(p)), esc(facts_line(p)), video(p) + gallery(p['items'], p['title'], p['credit'], credits=PHOTO_CREDITS),
-        dl, txt, figures(p) + cta, SNAME[p['strand']], prev_['slug'], tt(prev_), back, SNAME[p['strand']].lower(), next_['slug'], tt(next_))
+        back, SNAME[p['strand']], sb.glue(tt(p)), esc(facts_line(p)), gallery(p['items'], p['title'], p['credit'], credits=PHOTO_CREDITS),
+        24 if video(p) else 40, dl, txt, video(p), figures(p) + cta, SNAME[p['strand']], prev_['slug'], tt(prev_), back, SNAME[p['strand']].lower(), next_['slug'], tt(next_))
     return shell('%s — Yarden Amir' % p['title'], body, 'work', re.sub(r'<[^>]+>', '', (p['text'] or [''])[0])[:200])
 
 
