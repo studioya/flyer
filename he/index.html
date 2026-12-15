@@ -3,6 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* In-app browsers (Instagram, Facebook, TikTok...) can't hand a video to the share sheet:
+   send visitors to the phone's own browser. Android: an intent:// link opens the default browser.
+   iPhone (iOS 17+): x-safari-https:// opens Safari. Tried once per visit; a banner covers the rest. */
+(function () {
+  var ua = navigator.userAgent || '';
+  var m = ua.match(/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Threads|Barcelona|TikTok|musical_ly|Bytedance|Snapchat|LinkedInApp|Line\//i);
+  if (!m) return;
+  var ios = /iPhone|iPad|iPod/i.test(ua), android = /Android/i.test(ua);
+  var url = location.href.split('#')[0];
+  var out = android ? 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end'
+          : ios ? 'x-safari-' + url : null;
+  var app = /Instagram|Threads|Barcelona/i.test(m[0]) ? 'ig' : /FB|Messenger/i.test(m[0]) ? 'fb' : 'other';
+  window.__inApp = { out: out, ios: ios, android: android, app: app };
+  if (!out) return;
+  try { if (sessionStorage.getItem('inAppEscape')) return; sessionStorage.setItem('inAppEscape', '1'); } catch (e) {}
+  location.href = out;
+})();
+</script>
 <title>ירדן עמיר — מעצב רב תחומי · מדריך מייקינג ופבריקציה · חוקר תהליכי מלאכה</title>
 <meta name="description" content="ירדן עמיר מחפש עבודה. הפעילו את הלייזר וחתכו חלק מהפלייר שלו.">
 <meta property="og:title" content="ירדן עמיר מחפש עבודה">
@@ -1511,6 +1530,7 @@ class Game {
     f.animate([{ opacity: 0 }, { opacity: calm ? 0.5 : 1, offset: 0.06 }, { opacity: calm ? 0.5 : 0.9, offset: 0.2 }, { opacity: 0 }], { duration: calm ? 300 : 700, easing: 'ease-out' });
   }
   onShare(auto) {
+    if (window.__inApp && window.__inAppShow) { this.copyLink(); window.__inAppShow(); this.shareMsg = 'כדי לשתף את הסרטון, פתחו את העמוד בדפדפן של הטלפון'; draw(); return; }
     // the flash is the camera going off: once, when they first press Share, not again when it actually shares
     if (this.storyBusy) { if (!this.flashed) this.flash(); this.flashed = true; this.shareWanted = true; this.copyLink(); draw(); return; }
     const skip = this.flashed;
@@ -1518,7 +1538,7 @@ class Game {
     if (!skip) this.flash();
     this.copyLink();
     const f = this.storyFile;
-    const text = 'ירדן עמיר מחפש עבודה. הוא רוצה שתצרבו לו את קורות החיים. ' + this.SITE;
+    const text = 'ירדן עמיר מחפש עבודה. הוא רוצה שתצרבו לו את קורות החיים.';
     if (f && this.isTouch() && navigator.canShare && navigator.canShare({ files: [f] })) {
       navigator.share({ files: [f], text }).then(() => { this.shareMsg = 'שותף · הקישור הועתק: הוסיפו אותו עם סטיקר קישור'; draw(); }).catch((e) => { if (auto && e && e.name === 'NotAllowedError') { this.shareMsg = 'הסרטון מוכן · הקישו על שיתוף'; draw(); } });
       this.shareMsg = 'הקישור הועתק: job.yardenamir.com/he · הוסיפו אותו עם סטיקר קישור';
@@ -1783,6 +1803,35 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   tags();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(tags);
   let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(tags, 120); });
+})();
+</script>
+<div id="inAppBar" hidden role="region" aria-label="פתיחה בדפדפן" dir="rtl" style="position: fixed; left: 0; right: 0; top: 0; z-index: 2147483000; background: #262422; color: #F1E9DC; font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.45; padding: 12px 16px 14px; box-shadow: 0 2px 12px rgba(0,0,0,.25)">
+<div style="display: flex; gap: 12px; align-items: flex-start; justify-content: space-between">
+<p id="inAppMsg" style="margin: 0"></p>
+<button id="inAppClose" type="button" aria-label="סגירה" style="flex: none; border: 0; background: none; color: #F1E9DC; font-size: 20px; line-height: 1; padding: 0 2px; cursor: pointer">&times;</button>
+</div>
+<a id="inAppGo" href="#" style="display: inline-block; margin-top: 10px; min-height: 44px; line-height: 44px; padding: 0 16px; border-radius: 4px; background: #F1E9DC; color: #262422; text-decoration: none; font-weight: 600"></a>
+<a id="inAppChrome" href="#" style="display: none; margin-top: 10px; margin-inline-start: 14px; min-height: 44px; line-height: 44px; color: #F1E9DC; text-decoration: underline; text-underline-offset: 3px"></a>
+<p id="inAppHint" style="margin: 8px 0 0; font-size: 11.5px; color: rgba(241,233,220,.72)"></p>
+</div>
+<script>
+(function () {
+  var a = window.__inApp; if (!a) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var apps = {ig: 'הדפדפן של אינסטגרם', fb: 'הדפדפן של פייסבוק', other: 'הדפדפן של האפליקציה'};
+  $('inAppMsg').textContent = '{app} לא יכול לשתף את הסרטון. פתחו את העמוד בדפדפן של הטלפון.'.replace('{app}', apps[a.app]);
+  $('inAppGo').textContent = 'פתיחה בדפדפן \u2197';
+  $('inAppHint').textContent = a.android ? 'לא נפתח? הקישו על \u22ee בפינה ובחרו פתיחה בדפדפן.' : 'לא נפתח? הקישו על \u2022\u2022\u2022 בפינה ובחרו פתיחה בדפדפן.';
+  if (a.out) $('inAppGo').href = a.out; else $('inAppGo').style.display = 'none';
+  if (a.ios) { var c = $('inAppChrome'); var u = location.href.split('#')[0];
+    c.href = u.replace(/^https:\/\//, 'googlechromes://').replace(/^http:\/\//, 'googlechrome://');
+    c.textContent = 'או פתיחה בכרום'; c.style.display = 'inline-block'; }
+  $('inAppClose').onclick = function () { $('inAppBar').hidden = true; };
+  $('inAppBar').hidden = false;
+  window.__inAppShow = function () {
+    var b = $('inAppBar'); b.hidden = false;
+    if (b.animate) b.animate([{ transform: 'translateY(-6px)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  };
 })();
 </script>
 </body>
