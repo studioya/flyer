@@ -3,6 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* In-app browsers (Instagram, Facebook, TikTok...) can't hand a video to the share sheet:
+   send visitors to the phone's own browser. Android: an intent:// link opens the default browser.
+   iPhone (iOS 17+): x-safari-https:// opens Safari. Tried once per visit; a banner covers the rest. */
+(function () {
+  var ua = navigator.userAgent || '';
+  var m = ua.match(/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Threads|Barcelona|TikTok|musical_ly|Bytedance|Snapchat|LinkedInApp|Line\//i);
+  if (!m) return;
+  var ios = /iPhone|iPad|iPod/i.test(ua), android = /Android/i.test(ua);
+  var url = location.href.split('#')[0];
+  var out = android ? 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end'
+          : ios ? 'x-safari-' + url : null;
+  var app = /Instagram|Threads|Barcelona/i.test(m[0]) ? 'ig' : /FB|Messenger/i.test(m[0]) ? 'fb' : 'other';
+  window.__inApp = { out: out, ios: ios, android: android, app: app };
+  if (!out) return;
+  try { if (sessionStorage.getItem('inAppEscape')) return; sessionStorage.setItem('inAppEscape', '1'); } catch (e) {}
+  location.href = out;
+})();
+</script>
 <title>Yarden Amir — Designer · Making &amp; Fabrication Instructor · Craft Researcher</title>
 <meta name="description" content="Yarden Amir is on a job hunt. Arm the laser and cut a piece out of his flyer.">
 <meta property="og:title" content="Yarden Amir is on a job hunt">
@@ -1488,6 +1507,7 @@ class Game {
     f.animate([{ opacity: 0 }, { opacity: calm ? 0.5 : 1, offset: 0.06 }, { opacity: calm ? 0.5 : 0.9, offset: 0.2 }, { opacity: 0 }], { duration: calm ? 300 : 700, easing: 'ease-out' });
   }
   onShare(auto) {
+    if (window.__inApp && window.__inAppShow) { this.copyLink(); window.__inAppShow(); this.shareMsg = 'To share the video, open this page in your phone\u2019s browser'; draw(); return; }
     // the flash is the camera going off: once, when they first press Share, not again when it actually shares
     if (this.storyBusy) { if (!this.flashed) this.flash(); this.flashed = true; this.shareWanted = true; this.copyLink(); draw(); return; }
     const skip = this.flashed;
@@ -1495,7 +1515,7 @@ class Game {
     if (!skip) this.flash();
     this.copyLink();
     const f = this.storyFile;
-    const text = 'Yarden Amir is on a job hunt. He wants you to cut up his resume. ' + this.SITE;
+    const text = 'Yarden Amir is on a job hunt. He wants you to cut up his resume.';
     if (f && this.isTouch() && navigator.canShare && navigator.canShare({ files: [f] })) {
       navigator.share({ files: [f], text }).then(() => { this.shareMsg = 'Shared · the link is copied: add it with a Link sticker'; draw(); }).catch((e) => { if (auto && e && e.name === 'NotAllowedError') { this.shareMsg = 'Your video is ready · tap Share'; draw(); } });
       this.shareMsg = 'Link copied: job.yardenamir.com · add it with a Link sticker';
@@ -1760,6 +1780,35 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   tags();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(tags);
   let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(tags, 120); });
+})();
+</script>
+<div id="inAppBar" hidden role="region" aria-label="Open in browser" dir="ltr" style="position: fixed; left: 0; right: 0; top: 0; z-index: 2147483000; background: #262422; color: #F1E9DC; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.45; padding: 12px 16px 14px; box-shadow: 0 2px 12px rgba(0,0,0,.25)">
+<div style="display: flex; gap: 12px; align-items: flex-start; justify-content: space-between">
+<p id="inAppMsg" style="margin: 0"></p>
+<button id="inAppClose" type="button" aria-label="Close" style="flex: none; border: 0; background: none; color: #F1E9DC; font-size: 20px; line-height: 1; padding: 0 2px; cursor: pointer">&times;</button>
+</div>
+<a id="inAppGo" href="#" style="display: inline-block; margin-top: 10px; min-height: 44px; line-height: 44px; padding: 0 16px; border-radius: 4px; background: #F1E9DC; color: #262422; text-decoration: none; font-weight: 600"></a>
+<a id="inAppChrome" href="#" style="display: none; margin-top: 10px; margin-inline-start: 14px; min-height: 44px; line-height: 44px; color: #F1E9DC; text-decoration: underline; text-underline-offset: 3px"></a>
+<p id="inAppHint" style="margin: 8px 0 0; font-size: 11.5px; color: rgba(241,233,220,.72)"></p>
+</div>
+<script>
+(function () {
+  var a = window.__inApp; if (!a) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var apps = {ig: 'Instagram\u2019s browser', fb: 'Facebook\u2019s browser', other: 'This app\u2019s browser'};
+  $('inAppMsg').textContent = '{app} can\u2019t share your video. Open this page in your phone\u2019s browser.'.replace('{app}', apps[a.app]);
+  $('inAppGo').textContent = 'Open in browser \u2197';
+  $('inAppHint').textContent = a.android ? 'Didn\u2019t open? Tap \u22ee in the corner and choose Open in browser.' : 'Didn\u2019t open? Tap \u2022\u2022\u2022 in the corner and choose Open in browser.';
+  if (a.out) $('inAppGo').href = a.out; else $('inAppGo').style.display = 'none';
+  if (a.ios) { var c = $('inAppChrome'); var u = location.href.split('#')[0];
+    c.href = u.replace(/^https:\/\//, 'googlechromes://').replace(/^http:\/\//, 'googlechrome://');
+    c.textContent = 'or open in Chrome'; c.style.display = 'inline-block'; }
+  $('inAppClose').onclick = function () { $('inAppBar').hidden = true; };
+  $('inAppBar').hidden = false;
+  window.__inAppShow = function () {
+    var b = $('inAppBar'); b.hidden = false;
+    if (b.animate) b.animate([{ transform: 'translateY(-6px)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  };
 })();
 </script>
 </body>
