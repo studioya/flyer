@@ -6,7 +6,10 @@
 <script>
 /* In-app browsers (Instagram, Facebook, TikTok...) can't hand a video to the share sheet:
    send visitors to the phone's own browser. Android: an intent:// link opens the default browser.
-   iPhone (iOS 17+): x-safari-https:// opens Safari. Tried once per visit; a banner covers the rest. */
+   iPhone, Instagram/Threads: they block x-safari-https://, so use their own "open outside" link
+   (undocumented), written as a meta refresh because scripted jumps to it are dropped.
+   iPhone, other apps (iOS 17+): x-safari-https:// opens Safari.
+   Tried once per visit; a banner covers the rest. */
 (function () {
   var ua = navigator.userAgent || '';
   var m = ua.match(/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Threads|Barcelona|TikTok|musical_ly|Bytedance|Snapchat|LinkedInApp|Line\//i);
@@ -15,11 +18,14 @@
   var url = location.href.split('#')[0];
   var out = android ? 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end'
           : ios ? 'x-safari-' + url : null;
+  var meta = !ios ? null : /Barcelona|Threads/i.test(ua) ? 'barcelona' : /Instagram/i.test(ua) ? 'instagram' : null;
+  if (meta) out = meta + '://extbrowser/?url=' + encodeURIComponent(url);
   var app = /Instagram|Threads|Barcelona/i.test(m[0]) ? 'ig' : /FB|Messenger/i.test(m[0]) ? 'fb' : 'other';
   window.__inApp = { out: out, ios: ios, android: android, app: app };
   if (!out) return;
   try { if (sessionStorage.getItem('inAppEscape')) return; sessionStorage.setItem('inAppEscape', '1'); } catch (e) {}
-  location.href = out;
+  if (meta) document.write('<meta http-equiv="refresh" content="0;url=' + out.replace(/'/g, '%27') + '">');
+  else location.href = out;
 })();
 </script>
 <title>ירדן עמיר — מעצב רב תחומי · מדריך מייקינג ופבריקציה · חוקר תהליכי מלאכה</title>
